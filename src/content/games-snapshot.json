@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-11-29T19:20+09:00",
+  "updated_at": "2026-11-29T19:36+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-11-29T19:20+09:00",
+      "checked_at": "2026-11-29T19:36+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-11-29T19:20+09:00",
+      "checked_at": "2026-11-29T19:36+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -549,7 +549,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-11-29T19:20+09:00",
+      "checked_at": "2026-11-29T19:36+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -699,23 +699,10 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-11-29T19:20+09:00",
+      "checked_at": "2026-11-29T19:36+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NHL-401892806",
-          "league": "NHL",
-          "start_kst": "2026-11-28T07:30+09:00",
-          "away": "NYR",
-          "home": "CHI",
-          "away_name": "New York Rangers",
-          "home_name": "Chicago Blackhawks",
-          "status": "final",
-          "away_score": 1,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892806/rangers-blackhawks"
-        },
         {
           "id": "NHL-401892807",
           "league": "NHL",
