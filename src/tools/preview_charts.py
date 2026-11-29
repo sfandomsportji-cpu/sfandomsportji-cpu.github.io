@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""프리뷰·분석 글 그래프 생성기 (시안 A, 다크 중계 그래픽).
+
+글(.md)에 적힌 정보만으로 그래프 PNG를 만든다.
+  - 팀 이름·슬러그: 글 머리말의 away(원정), home(홈), slug
+  - 최근 10경기 표: 본문 `::: forms` 블록 (l = 원정, r = 홈, 경기는 [날짜, 상대, 점수(자기팀 먼저), w/d/l])
+  - 파일 이름: 본문 `::: photo` 의 src (/assets/editorial/<slug>-form2.png 등)를 그대로 쓴다.
+    -points 그림이 본문에 있으면 승점 누적 라인도 만든다(메인 경기).
+
+사용:  python3 src/tools/preview_charts.py src/content/articles/2026-11-29-como-juventus.md [...]
+       --out 폴더   (기본 assets/editorial)
+같은 글의 그래프를 다시 만들 때는 캐시를 피하려고 글의 파일명 숫자(form2 → form3)를 올린다.
+가이드: src/guides/preview-guideline.md
+"""
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import font_manager as fm
+
+for _f in fm.findSystemFonts():
+    if "NotoSansCJK" in _f:
+        fm.fontManager.addfont(_f)
+plt.rcParams["font.family"] = "Noto Sans CJK KR"
+
+BG, PANEL, GRID, TXT, TXT2 = "#0E0E13", "#17171E", "#2B2B35", "#F2F2F5", "#9A9AA8"
+RC = {"w": "#3DCB8B", "d": "#6B7080", "l": "#F0545F"}
+KK = {"w": "승", "d": "무", "l": "패"}
+WHITE = "#E8E8EC"
+# 어두운 배경에서 보이도록 밝게 맞춘 팀 색 (원래 팀색이 어두우면 그대로 쓰지 않는다)
+TEAM_COLORS = {
+    "에버턴": "#4C7DFF", "리버풀": "#E8384F", "풀럼": WHITE, "본머스": "#F04B4B",
+    "선덜랜드": "#F0463C", "토트넘": WHITE, "데포르티보": "#4C8DFF", "바르셀로나": "#D4457A",
+    "맨시티": "#6CABDD", "아스널": "#F0455A", "유벤투스": WHITE, "코모": "#4C8DFF",
+}
+DEFAULT_AWAY, DEFAULT_HOME = WHITE, "#4C8DFF"
+
+
+def team_color(name, fallback):
+    if name not in TEAM_COLORS:
+        print(f"  ! '{name}' 색이 없어 기본색을 썼어요. TEAM_COLORS에 밝은 색을 추가하세요.")
+    return TEAM_COLORS.get(name, fallback)
+
+
+def goals_for_against(ms):
+    gf = sum(int(m[2].split("–")[0]) for m in ms)
+    ga = sum(int(m[2].split("–")[1]) for m in ms)
+    return gf, ga
+
+
+def cumulative(ms):
+    pts = [0]
+    for m in ms:
+        pts.append(pts[-1] + {"w": 3, "d": 1, "l": 0}[m[3]])
+    return pts
+
+
+def blank(ax):
+    ax.set_facecolor(BG)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+
+def draw_form(path, away, home, am, hm, ca, ch):
+    fig = plt.figure(figsize=(8, 3.2), dpi=200, facecolor=BG)
+    ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
+    blank(ax)
+    ax.set_xlim(-2.6, 10.3)
+    ax.set_ylim(-0.2, 2.3)
+    for y, (name, ms, c) in zip([1.55, 0.45], [(away, am, ca), (home, hm, ch)]):
+        ax.text(-2.5, y, name, color=c, fontsize=15, fontweight="bold", va="center")
+        for i, m in enumerate(ms):
+            last = i == len(ms) - 1
+            ax.scatter(i + 0.5, y, s=1250 if last else 1100, color=RC[m[3]], zorder=3, linewidths=0)
+            if last:
+                ax.scatter(i + 0.5, y, s=1800, facecolors="none", edgecolors=TXT, linewidths=1.6, zorder=2)
+            ax.text(i + 0.5, y, KK[m[3]], color=BG, fontsize=12, fontweight="bold", ha="center", va="center", zorder=4)
+    ax.text(0.5, 2.2, "오래된 경기", color=TXT2, fontsize=9, ha="center")
+    ax.text(len(am) - 0.5, 2.2, "가장 최근", color=TXT2, fontsize=9, ha="center")
+    fig.savefig(path, facecolor=BG)
+    plt.close(fig)
+
+
+def draw_goals(path, away, home, am, hm, ca, ch):
+    ag, hg = goals_for_against(am), goals_for_against(hm)
+    ap, hp = cumulative(am)[-1], cumulative(hm)[-1]
+    fig = plt.figure(figsize=(8, 3.8), dpi=200, facecolor=BG)
+    ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
+    blank(ax)
+    ax.set_xlim(-1.18, 1.18)
+    ax.set_ylim(-0.2, 3.3)
+    for k, (label, a, h) in enumerate([("득점", ag[0], hg[0]), ("실점", ag[1], hg[1]), ("승점", ap, hp)]):
+        y = 2.35 - k * 1.05
+        scale = 0.88 / max(a, h, 1)
+        ax.plot([-0.9, 0.9], [y, y], color=PANEL, lw=15, solid_capstyle="round", zorder=1)
+        ax.plot([0, -a * scale], [y, y], color=ca, lw=15, solid_capstyle="round", zorder=2)
+        ax.plot([0, h * scale], [y, y], color=ch, lw=15, solid_capstyle="round", zorder=2)
+        ax.text(0, y + 0.36, label, color=TXT2, fontsize=10, ha="center", va="center")
+        ax.text(-1.0, y, str(a), color=TXT, fontsize=19, fontweight="bold", ha="right", va="center")
+        ax.text(1.0, y, str(h), color=TXT, fontsize=19, fontweight="bold", ha="left", va="center")
+    ax.text(-1.15, 3.2, away, color=ca, fontsize=11, fontweight="bold")
+    ax.text(1.15, 3.2, home, color=ch, fontsize=11, fontweight="bold", ha="right")
+    fig.savefig(path, facecolor=BG)
+    plt.close(fig)
+
+
+def draw_points(path, away, home, am, hm, ca, ch):
+    ap, hp = cumulative(am), cumulative(hm)
+    x = np.arange(len(ap))
+    fig = plt.figure(figsize=(8, 3.9), dpi=200, facecolor=BG)
+    ax = fig.add_axes([0.07, 0.12, 0.74, 0.82])
+    ax.set_facecolor(BG)
+    ax.fill_between(x, ap, hp, color=ch, alpha=0.10, linewidth=0)
+    ax.plot(x, ap, color=ca, lw=3, solid_capstyle="round")
+    ax.plot(x, hp, color=ch, lw=3, solid_capstyle="round")
+    end = len(ap) - 1
+    for series, c in ((ap, ca), (hp, ch)):
+        ax.scatter([end], [series[-1]], s=70, color=c, zorder=4, edgecolors=BG, linewidths=2)
+    ax.text(end + 0.3, ap[-1], f"{away} {ap[-1]}", color=ca, fontsize=11, fontweight="bold", va="center")
+    ax.text(end + 0.3, hp[-1], f"{home} {hp[-1]}", color=ch, fontsize=11, fontweight="bold", va="center")
+    ax.set_xlim(0, end)
+    ax.set_ylim(0, max(ap[-1], hp[-1]) + 3)
+    ax.set_xticks([end // 2, end])
+    ax.set_xticklabels([f"{end // 2}경기", f"{end}경기"], color=TXT2, fontsize=10)
+    ax.set_yticks([10, 20])
+    ax.tick_params(colors=TXT2, length=0)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    fig.savefig(path, facecolor=BG)
+    plt.close(fig)
+
+
+def read_article(path):
+    text = pathlib.Path(path).read_text(encoding="utf-8")
+    head = re.match(r"---\n(.*?)\n---\n", text, re.S).group(1)
+    meta = {}
+    for line in head.splitlines():
+        key, _, val = line.partition(":")
+        meta[key.strip()] = json.loads(val.strip())
+    forms = json.loads(re.search(r"::: forms\n(.*?)\n:::", text, re.S).group(1))
+    return meta, forms, text
+
+
+def build_one(path, out):
+    meta, forms, text = read_article(path)
+    away, home = meta["away"], meta["home"]
+    am, hm = forms["l"][1], forms["r"][1]
+    ca, ch = team_color(away, DEFAULT_AWAY), team_color(home, DEFAULT_HOME)
+    slug = meta["slug"]
+    names = re.findall(r"/assets/editorial/(" + re.escape(slug) + r"-(form|goals|points)\d*\.png)", text)
+    painters = {"form": draw_form, "goals": draw_goals, "points": draw_points}
+    for fname, kind in names:
+        painters[kind](out / fname, away, home, am, hm, ca, ch)
+        print("  ->", out / fname)
+    if not names:
+        print(f"  ! {slug}: 본문에 /assets/editorial/{slug}-form2.png 같은 그림 줄이 없어요.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("articles", nargs="+")
+    ap.add_argument("--out", default="assets/editorial")
+    args = ap.parse_args()
+    out = pathlib.Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for a in args.articles:
+        print(a)
+        build_one(a, out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
