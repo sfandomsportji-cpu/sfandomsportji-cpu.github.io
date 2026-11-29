@@ -42,7 +42,7 @@ sources: [{"label": "ESPN 코모 경기 결과", "url": "https://www.espn.com/so
 오래된 경기부터 순서대로예요. 코모는 앞쪽에서 프로시노네에 한 번, 뒤쪽에서 인테르에 한 번 졌을 뿐 나머지 여덟 경기는 이기거나 비겼어요. 유벤투스는 승리와 무승부, 패배가 번갈아 나타났고 최근 3경기는 승·무·승이에요(제노아전 패배 직후부터). 코모는 9월 4일 제노아전부터 세었어요. (표에서 @는 원정이에요)
 
 ::: photo
-src: /assets/editorial/com-juv-20261130-form.png
+src: /assets/editorial/com-juv-20261130-form2.png
 alt: 유벤투스와 코모의 최근 리그 10경기 승무패
 caption: 오래된 경기부터 순서대로 놓은 최근 리그 10경기예요.
 :::
@@ -56,13 +56,13 @@ caption: 오래된 경기부터 순서대로 놓은 최근 리그 10경기예요
 10경기 동안 코모는 17골을 넣고 8골을 내줬어요. 유벤투스는 16골을 넣고 12골을 내줬어요. 득점은 비슷하지만 실점은 코모가 4골 적어요. 유벤투스는 최근 5경기에서 10골을 넣었는데, 그중 4골이 직전 베네치아전에서 나왔어요.
 
 ::: photo
-src: /assets/editorial/com-juv-20261130-goals.png
-alt: 유벤투스와 코모의 리그 10경기 득점과 실점 막대
-caption: 최근 리그 10경기 동안의 득점과 실점이에요.
+src: /assets/editorial/com-juv-20261130-goals2.png
+alt: 유벤투스와 코모의 리그 10경기 득점·실점·승점 막대
+caption: 최근 리그 10경기 동안의 득점·실점·승점이에요.
 :::
 
 ::: photo
-src: /assets/editorial/com-juv-20261130-points.png
+src: /assets/editorial/com-juv-20261130-points2.png
 alt: 유벤투스와 코모의 최근 10경기 누적 승점 그래프
 caption: 최근 리그 10경기를 오래된 순서로 쌓은 누적 승점이에요. 선이 가파를수록 승점을 빨리 모은 구간이에요.
 :::
