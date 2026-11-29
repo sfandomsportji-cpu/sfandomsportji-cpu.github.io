@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-11-30T03:52+09:00",
+  "updated_at": "2026-11-30T04:56+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-11-30T03:52+09:00",
+      "checked_at": "2026-11-30T04:56+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-11-30T03:52+09:00",
+      "checked_at": "2026-11-30T04:56+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -406,7 +406,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-11-30T03:52+09:00",
+      "checked_at": "2026-11-30T04:56+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -419,7 +419,7 @@
           "away_name": "Atlanta Falcons",
           "home_name": "Minnesota Vikings",
           "status": "live",
-          "away_score": 7,
+          "away_score": 14,
           "home_score": 14,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873084"
         },
@@ -432,8 +432,8 @@
           "away_name": "Baltimore Ravens",
           "home_name": "Houston Texans",
           "status": "live",
-          "away_score": 7,
-          "home_score": 3,
+          "away_score": 20,
+          "home_score": 6,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873085"
         },
         {
@@ -445,8 +445,8 @@
           "away_name": "New Orleans Saints",
           "home_name": "Cincinnati Bengals",
           "status": "live",
-          "away_score": 0,
-          "home_score": 6,
+          "away_score": 3,
+          "home_score": 9,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873087"
         },
         {
@@ -458,8 +458,8 @@
           "away_name": "New York Giants",
           "home_name": "Indianapolis Colts",
           "status": "live",
-          "away_score": 13,
-          "home_score": 7,
+          "away_score": 20,
+          "home_score": 23,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873088"
         },
         {
@@ -471,8 +471,8 @@
           "away_name": "New York Jets",
           "home_name": "Miami Dolphins",
           "status": "live",
-          "away_score": 3,
-          "home_score": 0,
+          "away_score": 17,
+          "home_score": 3,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873089"
         },
         {
@@ -484,8 +484,8 @@
           "away_name": "Tennessee Titans",
           "home_name": "Jacksonville Jaguars",
           "status": "live",
-          "away_score": 7,
-          "home_score": 14,
+          "away_score": 10,
+          "home_score": 31,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873090"
         },
         {
@@ -556,7 +556,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-11-30T03:52+09:00",
+      "checked_at": "2026-11-30T04:56+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -737,10 +737,10 @@
           "home": "CHI",
           "away_name": "Minnesota Wild",
           "home_name": "Chicago Blackhawks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892823/wild-blackhawks"
+          "status": "live",
+          "away_score": 1,
+          "home_score": 2,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892823"
         },
         {
           "id": "NHL-401892824",
