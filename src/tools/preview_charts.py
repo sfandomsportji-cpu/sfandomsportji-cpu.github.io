@@ -38,7 +38,12 @@ TEAM_COLORS = {
     "에버턴": "#4C7DFF", "리버풀": "#E8384F", "풀럼": WHITE, "본머스": "#F04B4B",
     "선덜랜드": "#F0463C", "토트넘": WHITE, "데포르티보": "#4C8DFF", "바르셀로나": "#D4457A",
     "맨시티": "#6CABDD", "아스널": "#F0455A", "유벤투스": WHITE, "코모": "#4C8DFF", "포르투": "#4C8DFF", "스포르팅": WHITE,
+    # NBA (글 머리말의 영문 팀 이름)
+    "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
+    "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
+    "Portland Trail Blazers": "#E8384F", "Minnesota Timberwolves": "#8BD13A",
 }
+NBA = False  # build_one 이 league == "NBA" 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
 DEFAULT_AWAY, DEFAULT_HOME = WHITE, "#4C8DFF"
 
 
@@ -49,6 +54,10 @@ def team_color(name, fallback):
 
 
 def goals_for_against(ms):
+    if NBA:  # 경기당 평균(소수 첫째 자리)
+        n = len(ms)
+        return (round(sum(int(m[2].split("–")[0]) for m in ms) / n, 1),
+                round(sum(int(m[2].split("–")[1]) for m in ms) / n, 1))
     gf = sum(int(m[2].split("–")[0]) for m in ms)
     ga = sum(int(m[2].split("–")[1]) for m in ms)
     return gf, ga
@@ -57,7 +66,7 @@ def goals_for_against(ms):
 def cumulative(ms):
     pts = [0]
     for m in ms:
-        pts.append(pts[-1] + {"w": 3, "d": 1, "l": 0}[m[3]])
+        pts.append(pts[-1] + ({"w": 1, "l": 0} if NBA else {"w": 3, "d": 1, "l": 0})[m[3]])
     return pts
 
 
@@ -92,14 +101,18 @@ def draw_form(path, away, home, am, hm, ca, ch):
 def draw_goals(path, away, home, am, hm, ca, ch):
     ag, hg = goals_for_against(am), goals_for_against(hm)
     ap, hp = cumulative(am)[-1], cumulative(hm)[-1]
+    rows = [("평균 득점", ag[0], hg[0]), ("평균 실점", ag[1], hg[1]), ("승리 · 10경기", ap, hp)] if NBA else [("득점", ag[0], hg[0]), ("실점", ag[1], hg[1]), ("승점", ap, hp)]
     fig = plt.figure(figsize=(8, 3.8), dpi=200, facecolor=BG)
     ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
     blank(ax)
     ax.set_xlim(-1.18, 1.18)
     ax.set_ylim(-0.2, 3.3)
-    for k, (label, a, h) in enumerate([("득점", ag[0], hg[0]), ("실점", ag[1], hg[1]), ("승점", ap, hp)]):
+    for k, (label, a, h) in enumerate(rows):
         y = 2.35 - k * 1.05
-        scale = 0.88 / max(a, h, 1)
+        if NBA:  # 득점·실점은 같은 눈금, 승리는 10경기 기준
+            scale = 0.88 / (10 if k == 2 else max(ag[0], ag[1], hg[0], hg[1]))
+        else:
+            scale = 0.88 / max(a, h, 1)
         ax.plot([-0.9, 0.9], [y, y], color=PANEL, lw=15, solid_capstyle="round", zorder=1)
         ax.plot([0, -a * scale], [y, y], color=ca, lw=15, solid_capstyle="round", zorder=2)
         ax.plot([0, h * scale], [y, y], color=ch, lw=15, solid_capstyle="round", zorder=2)
@@ -152,10 +165,14 @@ def read_article(path):
 
 
 def build_one(path, out):
+    global NBA
     meta, forms, text = read_article(path)
+    NBA = meta.get("league") == "NBA"
     away, home = meta["away"], meta["home"]
     am, hm = forms["l"][1], forms["r"][1]
     ca, ch = team_color(away, DEFAULT_AWAY), team_color(home, DEFAULT_HOME)
+    if NBA:  # 그림에는 짧은 한글 팀 이름을 쓴다(영문 풀네임은 길어서 겹침)
+        away, home = forms["l"][0], forms["r"][0]
     slug = meta["slug"]
     names = re.findall(r"/assets/editorial/(" + re.escape(slug) + r"-(form|goals|points)\d*\.png)", text)
     painters = {"form": draw_form, "goals": draw_goals, "points": draw_points}
