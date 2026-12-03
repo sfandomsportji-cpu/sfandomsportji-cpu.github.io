@@ -1830,7 +1830,10 @@ def build_article(a: Article):
 
 
 # ───────────────────────── 목록 ─────────────────────────
-def item_list(items: list[Article]) -> str:
+def item_list(items: list[Article], empty_note: bool = False) -> str:
+    if not items and empty_note:
+        return ('<div class="list"><p class="muted" style="font-size:15px;line-height:1.7">오늘의 뉴스는 아직 준비 중이에요. '
+                '그동안은 <a href="/analysis/">분석</a>과 <a href="/magazine/">매거진</a>에서 새 글을 먼저 만나 보세요.</p></div>')
     return '<div class="list">' + ''.join(list_item(a) for a in items) + '</div>'
 
 
@@ -1859,7 +1862,7 @@ def build_lists():
     news_tabs = tabs([('전체 뉴스', '/news/'), ('모닝 에디션', '/news/morning/')], '/news/')
     write('/news/', layout('NEWS · 스포츠 뉴스', page_head('NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span>',
           '공식 기록으로 확인한 경기 소식. 모든 뉴스는 팬 보드 토론으로 이어집니다.', [('NEWS', '')], news_tabs)
-          + two_col(item_list(news), latest_box('news')),
+          + two_col(item_list(news, empty_note=True), latest_box('news')),
           path='/news/', description='NBA 새 시즌과 MLB 포스트시즌 소식을 공식 기록을 바탕으로 정리했어요.', active='/news/',
           ld=[breadcrumb_ld([('NEWS', '/news/')])]))
 
