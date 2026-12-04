@@ -1,0 +1,135 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "netherlands",
+  "association": "네덜란드",
+  "league": "에레디비시",
+  "season": "2026/27",
+  "standings_source": "https://eredivisie.nl/competitie/stand/",
+  "crosscheck": "https://www.vi.nl/competities/eredivisie/stand",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "PSV",
+      "played": 14,
+      "points": 32,
+      "logo": "psv.png",
+      "logo_source": {
+        "repository_path": "assets/teams/champions-league/psv.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "6e729830547bd842fc40cd3e12ff15664f7e3fd2bdbbfdd5c94a697273d4ae69"
+    },
+    {
+      "rank": 2,
+      "club": "FC Twente",
+      "played": 14,
+      "points": 30,
+      "logo": "fc-twente.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/europa-league/fc-twente.svg"
+      },
+      "sha256": "f7d702f469797328f0835c0e73533734a62b83fddad06db5750c16313f9583f2"
+    },
+    {
+      "rank": 3,
+      "club": "Ajax",
+      "played": 14,
+      "points": 29,
+      "logo": "ajax.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/champions-league/ajax.svg"
+      },
+      "sha256": "a7e0905c051f8ec1b9923c37abeaeecfb576e4d3bb942d43e0b33663f375b83f"
+    },
+    {
+      "rank": 4,
+      "club": "AZ",
+      "played": 14,
+      "points": 27,
+      "logo": "az-alkmaar.png",
+      "logo_source": {
+        "repository_path": "assets/teams/conference-league/az-alkmaar.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "59d21066b1657350aa0cd24de31b1d7b30997fae1168be002221a90a9f85dbd6"
+    },
+    {
+      "rank": 5,
+      "club": "sc Heerenveen",
+      "played": 14,
+      "points": 27,
+      "logo": "sc-heerenveen.png",
+      "logo_source": {
+        "url": "https://eredivisie.b-cdn.net/production/clubs/sc-heerenveen/scHeerenveen_Logo.png"
+      },
+      "width": 640,
+      "height": 640,
+      "sha256": "1f4cc9f9c0083081f763563172028d2907893792b6202d2a9b23404b35c917bd"
+    },
+    {
+      "rank": 6,
+      "club": "Feyenoord",
+      "played": 14,
+      "points": 26,
+      "logo": "feyenoord.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/champions-league/feyenoord.svg"
+      },
+      "sha256": "c7e297c7d628a7304793d4ba74a63a55d85aca383abbf440940670478aef8e4a"
+    },
+    {
+      "rank": 7,
+      "club": "Fortuna Sittard",
+      "played": 14,
+      "points": 23,
+      "logo": "fortuna-sittard.png",
+      "logo_source": {
+        "url": "https://eredivisie.b-cdn.net/production/clubs/fortuna-sittard/FortunaSittard_Logo.png"
+      },
+      "width": 640,
+      "height": 640,
+      "sha256": "0683a42515c1c2e9b57ca02b19e6b1bd02c3621c3c0a798a41bc0e1105e47e28"
+    },
+    {
+      "rank": 8,
+      "club": "SC Cambuur",
+      "played": 14,
+      "points": 19,
+      "logo": "sc-cambuur.png",
+      "logo_source": {
+        "url": "https://eredivisie.b-cdn.net/production/clubs/sc-cambuur/SCCambuur_Logo.png"
+      },
+      "width": 640,
+      "height": 640,
+      "sha256": "93d06338dd7ea00586b77f0ca3f638242f0206d24b1075260caf95624edc92d2"
+    },
+    {
+      "rank": 9,
+      "club": "Go Ahead Eagles",
+      "played": 14,
+      "points": 17,
+      "logo": "go-ahead-eagles.png",
+      "logo_source": {
+        "repository_path": "assets/teams/europa-league/go-ahead-eagles.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "3960c123c085f22eb94b89b2b8745d0549681bf1abf50248f9ba67883c14a74b"
+    },
+    {
+      "rank": 10,
+      "club": "Excelsior Rotterdam",
+      "played": 14,
+      "points": 17,
+      "logo": "excelsior-rotterdam.png",
+      "logo_source": {
+        "url": "https://eredivisie.b-cdn.net/production/clubs/excelsior-rotterdam/ExcelsiorRotterdam_Logo.png"
+      },
+      "width": 640,
+      "height": 640,
+      "sha256": "1522a7aac814ec290dbd26150390d2c2eca74e2a29158765038c7ea90bf00b96"
+    }
+  ]
+}
