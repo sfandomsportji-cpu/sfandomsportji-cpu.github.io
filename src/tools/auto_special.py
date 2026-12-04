@@ -152,13 +152,13 @@ def draft(feature_id, g, day):
     if h['rec'] and a['rec']:
         stats.append(f"{h['rec'][0]}점 vs {a['rec'][0]}점 | 홈 · 원정 승점(ESPN 전적)")
     body = '\n\n'.join(lines) + '\n\n::: stats\n' + '\n'.join(stats) + '\n:::\n\n'
-    body += ("::: angle KAIRO VIEW\n선발 명단·부상·최근 흐름은 공식 발표와 믿을 만한 자료를 확인한 뒤에 덧붙일게요. "
+    body += ("::: angle SFANDOM VIEW\n선발 명단·부상·최근 흐름은 공식 발표와 믿을 만한 자료를 확인한 뒤에 덧붙일게요. "
              "확정되지 않은 선수 이름은 적지 않아요.\n:::\n\n")
     if g['url']:
         body += f"일정 확인: [ESPN 경기 페이지]({g['url']})."
     fm = ['---', 'kind: "analysis"', f'date: "{day}"', f'edition: "{day}"', 'priority: 500',
           f'title: "{ko(h["name"])} vs {ko(a["name"])}"', f'subtitle: "{g["label"].title()} · 경기 전 프리뷰 초안"',
-          f'kicker: "SFANDOM & KAIRO · {g["label"]}"', f'meta: "{t.strftime("%Y.%m.%d %H:%M")} KST · {a["name"].upper()} vs {h["name"].upper()} · 경기 전 프리뷰"',
+          f'kicker: "SFANDOM · {g["label"]}"', f'meta: "{t.strftime("%Y.%m.%d %H:%M")} KST · {a["name"].upper()} vs {h["name"].upper()} · 경기 전 프리뷰"',
           'league: "SOCCER"', 'image: ""', 'image_alt: ""', 'credit: ""', f'slug: "{slug}"', f'special: "{feature_id}"',
           f'away: "{(a["abbr"] or a["name"]).upper()}"', f'home: "{(h["abbr"] or h["name"]).upper()}"', f'kst: "{kst}"',
           'glance: [["핵심", "확인 중"], ["변수", "확인 중"], ["시선", "확인 중"]]',

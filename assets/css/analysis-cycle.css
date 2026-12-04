@@ -1,4 +1,4 @@
-/* Site 04 · KAIRO pregame/aftergame editorial framework, scoped to cycle-guide. */
+/* Site 04 · pregame/aftergame editorial framework, scoped to cycle-guide. */
 .cycle-guide{margin-top:25px;margin-bottom:5px}
 .cycle-guide__head{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:28px;align-items:end;margin-bottom:19px}
 .cycle-guide__eyebrow{display:inline-block;color:#ff899d;font-size:14px;font-weight:700;letter-spacing:1.5px;font-family:var(--head)}

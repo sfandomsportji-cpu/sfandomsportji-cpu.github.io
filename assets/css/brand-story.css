@@ -1,4 +1,4 @@
-/* SFANDOM × KAIRO brand story, site item 01 (2026-10-12).
+/* SFANDOM brand story, site item 01 (2026-10-12).
    Additive, intentionally scoped styles. Existing hero, content and logos untouched. */
 .sf-identity{padding:52px 0 54px;border-top:2px solid #bf4154;border-bottom:1px solid #242630;background:radial-gradient(circle at 92% 16%,rgba(191,69,82,.11),transparent 33%),#0f1016}
 .sf-identity__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}

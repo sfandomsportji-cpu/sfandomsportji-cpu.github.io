@@ -76,7 +76,7 @@ class Article:
         self.sources = fm.get('sources', []) or []
         self.subtitle = fm.get('subtitle', '')
         self.image = fm.get('image', '')  # 일부 기사에 이미지가 없어도 빌드 유지
-        # KAIRO 전망·분석 기사처럼 에디션/사진 출처 머리말이 없는 글도 빌드가 멈추지 않게 기본값을 둔다
+        # 전망·분석 기사처럼 에디션/사진 출처 머리말이 없는 글도 빌드가 멈추지 않게 기본값을 둔다
         self.credit = fm.get('credit', '')
         self.image_alt = fm.get('image_alt', '')
         self.edition = fm.get('edition', '')
@@ -161,7 +161,7 @@ def auto_editions() -> None:
         m, dd = int(d[5:7]), int(d[8:10])
         EDITIONS[d] = {
             'title': f'{m}월 {dd}일, 오늘의 분석 {len(games)}경기',
-            'subtitle': f'SFANDOM × KAIRO · {leagues}',
+            'subtitle': f'SFANDOM · {leagues}',
             'intro': f'{m}월 {dd}일 에디션. {names} 경기 분석과 어제 경기 결과를 한데 모았어요. 시간은 모두 한국시간(KST)이에요.',
             'items': [a.file[:-3] for a in group], 'auto': True}
 
@@ -447,7 +447,7 @@ def render_body(a: Article) -> str:
         elif b.startswith('::: split'):
             out.append(render_split(b))
         elif b.startswith('::: angle'):
-            label = b.splitlines()[0][9:].strip() or 'KAIRO ANGLE'
+            label = b.splitlines()[0][9:].strip() or 'SFANDOM ANGLE'
             text = ' '.join(b.splitlines()[1:-1])
             out.append(f'<aside class="angle" aria-label="{esc(label)}"><small>{esc(label)}</small><p>{inline(text)}</p></aside>')
         elif b.startswith('## '):
@@ -724,8 +724,8 @@ def an_banner(a: Article) -> str:
 
 
 def an_detail(a: Article) -> str:
-    """펼쳤을 때 보이는 상세: 경기 숫자(stats 블록)와 KAIRO VIEW(angle 블록), 전문 링크."""
-    stats, view_title, view = [], 'KAIRO VIEW', ''
+    """펼쳤을 때 보이는 상세: 경기 숫자(stats 블록)와 SFANDOM VIEW(angle 블록), 전문 링크."""
+    stats, view_title, view = [], 'SFANDOM VIEW', ''
     m = re.search(r'::: stats\n(.*?)\n:::', a.body, re.S)
     if m:
         for line in m.group(1).splitlines():
@@ -1115,7 +1115,7 @@ def today_analysis() -> str:
     foot_style = '' if show_edition else ' style="grid-template-columns:1fr"'
     return (f'<section class="wrap sec" id="today-analysis" aria-labelledby="taTitle">'
             f'<div class="sec-head"><h2 class="sec-title" id="taTitle">'
-            f'SFANDOM &amp; KAIRO <span class="outline">ANALYSIS</span> '
+            f'SFANDOM <span class="outline">ANALYSIS</span> '
             f'<span class="kr">{esc(header_sub)}</span>{rate}</h2>'
             f'<a class="more" href="{all_href}">{all_label}</a></div>'
             f'<div class="an-my" data-my hidden><b>MY TEAM</b><span data-my-chips></span></div>'
@@ -1231,7 +1231,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
            noindex: bool = False, active: str = '', og_type: str = 'website') -> str:
     full_title = title if title.startswith('SFANDOM') else f'{title} | SFANDOM'
     desc = meta_clip(description or SITE['description'])
-    img = image or f'{BASE}/assets/share/sfandom-social-20261010.png'
+    img = image or f'{BASE}/assets/share/sfandom-social-20261204.png'
     if img.startswith('/'):
         img = f'{BASE}{img}'  # SNS crawlers need an absolute image URL.
     social_card = img.startswith(f'{BASE}/assets/share/')  # 대표 카드 · 글별 카드 모두 1200x630 PNG
@@ -1275,7 +1275,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{esc(img)}">
 <meta property="og:image:secure_url" content="{esc(img)}">
-{image_hints}<meta property="og:image:alt" content="{esc('SFANDOM & KAIRO 스포츠 팬 커뮤니티' if img.endswith('sfandom-social-20261010.png') else full_title)}">
+{image_hints}<meta property="og:image:alt" content="{esc('SFANDOM 스포츠 팬 커뮤니티' if img.endswith('sfandom-social-20261204.png') else full_title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{esc(img)}">
 <meta name="twitter:title" content="{esc(full_title)}">
@@ -1705,37 +1705,7 @@ def related(a: Article, n: int = 5) -> list[Article]:
     return (same + others)[:n]
 
 
-# ── SFANDOM & KAIRO MAGAZINE: approved independent editorial layout ──
-def prepare_kairo_magazine_media():
-    # Keep immutable provided source bytes; generate JPEG files only when absent.
-    import base64
-    from io import BytesIO
-    for manifest in sorted((CONTENT / 'kairo-vol001').glob('*-media.json')):
-        for relative, encoded in json.loads(manifest.read_text(encoding='utf-8')).items():
-            target = ROOT / relative
-            if target.exists():
-                continue
-            from PIL import Image
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with Image.open(BytesIO(base64.b64decode(encoded))) as im:
-                im.convert('RGB').save(target, format='JPEG', quality=90, optimize=True)
-
-
-def build_kairo_magazine(a: Article):
-    body = (CONTENT / 'kairo-vol001' / (a.kairo_story + '.html')).read_text(encoding='utf-8')
-    page = layout(a.headline, body, path=a.url, description=a.excerpt, image=a.image,
-                  og_type='article', active='/magazine/')
-    page = page.replace('</head>', '<link rel="stylesheet" href="/assets/css/kairo-magazine.css?v='
-                        + av('/assets/css/kairo-magazine.css') + '"></head>', 1)
-    write(a.url, page, lastmod=a.date,
-          search={'u': a.url, 't': a.headline, 's': a.subtitle, 'k': a.section,
-                  'd': a.date_dot, 'x': a.excerpt})
-
-
 def build_article(a: Article):
-    if a.kind == 'magazine' and getattr(a, 'kairo_story', ''):
-        build_kairo_magazine(a)
-        return
     section_url = {'news': '/news/', 'analysis': '/analysis/', 'magazine': '/magazine/'}[a.kind]
     trail = [(a.section, section_url)]
     if a.kind == 'analysis':
@@ -1793,7 +1763,7 @@ def build_article(a: Article):
     <div class="kick"><span class="chip">{esc(a.section)} · {esc(a.league)}</span><span class="tag">{esc(a.kicker)}</span></div>
     <h1>{esc(a.title)}</h1>
     {f'<p class="sub">{esc(a.subtitle)}</p>' if a.subtitle else ''}
-    <div class="byline"><span>글 <b>SFANDOM & KAIRO</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
+    <div class="byline"><span>글 <b>SFANDOM</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
   </header>
   <div class="article-grid">
     <article>
@@ -2882,7 +2852,6 @@ def build_specials():
 def main():
     clean_generated()
     prepare_weekly()
-    prepare_kairo_magazine_media()
     build_home()
     for a in ARTICLES:
         build_article(a)

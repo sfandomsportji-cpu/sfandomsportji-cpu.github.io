@@ -51,7 +51,7 @@ def index(catalog, by_key, esc, kind=''):
         return ''
     return (
         '<section class="wrap editorial-links__index" aria-labelledby="editorialIndexTitle">'
-        '<div class="editorial-links__heading"><span>KAIRO · LINKED EDITORIAL</span>'
+        '<div class="editorial-links__heading"><span>SFANDOM · LINKED EDITORIAL</span>'
         '<h2 id="editorialIndexTitle">같은 경기라도, 읽는 목적은 다릅니다.</h2>'
         '<p>경기 전 원문을 종료 뒤에 고쳐 쓰지 않습니다. 겹치는 주제는 연결하고, '
         '다른 관점은 독립 기사로 보존합니다.</p></div>'

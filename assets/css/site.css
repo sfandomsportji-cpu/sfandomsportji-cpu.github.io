@@ -775,7 +775,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .news-list .nl .art-thumb .w{font-weight:700;letter-spacing:1px;text-shadow:0 2px 5px #06080e;font-size:clamp(15px,2vw,24px)!important;color:#fff!important;opacity:1!important;font-family:var(--head)}
 @media(max-width:700px){.figure.dodgers-feature{min-height:250px!important}.figure.dodgers-feature img{width:75%!important;height:150px!important}}
 
-/* SFANDOM x KAIRO 2026-10-09 | logo-only approval
+/* SFANDOM 2026-10-09 | logo-only approval
    Official MLB/NBA SVGs; no changes to hero, content, scores, or page layout. */
 
 /* Source HTML renders both home and away logo first; no CSS order inversion. */
@@ -792,7 +792,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 }
 /* SFANDOM logo-only patch end */
 
-/* SFANDOM x KAIRO — 60 league marks, unified 2026-10-09
+/* SFANDOM — 60 league marks, unified 2026-10-09
    Keep SVG artwork/brand colors and the accepted site composition unchanged.
    Consistent footprint, no added faux icons or decorative panels. */
 .tlogo-wrap:not(.nologo){box-sizing:border-box;width:56px;height:56px;padding:1px;background:transparent;border:0;border-radius:0;box-shadow:none}
@@ -1625,12 +1625,12 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 /* Analysis cards: equalize the visible ink area of both team logos (keeps --oy optical centering). */
 #today-analysis .tlogo{transform:translateY(var(--oy,0%)) scale(var(--ls,1))}
 
-/* KAIRO home feature: KBO crest visual balance (2026-10-29) */
+/* Home feature: KBO crest visual balance (2026-10-29) */
 #today-analysis .ta-stage .tlogo-wrap.kbo{width:132px;height:132px;min-width:132px;padding:0;display:flex;align-items:center;justify-content:center;overflow:visible;background:transparent;border:0}
 #today-analysis .ta-stage .tlogo-wrap.kbo .tlogo{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
 @media(max-width:700px){#today-analysis .ta-stage .tlogo-wrap.kbo{width:96px;height:96px;min-width:96px}#today-analysis .ta-stage{gap:18px}}
 
-/* KAIRO KBO optical logo adjustment: Samsung and KIA (2026-10-29) */
+/* KBO optical logo adjustment: Samsung and KIA (2026-10-29) */
 #today-analysis .ta-stage .tlogo-wrap.kbo .tlogo[alt^="KIA"]{transform:translateY(0) scale(1.10);transform-origin:center}
 #today-analysis .ta-stage .tlogo-wrap.kbo .tlogo[alt^="SAMSUNG"]{transform:translateY(0) scale(1.15);transform-origin:center}
 

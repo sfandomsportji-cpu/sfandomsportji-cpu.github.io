@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / 'assets' / 'share' / 'sfandom-social-20261010.png'
+OUTPUT = ROOT / 'assets' / 'share' / 'sfandom-social-20261204.png'
 MARK = ROOT / 'assets' / 'brand' / 'sfandom-mark-512.png'
 W, H = 1200, 630
 
@@ -40,8 +40,7 @@ def main():
     else:
         draw.rounded_rectangle((90, 144, 355, 412), radius=30, fill=(1, 3, 21, 255))
         draw.text((142, 215), 'SF', font=font(98, True), fill=(250, 250, 252, 255))
-    draw.text((414, 178), 'SFANDOM', font=font(99, True), fill=(249, 250, 253, 255))
-    draw.text((421, 310), '& KAIRO', font=font(57, True), fill=(245, 65, 85, 255))
+    draw.text((414, 232), 'SFANDOM', font=font(99, True), fill=(249, 250, 253, 255))
     draw.line((422, 405, 1103, 405), fill=(245, 245, 245, 60), width=2)
     draw.text((423, 426), 'SPORTS  |  ANALYSIS  |  COMMUNITY', font=font(23, True), fill=(213, 222, 238, 255))
     draw.text((423, 479), 'PLAY FIRST. ANALYSIS NEXT.', font=font(22), fill=(167, 180, 199, 255))
