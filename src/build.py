@@ -1705,7 +1705,37 @@ def related(a: Article, n: int = 5) -> list[Article]:
     return (same + others)[:n]
 
 
+# ── SFANDOM MAGAZINE: approved independent editorial layout ──
+def prepare_kairo_magazine_media():
+    # Keep immutable provided source bytes; generate JPEG files only when absent.
+    import base64
+    from io import BytesIO
+    for manifest in sorted((CONTENT / 'kairo-vol001').glob('*-media.json')):
+        for relative, encoded in json.loads(manifest.read_text(encoding='utf-8')).items():
+            target = ROOT / relative
+            if target.exists():
+                continue
+            from PIL import Image
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(BytesIO(base64.b64decode(encoded))) as im:
+                im.convert('RGB').save(target, format='JPEG', quality=90, optimize=True)
+
+
+def build_kairo_magazine(a: Article):
+    body = (CONTENT / 'kairo-vol001' / (a.kairo_story + '.html')).read_text(encoding='utf-8')
+    page = layout(a.headline, body, path=a.url, description=a.excerpt, image=a.image,
+                  og_type='article', active='/magazine/')
+    page = page.replace('</head>', '<link rel="stylesheet" href="/assets/css/kairo-magazine.css?v='
+                        + av('/assets/css/kairo-magazine.css') + '"></head>', 1)
+    write(a.url, page, lastmod=a.date,
+          search={'u': a.url, 't': a.headline, 's': a.subtitle, 'k': a.section,
+                  'd': a.date_dot, 'x': a.excerpt})
+
+
 def build_article(a: Article):
+    if a.kind == 'magazine' and getattr(a, 'kairo_story', ''):
+        build_kairo_magazine(a)
+        return
     section_url = {'news': '/news/', 'analysis': '/analysis/', 'magazine': '/magazine/'}[a.kind]
     trail = [(a.section, section_url)]
     if a.kind == 'analysis':
@@ -2852,6 +2882,7 @@ def build_specials():
 def main():
     clean_generated()
     prepare_weekly()
+    prepare_kairo_magazine_media()
     build_home()
     for a in ARTICLES:
         build_article(a)
