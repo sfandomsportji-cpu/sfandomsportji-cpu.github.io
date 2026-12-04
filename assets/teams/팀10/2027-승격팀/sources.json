@@ -1,0 +1,37 @@
+{
+  "as_of_kst": "2026-12-04",
+  "scope": "2027년 남자 1부 리그 승격 확정팀",
+  "confirmation_source": "https://www.hani.co.kr/arti/sports/soccer/1289938.html",
+  "clubs": [
+    {
+      "club": "수원 삼성 블루윙즈",
+      "association": "한국",
+      "from_league": "K리그2",
+      "from_season": "2026",
+      "from_rank": 1,
+      "to_league": "K리그1",
+      "to_season": "2027",
+      "qualification": "자동 승격",
+      "logo": "suwon-samsung-bluewings.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-2/suwon-samsung-bluewings.svg"
+      },
+      "sha256": "c8dadd51444f1a32ff6f63896c2f3eeb98c69b4668c411adefd71ef21d79c0cb"
+    },
+    {
+      "club": "수원FC",
+      "association": "한국",
+      "from_league": "K리그2",
+      "from_season": "2026",
+      "from_rank": 2,
+      "to_league": "K리그1",
+      "to_season": "2027",
+      "qualification": "자동 승격",
+      "logo": "suwon-fc.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-2/suwon-fc.svg"
+      },
+      "sha256": "e6b3403a4608f83bf362d9ac82994839766ef5cddb6699707ffbbbe7728bfcbe"
+    }
+  ]
+}

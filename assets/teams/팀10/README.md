@@ -16,3 +16,5 @@
 | 호주 | [A리그 멘](australia/) | 2026/27 | Macarthur FC | Central Coast Mariners FC |
 
 리그 폴더마다 순위표, 구단별 엠블럼 파일, 출처와 SHA-256을 담은 `sources.json`이 있습니다.
+
+[2027년 1부 승격 확정팀](2027-승격팀/)
