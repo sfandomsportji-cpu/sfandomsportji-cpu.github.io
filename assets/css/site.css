@@ -17,7 +17,7 @@ button,input,textarea{font:inherit;color:inherit}
 .accent{color:var(--red)}
 .muted{color:var(--muted)}
 /* ── 헤더 ── */
-.site-header{position:sticky;top:0;z-index:30;background:rgba(11,11,15,.96);backdrop-filter:blur(8px);border-bottom:4px solid var(--red)}
+.site-header{position:sticky;top:0;z-index:30;background:rgba(11,11,15,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--red)}
 .header-in{display:flex;align-items:center;gap:32px;height:84px}
 .logo{white-space:nowrap;flex-shrink:0;font-family:var(--display);font-size:41.6px;letter-spacing:.01em;line-height:1;color:#fff}
 .logo:hover{color:#fff}.logo span{color:var(--red)}
@@ -564,7 +564,7 @@ main{display:block}
 .thread-head[hidden]{display:none}
 .thread-head strong{font-family:var(--display);font-weight:600;font-size:22.4px;letter-spacing:.01em;flex:1}
 .composer .row3{display:grid;grid-template-columns:160px 200px 1fr;gap:12px}
-.msg-box{border-top:5px solid var(--red)}
+.msg-box{border-top:1px solid var(--red)}
 .msg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .msg-head h2{margin:0;font-weight:400;font-size:40px;line-height:1}
 .msg-head .kr{font-family:var(--head);font-size:18px;color:var(--text-3)}
