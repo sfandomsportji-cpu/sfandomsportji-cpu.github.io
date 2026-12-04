@@ -1,0 +1,141 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "england",
+  "association": "잉글랜드",
+  "league": "프리미어리그",
+  "season": "2026/27",
+  "standings_source": "https://www.espn.com/soccer/standings/_/league/ENG.1/season/2026",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Arsenal",
+      "played": 13,
+      "points": 30,
+      "logo": "arsenal-fc.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/arsenal-fc.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "a3ad4f044686b6292b8f9b8f2eae65109e3f1bf4b7677ce07be66c9927297c5f"
+    },
+    {
+      "rank": 2,
+      "club": "Manchester City",
+      "played": 13,
+      "points": 26,
+      "logo": "manchester-city.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/manchester-city.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "cc469bbafdbb900947d36d0790713b31c6527f9c298770d39848aab5fa6ff3f2"
+    },
+    {
+      "rank": 3,
+      "club": "Liverpool",
+      "played": 13,
+      "points": 25,
+      "logo": "liverpool-fc.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/liverpool-fc.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "bc0cdab4ad7fca467fbaf3c5b5280c92fc517ed5ee7392595286b89e64f2e91a"
+    },
+    {
+      "rank": 4,
+      "club": "Brighton & Hove Albion",
+      "played": 13,
+      "points": 23,
+      "logo": "brighton-hove-albion.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/brighton-hove-albion.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "bb32a56a98c55d52b3412e24bdb8f3c067bb93fe7d51f1e0178f530f268885ac"
+    },
+    {
+      "rank": 5,
+      "club": "AFC Bournemouth",
+      "played": 13,
+      "points": 22,
+      "logo": "afc-bournemouth.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/afc-bournemouth.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "657f52dfba612dfaa8523f5da73ae67034c109301d65d1c144502acac87d7522"
+    },
+    {
+      "rank": 6,
+      "club": "Brentford",
+      "played": 13,
+      "points": 21,
+      "logo": "brentford-fc.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/brentford-fc.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "04be6116091082ae1354a645202d91394a0e0e9f36cedef4961b643c40b49749"
+    },
+    {
+      "rank": 7,
+      "club": "Leeds United",
+      "played": 13,
+      "points": 20,
+      "logo": "leeds-united.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/leeds-united.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "2c45671a5212b74e47f7a87635e1121c84ad3971c2a700b0f925b9bb0c8bf08f"
+    },
+    {
+      "rank": 8,
+      "club": "Tottenham Hotspur",
+      "played": 13,
+      "points": 19,
+      "logo": "tottenham-hotspur.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/tottenham-hotspur.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "ccfac13dcd751631a22d747d9c89fdd3adb2c17b2ff34ec2127727a956d4d533"
+    },
+    {
+      "rank": 9,
+      "club": "Chelsea",
+      "played": 13,
+      "points": 19,
+      "logo": "chelsea-fc.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/chelsea-fc.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "b330a1ee83b2a9cc89fc3317abd9f9da5ad4d8a5edc9e88677aaa5e99b02971b"
+    },
+    {
+      "rank": 10,
+      "club": "Newcastle United",
+      "played": 13,
+      "points": 19,
+      "logo": "newcastle-united.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/premier-league/newcastle-united.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "8285f36ea4c9de20cd08d568222e2c74941b1f5a01d093c4853c44abfc5a3dd7"
+    }
+  ],
+  "crosscheck": "https://gpnirsa.org/tables/"
+}

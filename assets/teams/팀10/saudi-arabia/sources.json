@@ -1,0 +1,141 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "saudi-arabia",
+  "association": "사우디아라비아",
+  "league": "사우디 프로리그",
+  "season": "2026/27",
+  "standings_source": "https://www.espn.com/soccer/standings/_/league/KSA.1/season/2026",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Al Hilal",
+      "played": 13,
+      "points": 36,
+      "logo": "al-hilal.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/ae14a651fb584440979f8c4d02b89428_light.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "35be4b8c009bcaf58b487175efea35680a3c4e1491fb47faca8a25cd53059152"
+    },
+    {
+      "rank": 2,
+      "club": "Al Qadsiah",
+      "played": 13,
+      "points": 31,
+      "logo": "al-qadsiah.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/dd29e62730be4d848e1be4c244fbfe5f_light.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "4ed547f633e9579cc6fad7577b7e4db8176676ade7de6d0b88be25f4337a8f85"
+    },
+    {
+      "rank": 3,
+      "club": "Al Nassr",
+      "played": 13,
+      "points": 31,
+      "logo": "al-nassr.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/94263b19841944c38cb20892b176c862.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "fda5b6216a5cc00685365b5105dd208c98a8fdc137f238c8de424a5c900758f0"
+    },
+    {
+      "rank": 4,
+      "club": "Al Ahli",
+      "played": 13,
+      "points": 27,
+      "logo": "al-ahli.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/efdd3327b51d4fbd95b83d784301d411_light.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "fc304b842856e3dcf01d785ee55875a68ed996c7c9f0cf818895afb54a8a2184"
+    },
+    {
+      "rank": 5,
+      "club": "Al Ittihad",
+      "played": 12,
+      "points": 27,
+      "logo": "al-ittihad.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/5c55f144687d497da1249c312392bb47.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "7f7e23383b54ac97938bd7dc7ac27a34704ac81d0300c9b08b786a17cd243081"
+    },
+    {
+      "rank": 6,
+      "club": "NEOM SC",
+      "played": 13,
+      "points": 22,
+      "logo": "neom-sc.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/aaac358d37704691aadcfd92ebd53c7b_light.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "555b67d562ae8c29a7abf2930549cb813426e37302906ed1de4c03108bd1fe0c"
+    },
+    {
+      "rank": 7,
+      "club": "Al Shabab",
+      "played": 13,
+      "points": 20,
+      "logo": "al-shabab.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/8169ad25b0754c44a49375717b3f9fb2.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "17dbb49c449d8d1e8918094f8e0e18e6bde2640180411ad54799f0509eb34940"
+    },
+    {
+      "rank": 8,
+      "club": "Al Ettifaq",
+      "played": 14,
+      "points": 19,
+      "logo": "al-ettifaq.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/ab988d0ad28b419b96ab3cf2c49e0f6f_light.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "6004adc994d2df6d4e4adfe9987c9dd927ee180374926af4bebd1324271717bc"
+    },
+    {
+      "rank": 9,
+      "club": "Diriyah Club",
+      "played": 14,
+      "points": 16,
+      "logo": "diriyah-club.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/1a2a221d20d34ffa8f41246ce61f2079_light.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "3a0087d8179ab4d41d12cfca1c9c555ceb516946a578215fd4b9178e773e0810"
+    },
+    {
+      "rank": 10,
+      "club": "Al Khaleej",
+      "played": 13,
+      "points": 15,
+      "logo": "al-khaleej.webp",
+      "logo_source": {
+        "url": "https://media-sdp.spl.com.sa/clubLogos/6bb24501d8c04b7e8cbd05fe89d8910f.webp"
+      },
+      "width": 512,
+      "height": 512,
+      "sha256": "47416223eb2653ed1e7969b412dafceda268dada8f5fc899c0f380fa041783f6"
+    }
+  ],
+  "crosscheck": "https://www.spl.com.sa/en/index"
+}

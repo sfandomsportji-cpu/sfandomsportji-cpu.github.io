@@ -1,0 +1,142 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "spain",
+  "association": "스페인",
+  "league": "라리가",
+  "season": "2026/27",
+  "standings_source": "https://www.espn.com/soccer/standings/_/league/ESP.1/season/2026",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Barcelona",
+      "played": 15,
+      "points": 42,
+      "logo": "fc-barcelona.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/fc-barcelona.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "115bad573e66f5c9b2e326a3ed6979c5fec2559c40d5ee2ef02a8e9774d24dc0"
+    },
+    {
+      "rank": 2,
+      "club": "Real Madrid",
+      "played": 15,
+      "points": 36,
+      "logo": "real-madrid.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/real-madrid.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "64a3f808a067b89ad7aec392e100951a85189cc50688e11bd91d84e3f2967a1d"
+    },
+    {
+      "rank": 3,
+      "club": "Atlético Madrid",
+      "played": 15,
+      "points": 34,
+      "logo": "atletico-de-madrid.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/atletico-de-madrid.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "a111593f6c1570ce496624628233e84568741397d6d9764cc089f4fc1074b696"
+    },
+    {
+      "rank": 4,
+      "club": "Real Betis",
+      "played": 14,
+      "points": 27,
+      "logo": "real-betis-balompie.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/real-betis-balompie.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "cacc73be2c05879f7d7bd063e1deb72cf3b48d01de2c3c4cddfb0aa6ef2d6e3b"
+    },
+    {
+      "rank": 5,
+      "club": "Sevilla",
+      "played": 14,
+      "points": 22,
+      "logo": "sevilla-fc-hd.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/sevilla-fc-hd.png",
+        "source": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png"
+      },
+      "width": 500,
+      "height": 500,
+      "sha256": "992624b39a65ae153e9754ba302596d234faafe95062ca5d9b3095ac56211988"
+    },
+    {
+      "rank": 6,
+      "club": "Real Sociedad",
+      "played": 15,
+      "points": 22,
+      "logo": "real-sociedad.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/real-sociedad.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "bf13daf42bab04cb88c67d73a5c7ef044fecb8ee9f65490260d92c0c24217c28"
+    },
+    {
+      "rank": 7,
+      "club": "Racing Santander",
+      "played": 14,
+      "points": 20,
+      "logo": "racing-santander.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/racing-santander.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "c36769dab38d666f2bfa601c4bf40a5fd86b18bc867c68a7ee1b42fbf6afbab3"
+    },
+    {
+      "rank": 8,
+      "club": "Athletic Club",
+      "played": 13,
+      "points": 19,
+      "logo": "athletic-bilbao.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/athletic-bilbao.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "1b14204cc3afd47bea3f1588e5b26594cfd8395c628e61cdd537825188b1b57c"
+    },
+    {
+      "rank": 9,
+      "club": "Alavés",
+      "played": 14,
+      "points": 19,
+      "logo": "deportivo-alaves.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/deportivo-alaves.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "cdb3725c224c1bd5742f084845ed6a14f407aac37807758191f225146dd47378"
+    },
+    {
+      "rank": 10,
+      "club": "Villarreal",
+      "played": 14,
+      "points": 18,
+      "logo": "villarreal-cf.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/la-liga/villarreal-cf.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "14cfc14432a5c62050714be58fcf4a707849603acef9a579bfd7e274916a081e"
+    }
+  ],
+  "crosscheck": "https://gpnirsa.org/tables/"
+}

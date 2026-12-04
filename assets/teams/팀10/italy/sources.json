@@ -1,0 +1,141 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "italy",
+  "association": "이탈리아",
+  "league": "세리에 A",
+  "season": "2026/27",
+  "standings_source": "https://www.espn.com/soccer/standings/_/league/ITA.1/season/2026",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Lazio",
+      "played": 13,
+      "points": 35,
+      "logo": "ss-lazio.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/ss-lazio.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "eb3114c7f704cda4f726d9f6d9840946ef7778cb65eb33e6a4a25ad114bdf94a"
+    },
+    {
+      "rank": 2,
+      "club": "AS Roma",
+      "played": 13,
+      "points": 33,
+      "logo": "as-roma.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/as-roma.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "56b4077591336f465e9aefb0182a0627c2f17eb951559e8a34e7203af80d5d9a"
+    },
+    {
+      "rank": 3,
+      "club": "Internazionale",
+      "played": 13,
+      "points": 32,
+      "logo": "inter-milan.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/inter-milan.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "0a7c7da7598737572dd20295b7232ef59fc9e2d8d9454534aafef0303bdf5db5"
+    },
+    {
+      "rank": 4,
+      "club": "AC Milan",
+      "played": 13,
+      "points": 30,
+      "logo": "ac-milan.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/ac-milan.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "2dbf7c00965ede1ba39186bfc2d90e90cca069fe1129dc8f41f26b7d60a5f416"
+    },
+    {
+      "rank": 5,
+      "club": "Como",
+      "played": 13,
+      "points": 29,
+      "logo": "como-1907.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/como-1907.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "2392352fa7e7bbde03e598bbe6e9b527dcecff64b46513dbeaaccdb72d083b61"
+    },
+    {
+      "rank": 6,
+      "club": "Frosinone",
+      "played": 13,
+      "points": 23,
+      "logo": "frosinone-calcio.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/frosinone-calcio.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "2ea743ce8a708e5c15fc9b0c9893787dfaf19ce2f3bec83510bee9342ec0013a"
+    },
+    {
+      "rank": 7,
+      "club": "Juventus",
+      "played": 13,
+      "points": 21,
+      "logo": "juventus-fc.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/juventus-fc.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "145a255a90898096f04a4152ebc3f9799ce0b676cf0dbcf72037dcdeb9129e17"
+    },
+    {
+      "rank": 8,
+      "club": "Napoli",
+      "played": 13,
+      "points": 19,
+      "logo": "ssc-napoli.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/ssc-napoli.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "7382d0fa4e186d4592c8ad9ac6fdc0973ea2f93c431fa65d5c5dbf2f1ab5eec7"
+    },
+    {
+      "rank": 9,
+      "club": "Bologna",
+      "played": 13,
+      "points": 19,
+      "logo": "bologna-fc-1909.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/bologna-fc-1909.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "b467aaf0a4a898996d961e973cbfdf56c6b63fa50f0f973fd19131a6a734a93b"
+    },
+    {
+      "rank": 10,
+      "club": "Atalanta",
+      "played": 13,
+      "points": 18,
+      "logo": "atalanta-bc.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/serie-a/atalanta-bc.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "4c349dfb0de734061a42cbcd220235ede0f28fc3d738aa9312cb0faf692cec15"
+    }
+  ],
+  "crosscheck": "https://gpnirsa.org/tables/"
+}

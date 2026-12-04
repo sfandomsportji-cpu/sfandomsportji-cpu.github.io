@@ -1,0 +1,124 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "south-korea",
+  "association": "한국",
+  "league": "K리그1",
+  "season": "2026",
+  "standings_source": "https://www.kleague.com/club/club.do?teamId=K35",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "FC서울",
+      "played": 37,
+      "points": 73,
+      "logo": "fc-seoul.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/fc-seoul.svg"
+      },
+      "sha256": "f0cbc42e7007f89ce86435c75a3cf8ca044be10449493ef8280137c3c418c696"
+    },
+    {
+      "rank": 2,
+      "club": "울산 HD",
+      "played": 37,
+      "points": 57,
+      "logo": "ulsan-hd.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/ulsan-hd.svg"
+      },
+      "sha256": "8ef903b74526b7b1171f81c87c6495a388a0742e7291930299919ed56a123e4d"
+    },
+    {
+      "rank": 3,
+      "club": "대전 하나 시티즌",
+      "played": 37,
+      "points": 56,
+      "logo": "daejeon-hana-citizen.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/daejeon-hana-citizen.svg"
+      },
+      "sha256": "4fcbf4c7b3633025b8d45f7d91f1c856b2f0d8f73d316cfec7a3689f70e59d4a"
+    },
+    {
+      "rank": 4,
+      "club": "강원 FC",
+      "played": 37,
+      "points": 54,
+      "logo": "gangwon-fc.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/gangwon-fc.svg"
+      },
+      "sha256": "e3c990271e61b4414921e8f1c9a83b0b9a35fa5e0e00990c78fe5739e7ca15fb"
+    },
+    {
+      "rank": 5,
+      "club": "전북 현대 모터스",
+      "played": 37,
+      "points": 52,
+      "logo": "jeonbuk-hyundai-motors.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/jeonbuk-hyundai-motors.svg"
+      },
+      "sha256": "0712a6560fa90fd4547454cf0d808ba0a0ef9daa62b2e8d088d86b2bf8d2ff03"
+    },
+    {
+      "rank": 6,
+      "club": "인천 유나이티드",
+      "played": 37,
+      "points": 52,
+      "logo": "incheon-united.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/incheon-united.svg"
+      },
+      "sha256": "88d374825292d70a42eddff881e7252422ca8382f7e861731bae4462a835a402"
+    },
+    {
+      "rank": 7,
+      "club": "제주 SK FC",
+      "played": 37,
+      "points": 51,
+      "logo": "jeju-sk-fc.png",
+      "logo_source": {
+        "url": "https://www.kleague.com/assets/images/emblem/emblem_K04.png"
+      },
+      "width": 60,
+      "height": 60,
+      "sha256": "c0e5a86bf5bcaabb7c37e616fc2b02a3faa65ca9834f6fd574cb103a9712c83e"
+    },
+    {
+      "rank": 8,
+      "club": "FC안양",
+      "played": 37,
+      "points": 50,
+      "logo": "fc-anyang.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/fc-anyang.svg"
+      },
+      "sha256": "b91baecb53bbadd145880e29e0928a9dae3f73bb26dcaba92c29b6455377ecb8"
+    },
+    {
+      "rank": 9,
+      "club": "포항 스틸러스",
+      "played": 37,
+      "points": 45,
+      "logo": "pohang-steelers.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/pohang-steelers.svg"
+      },
+      "sha256": "4f382869b9369e275e23c1c61787872d255c3cbf22aced1c490a3c90189d2815"
+    },
+    {
+      "rank": 10,
+      "club": "김천 상무",
+      "played": 37,
+      "points": 41,
+      "logo": "gimcheon-sangmu.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/k-league-1/gimcheon-sangmu.svg"
+      },
+      "sha256": "8ef571dc4fcce65566b573bb3d8b428c794e27c3e147458e5662698e1dfbac0e"
+    }
+  ],
+  "crosscheck": "https://www.kleague.com/record/team.do",
+  "notes": "파이널 라운드가 진행 중인 37경기 시점 순위."
+}

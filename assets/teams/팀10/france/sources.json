@@ -1,0 +1,141 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "france",
+  "association": "프랑스",
+  "league": "리그 1",
+  "season": "2026/27",
+  "standings_source": "https://www.espn.com/soccer/standings/_/league/FRA.1/season/2026",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Paris Saint-Germain",
+      "played": 12,
+      "points": 29,
+      "logo": "paris-saint-germain.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/paris-saint-germain.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "deebaddea8388e3e7a356afcc4ee56078456d45c0644118c17c270029f1488f1"
+    },
+    {
+      "rank": 2,
+      "club": "Paris FC",
+      "played": 12,
+      "points": 23,
+      "logo": "paris-fc.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/paris-fc.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "69ee6c0e17f6bcdf98c4960f71469de3fba5f8d03f9d64cf476f8ceebca64c0e"
+    },
+    {
+      "rank": 3,
+      "club": "Marseille",
+      "played": 12,
+      "points": 21,
+      "logo": "olympique-marseille.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/olympique-marseille.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "11b088a814fa0926dcce6d8c6111ed3e4cea33c0838aac1200368abf6dfc5e43"
+    },
+    {
+      "rank": 4,
+      "club": "Brest",
+      "played": 12,
+      "points": 21,
+      "logo": "stade-brestois-29.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/stade-brestois-29.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "4a93ab132a42cb49dbe633259f20a3c96fc5a4b01433a642f3085ad451f55ba1"
+    },
+    {
+      "rank": 5,
+      "club": "Lille",
+      "played": 12,
+      "points": 21,
+      "logo": "losc-lille.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/losc-lille.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "634ff3ad567a7ec16a3f455d5bfff3d6a3a2947ec3dc55a71e037e7fa27e059c"
+    },
+    {
+      "rank": 6,
+      "club": "Nice",
+      "played": 12,
+      "points": 20,
+      "logo": "ogc-nice.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/ogc-nice.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "5e72474f0bc715de8d9cb7f32259c66b62f9e36c34fc7c6bc2e955431f999ec7"
+    },
+    {
+      "rank": 7,
+      "club": "Lyon",
+      "played": 12,
+      "points": 20,
+      "logo": "olympique-lyon.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/olympique-lyon.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "522c5387aaabd66f130c70c710c92a0e8bfe634c40ac64bdd1e31a406dc54b00"
+    },
+    {
+      "rank": 8,
+      "club": "AS Monaco",
+      "played": 12,
+      "points": 20,
+      "logo": "as-monaco.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/as-monaco.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "025b5a8e0004b79a0f30101a7cab4907a9632f42c2776d9fb167b949253cafad"
+    },
+    {
+      "rank": 9,
+      "club": "Lens",
+      "played": 12,
+      "points": 17,
+      "logo": "rc-lens.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/rc-lens.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "7687ad7637a9a65785dad69b247d5c1aba0747efad732702e350c67d03639496"
+    },
+    {
+      "rank": 10,
+      "club": "Toulouse",
+      "played": 12,
+      "points": 17,
+      "logo": "fc-toulouse.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/ligue-1/fc-toulouse.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "7a11e170d417c190a0ec4d361ae5901bb32a6302ab4d35af02972b1a8a3cf5d0"
+    }
+  ],
+  "crosscheck": "https://gpnirsa.org/tables/"
+}

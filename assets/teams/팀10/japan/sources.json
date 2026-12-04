@@ -1,0 +1,121 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "japan",
+  "association": "일본",
+  "league": "J1리그",
+  "season": "2026/27",
+  "standings_source": "https://www.fctokyo.co.jp/match/standings/",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "FC Tokyo",
+      "played": 17,
+      "points": 38,
+      "logo": "fc-tokyo.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/fc-tokyo.svg"
+      },
+      "sha256": "3431ac794a37cf257529f24faa371a1297c26b08badce667ae1ee7cfb538e825"
+    },
+    {
+      "rank": 2,
+      "club": "Kashiwa Reysol",
+      "played": 16,
+      "points": 34,
+      "logo": "kashiwa-reysol.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/kashiwa-reysol.svg"
+      },
+      "sha256": "d4976828d6076b42063cd53afba5303dda9e7ab5f8bfabb1fa71403f3124f469"
+    },
+    {
+      "rank": 3,
+      "club": "Machida Zelvia",
+      "played": 16,
+      "points": 33,
+      "logo": "machida-zelvia.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/machida-zelvia.svg"
+      },
+      "sha256": "92c45c72d3cebfc5eaed7e0904c3933bd691a95cc8b8522e311fe7c23edfea06"
+    },
+    {
+      "rank": 4,
+      "club": "Sanfrecce Hiroshima",
+      "played": 17,
+      "points": 32,
+      "logo": "sanfrecce-hiroshima.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/sanfrecce-hiroshima.svg"
+      },
+      "sha256": "e5e82d3d1022db611051f064c363ac4646a52982ea3a3cb7c2e2458360f28817"
+    },
+    {
+      "rank": 5,
+      "club": "Vissel Kobe",
+      "played": 16,
+      "points": 30,
+      "logo": "vissel-kobe.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/vissel-kobe.svg"
+      },
+      "sha256": "dd6b3443889c86a1723024f914f48c2b2dcf192cedbd435cb907978c71483e27"
+    },
+    {
+      "rank": 6,
+      "club": "Kawasaki Frontale",
+      "played": 17,
+      "points": 28,
+      "logo": "kawasaki-frontale.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/kawasaki-frontale.svg"
+      },
+      "sha256": "edabc99a39cf52efcf40c9047eeed0dea2b0eb7e74b0d9596db0b9bc5ac8689a"
+    },
+    {
+      "rank": 7,
+      "club": "Yokohama F. Marinos",
+      "played": 17,
+      "points": 27,
+      "logo": "yokohama-f-marinos.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/yokohama-f-marinos.svg"
+      },
+      "sha256": "356ce81abb4b5d75820729b63385963a01f7d0c82ffd017c955a7e1ef2ca4074"
+    },
+    {
+      "rank": 8,
+      "club": "Kashima Antlers",
+      "played": 16,
+      "points": 25,
+      "logo": "kashima-antlers.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/kashima-antlers.svg"
+      },
+      "sha256": "5470902f0e934d443d0d9651c5399bd1fd2c384fb9bc37f41f024c7ee479a5a4"
+    },
+    {
+      "rank": 9,
+      "club": "Fagiano Okayama",
+      "played": 17,
+      "points": 24,
+      "logo": "fagiano-okayama.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/fagiano-okayama.svg"
+      },
+      "sha256": "51d17fba6320cada0884f97d2570c508401f2fced53674c5e85312fe3c6e6401"
+    },
+    {
+      "rank": 10,
+      "club": "Urawa Red Diamonds",
+      "played": 17,
+      "points": 23,
+      "logo": "urawa-red-diamonds.svg",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/j1-league/urawa-red-diamonds.svg"
+      },
+      "sha256": "075c95e49d025432fcab963d6aaac2fbc3aceb9ff808c630ed9512430a57b90f"
+    }
+  ],
+  "crosscheck": "https://www.espn.com/soccer/standings/_/league/JPN.1/season/2026"
+}

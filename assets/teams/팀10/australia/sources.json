@@ -1,0 +1,136 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "australia",
+  "association": "호주",
+  "league": "A리그 멘",
+  "season": "2026/27",
+  "standings_source": "https://www.espn.com/soccer/standings/_/league/AUS.1/season/2026",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Macarthur FC",
+      "played": 6,
+      "points": 11,
+      "logo": "macarthur-fc.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/macarthur-fc-logo.svg"
+      },
+      "club_country": "AU",
+      "sha256": "29fbaa930ad486ce5f125b51001fce117ec248e4f89bc936a0ecbe90f2bb1207"
+    },
+    {
+      "rank": 2,
+      "club": "Wellington Phoenix",
+      "played": 5,
+      "points": 10,
+      "logo": "wellington-phoenix.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/wellington-phoenix-logo.svg"
+      },
+      "club_country": "NZ",
+      "sha256": "aa3278de13ba3d89581e4e954f9e5f470c795ae91d7b2a9d797235e169b820f5"
+    },
+    {
+      "rank": 3,
+      "club": "Auckland FC",
+      "played": 6,
+      "points": 9,
+      "logo": "auckland-fc.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/auckland-fc-svg-logo_c0466f.svg"
+      },
+      "club_country": "NZ",
+      "sha256": "e07a21133596cb0405b3c6558a3af6865efd8acbfb02c79db4fb2bc48a6a237c"
+    },
+    {
+      "rank": 4,
+      "club": "Western Sydney Wanderers FC",
+      "played": 5,
+      "points": 8,
+      "logo": "western-sydney-wanderers-fc.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/western-sydney-wanderes-logo.svg"
+      },
+      "club_country": "AU",
+      "sha256": "de074b10892bbbd9b168582045e46bc17b1c7b4c49ba32cbe963b073a3067f4d"
+    },
+    {
+      "rank": 5,
+      "club": "Sydney FC",
+      "played": 5,
+      "points": 8,
+      "logo": "sydney-fc.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/sydney-fc-logo.svg"
+      },
+      "club_country": "AU",
+      "sha256": "f0b5b95a37726e98449ebe805a092794aa0b8f685e9f274b738fc0bcc7442e04"
+    },
+    {
+      "rank": 6,
+      "club": "Brisbane Roar FC",
+      "played": 4,
+      "points": 8,
+      "logo": "brisbane-roar-fc.png",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2026/07/brisbane-roar.png"
+      },
+      "club_country": "AU",
+      "width": 1581,
+      "height": 2147,
+      "sha256": "c9f6f5224412f3c9447cb194fc4d5d9a6d0c9005a5a735eeac94db8ed6c105c8"
+    },
+    {
+      "rank": 7,
+      "club": "Perth Glory FC",
+      "played": 5,
+      "points": 7,
+      "logo": "perth-glory-fc.png",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2026/11/Perth_PGFC_MAIN-1.png"
+      },
+      "club_country": "AU",
+      "width": 300,
+      "height": 300,
+      "sha256": "6849d88d402df1a21398aa9d347fa303fcf9e189a0dba1bdc68c0deecfa136b7"
+    },
+    {
+      "rank": 8,
+      "club": "Melbourne City FC",
+      "played": 5,
+      "points": 7,
+      "logo": "melbourne-city-fc.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/melbourne-city-logo.svg"
+      },
+      "club_country": "AU",
+      "sha256": "142bb00afcad6f36802cd53c1b84788c4f20a7844f711657edffb774215e983d"
+    },
+    {
+      "rank": 9,
+      "club": "Melbourne Victory",
+      "played": 5,
+      "points": 4,
+      "logo": "melbourne-victory.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/melbourne-victory-logo.svg"
+      },
+      "club_country": "AU",
+      "sha256": "fd3f511eed13a78cb08534c958752198b291490e969fbf3361aee36268a6fa21"
+    },
+    {
+      "rank": 10,
+      "club": "Central Coast Mariners FC",
+      "played": 6,
+      "points": 3,
+      "logo": "central-coast-mariners-fc.svg",
+      "logo_source": {
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2024/05/Central_Coast_Mariners_logo.svg"
+      },
+      "club_country": "AU",
+      "sha256": "66b352cc4dbf95090b10d0a87ac4e0097e4c6623640678b163dede5804207e58"
+    }
+  ],
+  "crosscheck": "https://www.ninetyminutesplus.com/league/a-league/standings",
+  "notes": "리그 순위에 포함된 뉴질랜드 연고팀 웰링턴 피닉스와 오클랜드 FC를 포함."
+}

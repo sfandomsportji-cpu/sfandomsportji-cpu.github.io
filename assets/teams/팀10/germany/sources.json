@@ -1,0 +1,141 @@
+{
+  "as_of_kst": "2026-12-04",
+  "directory": "germany",
+  "association": "독일",
+  "league": "분데스리가",
+  "season": "2026/27",
+  "standings_source": "https://www.espn.com/soccer/standings/_/league/GER.1/season/2026",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Borussia Dortmund",
+      "played": 11,
+      "points": 24,
+      "logo": "borussia-dortmund.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/borussia-dortmund.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "6224c00dc0376cf74d96d15ff04de65d35c729da8b0870276a54f02a7ce7729b"
+    },
+    {
+      "rank": 2,
+      "club": "Bayern Munich",
+      "played": 11,
+      "points": 23,
+      "logo": "bayern-munich.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/bayern-munich.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "725c7d59e4bb089a3297fb8299ebe926f9c6bb1af46c2b45945698da9380a13d"
+    },
+    {
+      "rank": 3,
+      "club": "SC Freiburg",
+      "played": 11,
+      "points": 23,
+      "logo": "sc-freiburg.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/sc-freiburg.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "ff998a845de9f53ad21f33326d125717bb018a2a69c26678f533e28ff357f346"
+    },
+    {
+      "rank": 4,
+      "club": "RB Leipzig",
+      "played": 11,
+      "points": 22,
+      "logo": "rb-leipzig.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/rb-leipzig.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "d7aff81d6e7f491547f2a2fb48b19f548b8d8ddd374bbb757798d34133546e3d"
+    },
+    {
+      "rank": 5,
+      "club": "Bayer Leverkusen",
+      "played": 11,
+      "points": 22,
+      "logo": "bayer-04-leverkusen.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/bayer-04-leverkusen.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "ae01f5b056005b708bfc6ec54710984ec1536520a0a0c4c1954462db69273398"
+    },
+    {
+      "rank": 6,
+      "club": "Werder Bremen",
+      "played": 11,
+      "points": 19,
+      "logo": "sv-werder-bremen.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/sv-werder-bremen.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "76754f64c85552f78846117ddf82a29993f7d529edf180aa2828615aced21812"
+    },
+    {
+      "rank": 7,
+      "club": "Eintracht Frankfurt",
+      "played": 11,
+      "points": 16,
+      "logo": "eintracht-frankfurt.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/eintracht-frankfurt.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "66f935b1709bb9ad9b04c2a3d54c1fc98e8faa513a8c187022a996a0f11ac407"
+    },
+    {
+      "rank": 8,
+      "club": "FC Augsburg",
+      "played": 11,
+      "points": 15,
+      "logo": "fc-augsburg.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/fc-augsburg.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "4518b403505b7d71624f5a73538cefaa3c839f848df87cf4bd4e6dcb351c5f32"
+    },
+    {
+      "rank": 9,
+      "club": "VfB Stuttgart",
+      "played": 11,
+      "points": 14,
+      "logo": "vfb-stuttgart.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/vfb-stuttgart.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "76d2aa9cc7fe9272c175d8c6a37bc588808d48fcebefe29375c8f7acf64ea0cb"
+    },
+    {
+      "rank": 10,
+      "club": "FC Cologne",
+      "played": 11,
+      "points": 13,
+      "logo": "1-fc-koln.png",
+      "logo_source": {
+        "repository_path": "assets/teams/soccer/2026-27/bundesliga/1-fc-koln.png"
+      },
+      "width": 139,
+      "height": 181,
+      "sha256": "524dda6b95899ca20ffd70367fe69dee94b56aadba6c6920c9759d134aa97fb0"
+    }
+  ],
+  "crosscheck": "https://gpnirsa.org/tables/"
+}
