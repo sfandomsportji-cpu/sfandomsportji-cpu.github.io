@@ -1,44 +1,18 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-05T21:50+09:00",
+  "updated_at": "2026-12-06T01:15+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-05T21:50+09:00",
+      "checked_at": "2026-12-06T01:15+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-05T21:50+09:00",
+      "checked_at": "2026-12-06T01:15+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NBA-401910087",
-          "league": "NBA",
-          "start_kst": "2026-12-04T10:00+09:00",
-          "away": "CLE",
-          "home": "CHI",
-          "away_name": "Cleveland Cavaliers",
-          "home_name": "Chicago Bulls",
-          "status": "final",
-          "away_score": 116,
-          "home_score": 104,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910087/cavaliers-bulls"
-        },
-        {
-          "id": "NBA-401910089",
-          "league": "NBA",
-          "start_kst": "2026-12-04T12:00+09:00",
-          "away": "UTAH",
-          "home": "POR",
-          "away_name": "Utah Jazz",
-          "home_name": "Portland Trail Blazers",
-          "status": "final",
-          "away_score": 109,
-          "home_score": 118,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910089/jazz-trail-blazers"
-        },
         {
           "id": "NBA-401909450",
           "league": "NBA",
@@ -233,27 +207,40 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401937106/warriors-pelicans"
+        },
+        {
+          "id": "NBA-401937079",
+          "league": "NBA",
+          "start_kst": "2026-12-08T14:00+09:00",
+          "away": "TBD",
+          "home": "TBD",
+          "away_name": "TBD",
+          "home_name": "TBD",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401937079/tbd-tbd"
+        },
+        {
+          "id": "NBA-401937080",
+          "league": "NBA",
+          "start_kst": "2026-12-08T14:00+09:00",
+          "away": "TBD",
+          "home": "TBD",
+          "away_name": "TBD",
+          "home_name": "TBD",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401937080/tbd-tbd"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-05T21:50+09:00",
+      "checked_at": "2026-12-06T01:15+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NFL-401873096",
-          "league": "NFL",
-          "start_kst": "2026-12-04T10:15+09:00",
-          "away": "KC",
-          "home": "LAR",
-          "away_name": "Kansas City Chiefs",
-          "home_name": "Los Angeles Rams",
-          "status": "final",
-          "away_score": 17,
-          "home_score": 10,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873096/chiefs-rams"
-        },
         {
           "id": "NFL-401873095",
           "league": "NFL",
@@ -426,88 +413,10 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-05T21:50+09:00",
+      "checked_at": "2026-12-06T01:15+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NHL-401892849",
-          "league": "NHL",
-          "start_kst": "2026-12-04T10:00+09:00",
-          "away": "CHI",
-          "home": "NSH",
-          "away_name": "Chicago Blackhawks",
-          "home_name": "Nashville Predators",
-          "status": "final",
-          "away_score": 0,
-          "home_score": 6,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892849/blackhawks-predators"
-        },
-        {
-          "id": "NHL-401892850",
-          "league": "NHL",
-          "start_kst": "2026-12-04T10:00+09:00",
-          "away": "BUF",
-          "home": "CGY",
-          "away_name": "Buffalo Sabres",
-          "home_name": "Calgary Flames",
-          "status": "final",
-          "away_score": 4,
-          "home_score": 0,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892850/sabres-flames"
-        },
-        {
-          "id": "NHL-401892851",
-          "league": "NHL",
-          "start_kst": "2026-12-04T10:00+09:00",
-          "away": "WSH",
-          "home": "EDM",
-          "away_name": "Washington Capitals",
-          "home_name": "Edmonton Oilers",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 4,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892851/capitals-oilers"
-        },
-        {
-          "id": "NHL-401892852",
-          "league": "NHL",
-          "start_kst": "2026-12-04T12:00+09:00",
-          "away": "DAL",
-          "home": "SEA",
-          "away_name": "Dallas Stars",
-          "home_name": "Seattle Kraken",
-          "status": "final",
-          "away_score": 3,
-          "home_score": 4,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892852/stars-kraken"
-        },
-        {
-          "id": "NHL-401892853",
-          "league": "NHL",
-          "start_kst": "2026-12-04T12:00+09:00",
-          "away": "UTA",
-          "home": "VGK",
-          "away_name": "Utah Mammoth",
-          "home_name": "Vegas Golden Knights",
-          "status": "final",
-          "away_score": 1,
-          "home_score": 6,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892853/mammoth-golden-knights"
-        },
-        {
-          "id": "NHL-401892854",
-          "league": "NHL",
-          "start_kst": "2026-12-04T12:00+09:00",
-          "away": "MIN",
-          "home": "LA",
-          "away_name": "Minnesota Wild",
-          "home_name": "Los Angeles Kings",
-          "status": "final",
-          "away_score": 5,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892854/wild-kings"
-        },
         {
           "id": "NHL-401892855",
           "league": "NHL",
