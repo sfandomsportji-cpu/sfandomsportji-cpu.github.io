@@ -39,7 +39,7 @@ TEAM_COLORS = {
     "선덜랜드": "#F0463C", "토트넘": WHITE, "데포르티보": "#4C8DFF", "바르셀로나": "#D4457A",
     "맨시티": "#6CABDD", "아스널": "#F0455A", "유벤투스": WHITE, "코모": "#4C8DFF", "포르투": "#4C8DFF", "스포르팅": WHITE,
     "몬차": "#E8384F", "레버쿠젠": "#F0455A", "묀헨글라트바흐": WHITE, "애스턴 빌라": "#B07CFF", "크리스털 팰리스": "#4C8DFF",
-    "리즈": "#F2C94E", "입스위치": "#5AA2FF", "헐 시티": "#F5A623",
+    "리즈": "#F2C94E", "입스위치": "#5AA2FF", "헐 시티": "#F5A623", "셀타 비고": "#8AC3EE",
     # NBA (글 머리말의 영문 팀 이름)
     "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
     "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
