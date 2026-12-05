@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-06T01:36+09:00",
+  "updated_at": "2026-12-06T07:50+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-06T01:36+09:00",
+      "checked_at": "2026-12-06T07:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-06T01:36+09:00",
+      "checked_at": "2026-12-06T07:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -237,7 +237,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-06T01:36+09:00",
+      "checked_at": "2026-12-06T07:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -413,7 +413,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-06T01:36+09:00",
+      "checked_at": "2026-12-06T07:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -477,9 +477,9 @@
           "home": "BOS",
           "away_name": "Detroit Red Wings",
           "home_name": "Boston Bruins",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 3,
+          "home_score": 6,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892859/red-wings-bruins"
         },
         {
@@ -490,9 +490,9 @@
           "home": "MTL",
           "away_name": "Florida Panthers",
           "home_name": "Montreal Canadiens",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 2,
+          "home_score": 4,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892860/panthers-canadiens"
         },
         {
@@ -503,9 +503,9 @@
           "home": "NSH",
           "away_name": "Columbus Blue Jackets",
           "home_name": "Nashville Predators",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 2,
+          "home_score": 1,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892861/blue-jackets-predators"
         },
         {
@@ -516,9 +516,9 @@
           "home": "PIT",
           "away_name": "New Jersey Devils",
           "home_name": "Pittsburgh Penguins",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 7,
+          "home_score": 4,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892862/devils-penguins"
         },
         {
@@ -529,10 +529,10 @@
           "home": "CGY",
           "away_name": "Washington Capitals",
           "home_name": "Calgary Flames",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892863/capitals-flames"
+          "status": "live",
+          "away_score": 10,
+          "home_score": 2,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892863"
         },
         {
           "id": "NHL-401892864",
