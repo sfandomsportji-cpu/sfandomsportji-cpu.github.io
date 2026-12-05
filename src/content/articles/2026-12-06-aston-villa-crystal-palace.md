@@ -18,6 +18,9 @@ summary: ["크리스털 팰리스 · 13경기 2승 1무 10패 · 승점 7", "애
 glance: [["핵심", "빌라는 최근 리그 9경기 무패(4승 5무), 팰리스는 리그 7연패예요"], ["변수", "빌라는 직전 에버턴전 2–1 승, 팰리스는 직전 첼시 원정 1–2 패예요"], ["시선", "두 팀의 승점 차이는 11점이에요"]]
 poster: {"colors": ["#670e36", "#95bfe5", "#e6e6e6", "#2b2b2b"], "big": ["7", "18"], "labels": ["승점 · 13경기", "승점 · 13경기"], "kick": "12월 6일(일) 00:00 KST · 프리미어리그 14라운드"}
 sources: [{"label": "ESPN 크리스털 팰리스 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/384/crystal-palace"}, {"label": "ESPN 애스턴 빌라 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/362/aston-villa"}, {"label": "ESPN 프리미어리그 순위표", "url": "https://www.espn.com/soccer/table/_/league/eng.1"}, {"label": "맞대결 기록 (11v11)", "url": "https://www.11v11.com/"}]
+pick: "home"
+verdict: "애스턴 빌라 승"
+verdict_sub: "애스턴 빌라 승 방향"
 ---
 일요일 새벽 0시(한국시간), 프리미어리그 14라운드에서 애스턴 빌라와 크리스털 팰리스가 만나요. 빌라는 12월 3일 에버턴을 2–1로 이기고 리그 9경기 무패를 이어 가고 있어요. 팰리스는 첼시 원정에서 1–2로 지면서 리그 7연패가 됐어요. 리그 13경기를 치른 지금 승점은 빌라 18점, 팰리스 7점이에요. 두 팀의 최근 10경기와 지난 만남을 차례로 읽어 볼게요.
 

@@ -18,6 +18,9 @@ summary: ["코모 · 13경기 9승 2무 2패 · 승점 29", "몬차 · 13경기 
 glance: [["핵심", "코모는 최근 5경기 4승 1패(9득점 3실점), 몬차는 1승 4패(5득점 11실점)예요"], ["변수", "코모는 직전 유벤투스전 3–0 승, 몬차는 직전 AS 로마 원정 0–4 패예요"], ["시선", "두 팀의 승점 차이는 19점이에요"]]
 poster: {"colors": ["#d41e2b", "#2b2b2b", "#f4d3d7", "#e6e6e6"], "big": ["29", "10"], "labels": ["승점 · 13경기", "승점 · 13경기"], "kick": "12월 5일(토) 23:00 KST · 세리에 A 14라운드"}
 sources: [{"label": "ESPN 코모 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/2572/como"}, {"label": "ESPN 몬차 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/4007/monza"}, {"label": "ESPN 세리에 A 순위표", "url": "https://www.espn.com/soccer/table/_/league/ita.1"}, {"label": "맞대결 기록 (old.statarea.com)", "url": "https://old.statarea.com/"}]
+pick: "away"
+verdict: "코모 승"
+verdict_sub: "코모 승 방향"
 ---
 토요일 밤 11시(한국시간), 세리에 A 14라운드에서 몬차와 코모가 만나요. 코모는 직전 경기에서 유벤투스를 3–0으로 이겼고, 몬차는 AS 로마 원정에서 0–4로 졌어요. 리그 13경기를 치른 지금 승점은 코모가 29점, 몬차가 10점이에요. 최근 10경기 성적도 코모는 7승 1무 2패, 몬차는 3승 0무 7패로 많이 달라요. 두 팀의 최근 10경기와 지난 만남을 차례로 읽어 볼게요.
 

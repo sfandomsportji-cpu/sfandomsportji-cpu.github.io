@@ -18,6 +18,9 @@ summary: ["묀헨글라트바흐 · 11경기 1승 2무 8패 · 승점 5", "레�
 glance: [["핵심", "레버쿠젠은 최근 3경기 연속 승리, 묀헨글라트바흐는 최근 5경기 1승 2무 2패예요"], ["변수", "레버쿠젠은 직전 리그 도르트문트 원정 2–1 승, 글라트바흐는 직전 브레멘 원정 3–3 무예요"], ["시선", "두 팀의 승점 차이는 17점이에요"]]
 poster: {"colors": ["#e32221", "#1a1a1a", "#f4d3d7", "#e6e6e6"], "big": ["5", "22"], "labels": ["승점 · 11경기", "승점 · 11경기"], "kick": "12월 5일(토) 23:30 KST · 분데스리가 12라운드"}
 sources: [{"label": "ESPN 묀헨글라트바흐 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/268/borussia-monchengladbach"}, {"label": "ESPN 레버쿠젠 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/131/bayer-leverkusen"}, {"label": "ESPN 분데스리가 순위표", "url": "https://www.espn.com/soccer/table/_/league/ger.1"}, {"label": "맞대결 기록 (hs-data)", "url": "https://hs-data.com/"}]
+pick: "home"
+verdict: "레버쿠젠 승"
+verdict_sub: "레버쿠젠 승 방향"
 ---
 토요일 밤 11시 30분(한국시간), 분데스리가 12라운드에서 레버쿠젠과 묀헨글라트바흐가 만나요. 레버쿠젠은 직전 리그 경기에서 도르트문트 원정을 2–1로 이겼고, 묀헨글라트바흐는 베르더 브레멘 원정에서 3–3으로 비겼어요. 리그 11경기를 치른 지금 승점은 레버쿠젠 22점, 묀헨글라트바흐 5점이에요. 경기 전 순위표는 레버쿠젠이 5위, 묀헨글라트바흐가 18위예요. 두 팀의 최근 10경기와 지난 만남을 차례로 읽어 볼게요.
 

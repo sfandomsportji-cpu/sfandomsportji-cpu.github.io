@@ -18,6 +18,9 @@ summary: ["헐 시티 · 13경기 4승 6무 3패 · 승점 18", "본머스 · 13
 glance: [["핵심", "본머스는 최근 리그 7경기 무패(6승 1무), 헐 시티는 3경기 무패(2승 1무)예요"], ["변수", "본머스는 직전 브라이턴전 0–0 무, 헐 시티는 직전 노팅엄 포레스트전 1–1 무예요"], ["시선", "두 팀의 승점 차이는 4점이에요"]]
 poster: {"colors": ["#b3101e", "#2b2b2b", "#f4d3d7", "#e6e6e6"], "big": ["18", "22"], "labels": ["승점 · 13경기", "승점 · 13경기"], "kick": "12월 6일(일) 00:00 KST · 프리미어리그 14라운드"}
 sources: [{"label": "ESPN 헐 시티 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/306/hull-city"}, {"label": "ESPN 본머스 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/349/afc-bournemouth"}, {"label": "ESPN 프리미어리그 순위표", "url": "https://www.espn.com/soccer/table/_/league/eng.1"}, {"label": "맞대결 기록 (11v11)", "url": "https://www.11v11.com/"}]
+pick: "home"
+verdict: "본머스 승"
+verdict_sub: "본머스 승 방향"
 ---
 일요일 새벽 0시(한국시간), 프리미어리그 14라운드에서 본머스와 헐 시티가 만나요. 본머스는 직전 경기에서 브라이턴과 0–0으로 비겼고, 헐 시티도 노팅엄 포레스트와 1–1로 비겼어요. 두 팀 모두 무승부를 안고 만나는 경기예요. 리그 13경기를 치른 지금 승점은 본머스 22점, 헐 시티 18점이에요. 두 팀의 최근 10경기와 지난 만남을 차례로 읽어 볼게요.
 

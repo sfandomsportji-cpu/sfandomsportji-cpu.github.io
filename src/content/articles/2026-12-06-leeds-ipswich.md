@@ -18,6 +18,9 @@ summary: ["입스위치 · 13경기 3승 3무 7패 · 승점 12", "리즈 · 13�
 glance: [["핵심", "리즈는 최근 5경기 3승 2패(8득점 5실점), 입스위치는 0승 2무 3패(5득점 10실점)예요"], ["변수", "리즈는 직전 맨시티 원정 0–2 패, 입스위치는 직전 코번트리 원정 0–2 패예요"], ["시선", "두 팀의 승점 차이는 8점이에요"]]
 poster: {"colors": ["#f2c94e", "#1d428a", "#e6e6e6", "#2b2b2b"], "big": ["12", "20"], "labels": ["승점 · 13경기", "승점 · 13경기"], "kick": "12월 6일(일) 00:00 KST · 프리미어리그 14라운드"}
 sources: [{"label": "ESPN 입스위치 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/373/ipswich-town"}, {"label": "ESPN 리즈 경기 결과", "url": "https://www.espn.com/soccer/team/results/_/id/357/leeds-united"}, {"label": "ESPN 프리미어리그 순위표", "url": "https://www.espn.com/soccer/table/_/league/eng.1"}, {"label": "맞대결 기록 (11v11)", "url": "https://www.11v11.com/"}]
+pick: "home"
+verdict: "리즈 승"
+verdict_sub: "리즈 승 방향"
 ---
 일요일 새벽 0시(한국시간), 프리미어리그 14라운드에서 리즈와 입스위치가 만나요. 리즈는 직전 경기에서 맨체스터 시티 원정 0–2로 졌고, 입스위치도 코번트리 원정에서 0–2로 졌어요. 두 팀 모두 직전 경기를 0–2로 내준 채 만나는 셈이에요. 리그 13경기를 치른 지금 승점은 리즈 20점, 입스위치 12점이에요. 두 팀의 최근 10경기와 지난 만남을 차례로 읽어 볼게요.
 
