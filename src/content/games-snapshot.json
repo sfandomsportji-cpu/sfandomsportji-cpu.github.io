@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-05T02:25+09:00",
+  "updated_at": "2026-12-05T09:11+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-05T02:25+09:00",
+      "checked_at": "2026-12-05T09:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-05T02:25+09:00",
+      "checked_at": "2026-12-05T09:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -198,7 +198,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-05T02:25+09:00",
+      "checked_at": "2026-12-05T09:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -374,7 +374,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-05T02:25+09:00",
+      "checked_at": "2026-12-05T09:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -542,10 +542,10 @@
           "home": "NYI",
           "away_name": "San Jose Sharks",
           "home_name": "New York Islanders",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892855/sharks-islanders"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892855"
         },
         {
           "id": "NHL-401892856",
@@ -819,6 +819,19 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892876/sabres-kraken"
+        },
+        {
+          "id": "NHL-401892877",
+          "league": "NHL",
+          "start_kst": "2026-12-08T03:00+09:00",
+          "away": "COL",
+          "home": "NYI",
+          "away_name": "Colorado Avalanche",
+          "home_name": "New York Islanders",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892877/avalanche-islanders"
         }
       ]
     }
