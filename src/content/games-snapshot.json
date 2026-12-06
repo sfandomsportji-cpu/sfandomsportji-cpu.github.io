@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-07T06:29+09:00",
+  "updated_at": "2026-12-07T06:46+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-07T06:29+09:00",
+      "checked_at": "2026-12-07T06:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-07T06:29+09:00",
+      "checked_at": "2026-12-07T06:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -48,8 +48,8 @@
           "away_name": "Phoenix Suns",
           "home_name": "Houston Rockets",
           "status": "live",
-          "away_score": 40,
-          "home_score": 53,
+          "away_score": 51,
+          "home_score": 72,
           "source_url": "https://www.espn.com/nba/game?gameId=401937096"
         },
         {
@@ -211,7 +211,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-07T06:29+09:00",
+      "checked_at": "2026-12-07T06:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -316,7 +316,7 @@
           "home_name": "Denver Broncos",
           "status": "live",
           "away_score": 3,
-          "home_score": 3,
+          "home_score": 6,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873103"
         },
         {
@@ -329,7 +329,7 @@
           "home_name": "Arizona Cardinals",
           "status": "live",
           "away_score": 7,
-          "home_score": 7,
+          "home_score": 14,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873104"
         },
         {
@@ -341,8 +341,8 @@
           "away_name": "Buffalo Bills",
           "home_name": "New England Patriots",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 7,
+          "home_score": 7,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873105"
         },
         {
@@ -355,7 +355,7 @@
           "home_name": "Minnesota Vikings",
           "status": "live",
           "away_score": 0,
-          "home_score": 0,
+          "home_score": 3,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873106"
         },
         {
@@ -387,7 +387,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-07T06:29+09:00",
+      "checked_at": "2026-12-07T06:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
