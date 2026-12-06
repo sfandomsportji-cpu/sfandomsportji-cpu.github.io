@@ -19,7 +19,7 @@ glance: [["핵심","밴쿠버 승점 64 · 산호세 승점 52"],["변수","이�
 poster: {"colors":["#E8E8EC","#4C8DFF","#F1F1F4","#E4F0FF"],"big":["52","64"],"labels":["14승 10무 10패 · 서부 4위","19승 7무 8패 · 서부 1위"],"kick":"12월 7일(월) 08:30 KST · 밴쿠버 홈 · MLS 컨퍼런스 준결승"}
 sources: [{"label":"MLS 사무국: 밴쿠버–산호세 서부 준결승 관전 안내","url":"https://www.mlssoccer.com/playoffs/2026/news/vancouver-whitecaps-vs-san-jose-earthquakes-how-to-watch-stream-western-conference-semifinal"},{"label":"MLS 사무국: 컨퍼런스 준결승 일정","url":"https://www.mlssoccer.com/playoffs/2026/news/audi-2026-mls-cup-playoffs-conference-semifinals-matchups-schedule-info-watch"},{"label":"밴쿠버 화이트캡스 구단: 서부 준결승 프리뷰","url":"https://www.whitecapsfc.com/news/preview-caps-face-san-jose-earthquakes-western-conference-semifinal"},{"label":"Hooligan Soccer: 서부 준결승 프리뷰","url":"https://hooligan-soccer.com/vancouver-whitecaps-vs-san-jose-earthquakes-semifinal-preview/"}]
 ---
-월요일 오전 8시 30분(한국시간), 밴쿠버 BC 플레이스에서 MLS 서부 컨퍼런스 준결승이 열려요. 정규시즌 서부 1위 밴쿠버가 4위 산호세를 홈으로 불러들이는, 이기면 올라가고 지면 시즌이 끝나는 단판 승부예요. 킥오프 시각은 MLS 사무국 발표(미국 동부 6시 30분)를 한국시간으로 바꾼 값인데, 구단 홈페이지에는 태평양 시각 4시 30분(한국시간 9시 30분)으로 적혀 있어서 경기 직전에 한 번 더 확인해 주세요.
+월요일 오전 8시 30분(한국시간), 밴쿠버 BC 플레이스에서 MLS 서부 컨퍼런스 준결승이 열려요. 정규시즌 서부 1위 밴쿠버가 4위 산호세를 홈으로 불러들이는, 이기면 올라가고 지면 시즌이 끝나는 단판 승부예요.
 
 ::: stats
 08:30 KST | 12월 7일 · 서부 준결승 · 밴쿠버 홈
