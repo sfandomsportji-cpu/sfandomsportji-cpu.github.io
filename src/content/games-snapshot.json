@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-07T06:46+09:00",
+  "updated_at": "2026-12-07T06:53+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-07T06:46+09:00",
+      "checked_at": "2026-12-07T06:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-07T06:46+09:00",
+      "checked_at": "2026-12-07T06:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -211,7 +211,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-07T06:46+09:00",
+      "checked_at": "2026-12-07T06:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -328,7 +328,7 @@
           "away_name": "Philadelphia Eagles",
           "home_name": "Arizona Cardinals",
           "status": "live",
-          "away_score": 7,
+          "away_score": 13,
           "home_score": 14,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873104"
         },
@@ -355,7 +355,7 @@
           "home_name": "Minnesota Vikings",
           "status": "live",
           "away_score": 0,
-          "home_score": 3,
+          "home_score": 10,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873106"
         },
         {
@@ -387,7 +387,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-07T06:46+09:00",
+      "checked_at": "2026-12-07T06:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
