@@ -1,31 +1,18 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-06T22:26+09:00",
+  "updated_at": "2026-12-07T04:03+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-06T22:26+09:00",
+      "checked_at": "2026-12-07T04:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-06T22:26+09:00",
+      "checked_at": "2026-12-07T04:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NBA-401909451",
-          "league": "NBA",
-          "start_kst": "2026-12-05T11:30+09:00",
-          "away": "SA",
-          "home": "DAL",
-          "away_name": "San Antonio Spurs",
-          "home_name": "Dallas Mavericks",
-          "status": "final",
-          "away_score": 129,
-          "home_score": 122,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401909451/spurs-mavericks"
-        },
         {
           "id": "NBA-401909452",
           "league": "NBA",
@@ -224,7 +211,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-06T22:26+09:00",
+      "checked_at": "2026-12-07T04:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -236,10 +223,10 @@
           "home": "NYG",
           "away_name": "San Francisco 49ers",
           "home_name": "New York Giants",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873095/49ers-giants"
+          "status": "live",
+          "away_score": 13,
+          "home_score": 10,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873095"
         },
         {
           "id": "NFL-401873097",
@@ -249,10 +236,10 @@
           "home": "CLE",
           "away_name": "Cincinnati Bengals",
           "home_name": "Cleveland Browns",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873097/bengals-browns"
+          "status": "live",
+          "away_score": 7,
+          "home_score": 14,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873097"
         },
         {
           "id": "NFL-401873098",
@@ -262,10 +249,10 @@
           "home": "ATL",
           "away_name": "Detroit Lions",
           "home_name": "Atlanta Falcons",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873098/lions-falcons"
+          "status": "live",
+          "away_score": 7,
+          "home_score": 2,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873098"
         },
         {
           "id": "NFL-401873099",
@@ -275,10 +262,10 @@
           "home": "NO",
           "away_name": "Green Bay Packers",
           "home_name": "New Orleans Saints",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873099/packers-saints"
+          "status": "live",
+          "away_score": 10,
+          "home_score": 7,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873099"
         },
         {
           "id": "NFL-401873100",
@@ -288,10 +275,10 @@
           "home": "CHI",
           "away_name": "Jacksonville Jaguars",
           "home_name": "Chicago Bears",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873100/jaguars-bears"
+          "status": "live",
+          "away_score": 9,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873100"
         },
         {
           "id": "NFL-401873101",
@@ -301,10 +288,10 @@
           "home": "TB",
           "away_name": "Los Angeles Chargers",
           "home_name": "Tampa Bay Buccaneers",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873101/chargers-buccaneers"
+          "status": "live",
+          "away_score": 3,
+          "home_score": 6,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873101"
         },
         {
           "id": "NFL-401873102",
@@ -314,10 +301,10 @@
           "home": "TEN",
           "away_name": "Washington Commanders",
           "home_name": "Tennessee Titans",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873102/commanders-titans"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 10,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873102"
         },
         {
           "id": "NFL-401873103",
@@ -400,36 +387,10 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-06T22:26+09:00",
+      "checked_at": "2026-12-07T04:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NHL-401892857",
-          "league": "NHL",
-          "start_kst": "2026-12-05T11:00+09:00",
-          "away": "BUF",
-          "home": "VAN",
-          "away_name": "Buffalo Sabres",
-          "home_name": "Vancouver Canucks",
-          "status": "final",
-          "away_score": 6,
-          "home_score": 4,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892857/sabres-canucks"
-        },
-        {
-          "id": "NHL-401892858",
-          "league": "NHL",
-          "start_kst": "2026-12-05T12:00+09:00",
-          "away": "SEA",
-          "home": "ANA",
-          "away_name": "Seattle Kraken",
-          "home_name": "Anaheim Ducks",
-          "status": "final",
-          "away_score": 4,
-          "home_score": 7,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892858/kraken-ducks"
-        },
         {
           "id": "NHL-401892859",
           "league": "NHL",
