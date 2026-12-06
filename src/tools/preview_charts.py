@@ -44,6 +44,7 @@ TEAM_COLORS = {
     "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
     "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
     "Portland Trail Blazers": "#E8384F", "Minnesota Timberwolves": "#8BD13A",
+    "Los Angeles Lakers": "#B08CFF", "Oklahoma City Thunder": "#4C9BFF", "Sacramento Kings": "#A98BFF", "Denver Nuggets": "#F2C14E",
 }
 NBA = False  # build_one 이 league == "NBA" 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
 DEFAULT_AWAY, DEFAULT_HOME = WHITE, "#4C8DFF"
