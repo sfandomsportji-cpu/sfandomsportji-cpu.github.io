@@ -5,7 +5,7 @@ priority: 802
 title: "나란히 0승 4패, 시즌 첫 승이 간절한 SOOP과 현대건설이 광주에서 맞붙어요"
 subtitle: "둘 중 한 팀은 오늘 반드시 첫 승을 올려요 — 세트 득실은 SOOP이 2득 12실, 현대건설이 1득 12실이에요"
 kicker: "SFANDOM · V-LEAGUE WOMEN 2026-27 R1"
-meta: "2026.11.18 19:00 KST · HYUNDAI E&C vs SOOP · 경기 전 프리뷰"
+meta: "2026.11.18 19:00 KST · SOOP vs HYUNDAI E&C · 경기 전 프리뷰"
 league: "KOVO_W"
 image: ""
 image_alt: ""
@@ -23,8 +23,8 @@ sources: [{"label": "세계일보 보도", "url": ""}, {"label": "일간스포�
 
 ::: stats
 19:00 KST | 11월 18일 · 광주 SOOP 스타디움
-0승 4패 | 현대건설 7위 (세트 득실 1득 12실)
 0승 4패 | SOOP 6위 (세트 득실 2득 12실)
+0승 4패 | 현대건설 7위 (세트 득실 1득 12실)
 승점 0 | 두 팀 모두
 :::
 

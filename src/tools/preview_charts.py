@@ -176,9 +176,7 @@ def build_one(path, out):
     ca, ch = team_color(away, DEFAULT_AWAY), team_color(home, DEFAULT_HOME)
     if NBA:  # 그림에는 짧은 한글 팀 이름을 쓴다(영문 풀네임은 길어서 겹침)
         away, home = forms["l"][0], forms["r"][0]
-    first, second = (away, am, ca), (home, hm, ch)
-    if meta.get("league") == "SOCCER":  # 축구는 홈팀이 위·왼쪽
-        first, second = second, first
+    first, second = (home, hm, ch), (away, am, ca)  # 모든 종목은 홈팀이 위·왼쪽
     slug = meta["slug"]
     names = re.findall(r"/assets/editorial/(" + re.escape(slug) + r"-(form|goals|points)\d*\.png)", text)
     painters = {"form": draw_form, "goals": draw_goals, "points": draw_points}

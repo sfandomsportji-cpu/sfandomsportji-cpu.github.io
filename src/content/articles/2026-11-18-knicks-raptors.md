@@ -5,7 +5,7 @@ priority: 805
 title: "이틀 전 4점 차로 졌던 토론토, 같은 코트에서 닉스를 한 번 더 만나요"
 subtitle: "닉스는 개막 3연패 뒤 10경기에서 7승 3패, 랩터스는 최근 4연패에 빠져 있어요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.11.18 09:30 KST · NEW YORK KNICKS vs TORONTO RAPTORS · 경기 전 프리뷰"
+meta: "2026.11.18 09:30 KST · TORONTO RAPTORS vs NEW YORK KNICKS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -23,8 +23,8 @@ sources: [{"label": "NBA 경기 일정 (ESPN)", "url": "https://www.espn.com/nba
 
 ::: stats
 09:30 KST | 11월 18일 · 토론토 스코샤뱅크 아레나
-7승 6패 | 뉴욕 동부 6위 (평균 109.9점 · 104.0실점)
 5승 8패 | 토론토 동부 9위 (평균 113.8점 · 112.8실점)
+7승 6패 | 뉴욕 동부 6위 (평균 109.9점 · 104.0실점)
 :::
 
 ## 먼저 최근 경기를 승패로 나눠 볼게요

@@ -365,6 +365,12 @@ def render_photo(b: str) -> str:
             f'<figcaption>{cap}</figcaption></figure>')
 
 
+def home_score_first(text: str, g: dict) -> str:
+    """'원정 n–m 홈' 꼴의 결과 문구를 '홈 m–n 원정'으로 바꿔 보여 준다."""
+    a, h = re.escape(str(g.get('away', ''))), re.escape(str(g.get('home', '')))
+    return re.sub(rf'\b{a} (\d+)([–-])(\d+) {h}\b', lambda m: f'{g["home"]} {m[3]}{m[2]}{m[1]} {g["away"]}', str(text))
+
+
 def render_poster_block(b: str, flip: bool = False) -> str:
     """포스터형 글(front matter `poster`)용 블록. 블록 안은 한 줄 JSON이다. compare=좌우 비교 막대, forms=최근 경기 두 줄, table=조 순위표, stakes=동기 카드, motive=동기부여 칸(앞은 데이터 표, 끝에 유리한 점 한 줄)."""
     lines = b.splitlines()
@@ -417,13 +423,13 @@ def render_poster_block(b: str, flip: bool = False) -> str:
 
 
 def sides(a: Article) -> tuple:
-    """화면에 놓는 (왼쪽, 오른쪽) 순서. 축구는 홈팀이 왼쪽, 그 밖의 종목은 원정팀이 왼쪽. 매거진은 기존 배치를 둔다."""
+    """화면에 놓는 (왼쪽, 오른쪽) 순서. 모든 종목이 홈팀이 왼쪽이다. 매거진은 기존 배치를 둔다."""
     pair = ('away', 'home')
     return pair[::-1] if home_first(a) else pair
 
 
 def home_first(a: Article) -> bool:
-    return a.league == 'SOCCER' and a.kind != 'magazine'
+    return a.kind != 'magazine'
 
 
 def team_pair(a: Article) -> tuple:
@@ -655,15 +661,19 @@ def matchup_strip(a: Article) -> str:
         return (f'<div class="mc-stage in-article"><div class="mc-team">{soccer_badge(first, "lg")}<small>{ft}</small><span class="display">{esc(first.upper())}</span></div>'
                 f'<span class="mc-vs">VS</span><div class="mc-team r">{soccer_badge(second, "lg")}<small>{st}</small><span class="display">{esc(second.upper())}</span></div></div>')
     if a.league in ('NHL', 'NFL', 'NBA') and not getattr(a, 'teams', None):  # 영문 팀 이름(away/home)으로 로고를 찾는다
-        la, lh = team_mark(a.league, getattr(a, 'away', ''), 'lg'), team_mark(a.league, getattr(a, 'home', ''), 'lg')
+        first, second = team_pair(a)
+        la, lh = team_mark(a.league, first, 'lg'), team_mark(a.league, second, 'lg')
+        ft, st = [x.upper() for x in sides(a)]
         if la and lh:
-            return (f'<div class="mc-stage in-article"><div class="mc-team">{la}<small>AWAY</small><span class="display">{esc(a.away.upper())}</span></div>'
-                    f'<span class="mc-vs">VS</span><div class="mc-team r">{lh}<small>HOME</small><span class="display">{esc(a.home.upper())}</span></div></div>')
+            return (f'<div class="mc-stage in-article"><div class="mc-team">{la}<small>{ft}</small><span class="display">{esc(first.upper())}</span></div>'
+                    f'<span class="mc-vs">VS</span><div class="mc-team r">{lh}<small>{st}</small><span class="display">{esc(second.upper())}</span></div></div>')
     if not getattr(a, 'teams', None):
         return ''
     left, right = split_teams(a)
-    return (f'<div class="mc-stage in-article"><div class="mc-team">{team_badge(a, 0)}<small>AWAY</small><span class="display">{esc(left.upper())}</span></div>'
-            f'<span class="mc-vs">VS</span><div class="mc-team r">{team_badge(a, 1)}<small>HOME</small><span class="display">{esc(right.upper())}</span></div></div>')
+    names, order = (left, right), [('away', 'home').index(x) for x in sides(a)]
+    cells = [(team_badge(a, i), ('AWAY', 'HOME')[i], names[i]) for i in order]
+    return (f'<div class="mc-stage in-article"><div class="mc-team">{cells[0][0]}<small>{cells[0][1]}</small><span class="display">{esc(cells[0][2].upper())}</span></div>'
+            f'<span class="mc-vs">VS</span><div class="mc-team r">{cells[1][0]}<small>{cells[1][1]}</small><span class="display">{esc(cells[1][2].upper())}</span></div></div>')
 
 
 
@@ -738,8 +748,8 @@ def an_logos(a: Article) -> str:
             return ' style="width:auto;max-width:70%;object-fit:contain"'
         key = p.removeprefix('/assets/teams/')
         return f' style="{logo_style(key, LOGO_FIT_PLAIN).split(";width")[0]};height:{logo_size(key, LOGO_FIT_PLAIN)[1] * 100:.1f}%;width:auto"'
-    return (f'<span class="an-logos"><span><img src="{la}" alt="{esc(a.away)}"{st(la)} loading="lazy"></span>'
-            f'<span><img src="{lh}" alt="{esc(a.home)}"{st(lh)} loading="lazy"></span></span>')
+    marks = {'away': (la, a.away), 'home': (lh, a.home)}
+    return ('<span class="an-logos">' + ''.join(f'<span><img src="{p}" alt="{esc(n)}"{st(p)} loading="lazy"></span>' for p, n in (marks[x] for x in sides(a))) + '</span>')
 
 
 def an_banner(a: Article) -> str:
@@ -1413,7 +1423,7 @@ def fan_numbers_games(need: int) -> list:
     done = [g for g in done if str(g.get('start_kst', ''))[:10] == day]
     nm = lambda ab: names.get(ab, ab)
     def line(g):
-        return f'<em>{esc(g["away"])} <i>VS</i> {esc(g["home"])}</em>'
+        return f'<em>{esc(g["home"])} <i>VS</i> {esc(g["away"])}</em>'
     def row(g, head, sub):
         small = f'NBA · {day[5:].replace("-", ".")}'
         return f'<li><a href="/nba/"><small>{esc(small)}</small><b>{esc(head)}</b><span>{esc(sub)}</span>{line(g)}</a></li>'
@@ -1465,7 +1475,8 @@ def fan_numbers(limit: int = 8) -> str:
     ordered = [r for i in (1, 2, 3, 0) for rows in per for r in rows[i:i + 1]]
     def match_line(a):  # 어느 경기 숫자인지 한 줄로 (away/home가 있는 기사만)
         away, home = str(getattr(a, 'away', '') or '').strip(), str(getattr(a, 'home', '') or '').strip()
-        return f'<em>{esc(away)} <i>VS</i> {esc(home)}</em>' if away and home else ''
+        first, second = (home, away) if home_first(a) else (away, home)
+        return f'<em>{esc(first)} <i>VS</i> {esc(second)}</em>' if away and home else ''
     li = [f'<li><a href="{a.url}"><small>{esc(a.league)} · {esc(a.date[5:].replace("-", "."))}</small><b>{esc(head)}</b><span>{esc(sub)}</span>{match_line(a)}</a></li>'
           for a, head, sub in ordered[:limit]]
     if len(li) < 4:  # 복기 글이 모자랄 때는 최근 끝난 NBA 경기 기록에서 숫자를 뽑아 칸을 채운다
@@ -1482,10 +1493,10 @@ def game_threads(limit: int = 7, hide_mlb: bool = False) -> str:
     rows = []
     for g in [x for x in nba_home_games() if not x.get('result')][:3]:
         tag = f'{g["away"]}@{g["home"]}'
-        rows.append((f'NBA · {g["day"]}', badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba") + '<i class="thread-vs">VS</i>' + badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba"), tag, g['kst']))
+        rows.append((f'NBA · {g["day"]}', badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba") + '<i class="thread-vs">VS</i>' + badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba"), tag, g['kst']))
     for d in ([] if hide_mlb else PS.get('lcs', [])):
         tag = f'{d["away"]}@{d["home"]}'
-        rows.append((f'{d["league"]}CS', badge(d["away"], d["away_color"]) + '<i class="thread-vs">VS</i>' + badge(d["home"], d["home_color"]), tag, '챔피언십시리즈'))
+        rows.append((f'{d["league"]}CS', badge(d["home"], d["home_color"]) + '<i class="thread-vs">VS</i>' + badge(d["away"], d["away_color"]), tag, '챔피언십시리즈'))
     out = ''.join(f'<a class="gt" href="/community/?thread={quote(tag)}"><span><small>{esc(k)} · {esc(when)}</small><b class="vsline">{logos}</b></span><span class="gt-in"><span class="gt-dot"></span>입장</span></a>' for k, logos, tag, when in rows[:limit])
     return f'<div class="box"><span class="box-title">GAME THREADS · 경기 스레드</span>{out}</div>'
 
@@ -1516,15 +1527,15 @@ def game_threads_wide() -> str:
     hot = sorted(sorted(soon, key=lambda g: g['_t']), key=heat, reverse=True)[:3]
     hot = sorted(hot, key=lambda g: g['_t'])
     hot_ids = {id(g) for g in hot}
-    logos = lambda g: (badge(g['away'], NBA['colors'].get(g['away'], '#444'), league='nba') + '<i class="thread-vs">VS</i>'
-                       + badge(g['home'], NBA['colors'].get(g['home'], '#444'), league='nba'))
+    logos = lambda g: (badge(g['home'], NBA['colors'].get(g['home'], '#444'), league='nba') + '<i class="thread-vs">VS</i>'
+                       + badge(g['away'], NBA['colors'].get(g['away'], '#444'), league='nba'))
     stamp = lambda g: g['_t'].strftime('%m.%d') + f' ({"월화수목금토일"[g["_t"].weekday()]}) ' + g['_t'].strftime('%H:%M')
     href = lambda g: f'/community/?thread={quote(g["away"] + "@" + g["home"])}'
     hot_html = ''.join(
         f'<a class="gtw-card hot" href="{href(g)}"><em class="gtw-tag">주요경기</em><small>NBA · {esc(stamp(g))}</small>'
         f'<b class="vsline">{logos(g)}</b><span class="gt-in"><span class="gt-dot"></span>입장</span></a>' for g in hot)
     def row(g, final):
-        right = (f'<span class="gtw-score">{g["away_score"]}<i>:</i>{g["home_score"]}</span>' if final
+        right = (f'<span class="gtw-score">{g["home_score"]}<i>:</i>{g["away_score"]}</span>' if final
                  else '<span class="gt-in"><span class="gt-dot"></span>입장</span>')
         return (f'<a class="gtw-row" href="{href(g)}"><small>{esc(stamp(g))}</small><b class="vsline">{logos(g)}</b>{right}</a>')
     up_all = [x for x in ahead if id(x) not in hot_ids]
@@ -1802,7 +1813,7 @@ def build_article(a: Article):
     question_html = f'<p class="nc-question">{esc(question)} <small>한 줄이면 충분해요.</small></p>' if question else ''
     _abbr = {v: k for k, v in NBA_TEAM_NAMES.items()}
     _ta, _th = _abbr.get(getattr(a, 'away', '')), _abbr.get(getattr(a, 'home', ''))
-    thread_cta = (f'<p class="nc-thread"><a class="pill" href="/community/?thread={quote(_ta + "@" + _th)}">{talk_icon()}{_ta} @ {_th} 경기 스레드에서 같이 이야기해요</a></p>'
+    thread_cta = (f'<p class="nc-thread"><a class="pill" href="/community/?thread={quote(_ta + "@" + _th)}">{talk_icon()}{_th} vs {_ta} 경기 스레드에서 같이 이야기해요</a></p>'
                   if a.kind == 'analysis' and getattr(a, 'league', '') == 'NBA' and _ta and _th else '')
     discussion_html = f'''<section class="news-comment-box" data-news-comments data-article-path="{esc(a.url)}" data-article-kind="{'news' if a.kind == 'news' else 'article'}" data-article-title="{esc(anchor_title)}" data-question="{esc(question)}" aria-label="토론">
           <h2>이 글 이야기하기</h2>
@@ -2108,7 +2119,7 @@ def world_series():
             continue
         row = {'g': len(rows) + 1, 'kst': k}
         if g.get('status') == 'final' and isinstance(g.get('away_score'), int) and isinstance(g.get('home_score'), int):
-            row['result'] = f"{g['away']} {g['away_score']}–{g['home_score']} {g['home']}"
+            row['result'] = f"{g['home']} {g['home_score']}–{g['away_score']} {g['away']}"
         rows.append(row)
     if not rows:
         return None
@@ -2172,25 +2183,23 @@ def wc_result(w: dict) -> str:
 def nba_cards(games: list, preseason_anchors: bool = False) -> str:
     out = ''
     for g in games:
-        tag = '<em class="nba-tag">' + esc(g['tag']) + '</em>' if g.get('tag') else ''
+        tag = '<em class="nba-tag">' + esc(home_score_first(g['tag'], g)) + '</em>' if g.get('tag') else ''
         head = (g['day'] + ' · ' + g['tv']) if g.get('day') else 'CHRISTMAS DAY'
         id_attr = f' id="preseason-{g["away"].lower()}-{g["home"].lower()}"' if preseason_anchors else ''
-        separator = 'VS' if (g.get('result') or str(g.get('day', '')).upper().startswith(('FINAL', 'LIVE'))) else '@'
         out += (f'<div class="nba-card"{id_attr}><small>{esc(head)}</small>'
-                f'<b class="vsline">{badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba")}<i class="match-separator">{separator}</i>{badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba")}</b>'
+                f'<b class="vsline">{badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba")}<i class="match-separator">VS</i>{badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba")}</b>'
                 f'<time>{esc(g["kst"])}</time>{tag}</div>')
     return out
 
 
 def nba_home_story(g: dict) -> str:
-    separator = 'VS' if (g.get('result') or str(g.get('day', '')).upper().startswith(('FINAL', 'LIVE'))) else '@'
-    tag = f'<em class="nba-tag">{esc(g["tag"])}</em>' if g.get('tag') else ''
+    tag = f'<em class="nba-tag">{esc(home_score_first(g["tag"], g))}</em>' if g.get('tag') else ''
     destination = ('/games/' if g.get("source_live_snapshot") else
                    (f'/nba/#preseason-{g["away"].lower()}-{g["home"].lower()}' if g in NBA.get('preseason_games', []) else '/nba/#tipoff'))
-    label = esc(f'{g["away"]} - {g["home"]} ' + ('최종 결과 확인' if g.get('result') else '경기 일정 확인'))
+    label = esc(f'{g["home"]} - {g["away"]} ' + ('최종 결과 확인' if g.get('result') else '경기 일정 확인'))
     return (f'<a class="ts tip" href="{destination}" aria-label="{label}"><span><span class="tag">{esc(g.get("day", "PRESEASON"))} · {esc(g["kst"])}</span>'
-            f'<b class="vsline">{badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba")}<i class="match-separator">{separator}</i>'
-            f'{badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba")}</b>{tag}</span></a>')
+            f'<b class="vsline">{badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba")}<i class="match-separator">VS</i>'
+            f'{badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba")}</b>{tag}</span></a>')
 
 
 def nba_dday() -> str:
@@ -2224,7 +2233,7 @@ def nba_home_games() -> list:
         for x in selected:
             when = game_clock(x["start_kst"])
             finished = x["status"] == "final"
-            score = (f'{x["away_score"]}–{x["home_score"]}' if finished else "")
+            score = (f'{x["home_score"]}–{x["away_score"]}' if finished else "")
             cards.append({"away": abbr.get(x["away"], x["away"]), "home": abbr.get(x["home"], x["home"]),
                           "day": "FINAL" if finished else ("LIVE" if x["status"] == "live" else "REGULAR SEASON"),
                           "kst": when.strftime("%m.%d") + f' ({"월화수목금토일"[when.weekday()]}) ' + when.strftime("%H:%M"),
@@ -2628,7 +2637,7 @@ def game_card(g: dict, stale: bool = False, checked_at: str = '') -> str:
         try:
             av, hv = int(g['away_score']), int(g['home_score'])
             if 0 <= av <= 300 and 0 <= hv <= 300:
-                scores = f'<strong class="sf-scores__numbers">{av}<span>:</span>{hv}</strong>'
+                scores = f'<strong class="sf-scores__numbers">{hv}<span>:</span>{av}</strong>'
         except (ValueError, TypeError, KeyError):
             pass
     url = str(g.get('source_url', ''))
@@ -2642,8 +2651,8 @@ def game_card(g: dict, stale: bool = False, checked_at: str = '') -> str:
     return (f'<{row_tag} class="sf-scores__game" data-score-state="{esc(state)}" data-score-start="{esc(g["start_kst"])}" data-score-checked="{esc(checked_at)}"{link}>'
             f'<span class="sf-scores__time"><time datetime="{esc(g["start_kst"])}">{when.strftime("%m.%d %H:%M")}</time>'
             f'<small>{esc(label)}</small></span>'
-            f'<span class="sf-scores__teams">{score_team(g, "away", state)}'
-            f'<i aria-hidden="true">VS</i>{score_team(g, "home", state)}</span>'
+            f'<span class="sf-scores__teams">{score_team(g, "home", state)}'
+            f'<i aria-hidden="true">VS</i>{score_team(g, "away", state)}</span>'
             f'{scores}<span class="sf-scores__tag">{esc(badge_text)}</span>'
             f'</{row_tag}>')
 

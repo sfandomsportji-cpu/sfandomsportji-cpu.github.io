@@ -5,7 +5,7 @@ priority: 808
 title: "개막 9연승 뒤 주춤한 삼성, 시즌 첫 연승을 노리는 LG를 잠실에서 만나요"
 subtitle: "삼성은 11승 3패로 1위, LG는 7승 8패 공동 5위예요 — 1라운드 맞대결은 삼성이 이겼어요"
 kicker: "SFANDOM · KBL 2026-27 REGULAR SEASON"
-meta: "2026.11.18 19:00 KST · CHANGWON LG vs SEOUL SAMSUNG · 경기 전 프리뷰"
+meta: "2026.11.18 19:00 KST · SEOUL SAMSUNG vs CHANGWON LG · 경기 전 프리뷰"
 league: "KBL"
 image: ""
 image_alt: ""
@@ -23,8 +23,8 @@ sources: [{"label": "점프볼 KBL 보도", "url": ""}, {"label": "연합뉴스 
 
 ::: stats
 19:00 KST | 11월 18일 · 잠실학생체육관
-7승 8패 | LG 공동 5위 (직전 경기 KT에 83–81 승)
 11승 3패 | 삼성 1위 (개막 9연승, 직전 경기 정관장에 80–87 패)
+7승 8패 | LG 공동 5위 (직전 경기 KT에 83–81 승)
 1승 | 이번 시즌 맞대결 삼성 1승 (1라운드)
 :::
 

@@ -5,7 +5,7 @@ priority: 810
 title: "3연승 한국전력이 수원에서 2연패 OK저축은행을 맞아요"
 subtitle: "한국전력은 이번 시즌 3승 1패 승점 9점, OK저축은행은 1승 2패 승점 3점이에요 — 지난 시즌 맞대결 6번은 한국전력이 4승 2패로 앞섰어요"
 kicker: "SFANDOM · V-LEAGUE MEN 2026-27 R1"
-meta: "2026.11.17 19:00 KST · OK SAVINGS BANK vs KEPCO · 경기 전 프리뷰"
+meta: "2026.11.17 19:00 KST · KEPCO vs OK SAVINGS BANK · 경기 전 프리뷰"
 pick: "home"
 verdict: "한국전력 승"
 verdict_sub: "한국전력 승리 방향"

@@ -5,7 +5,7 @@ priority: 795
 title: "12연승을 달리는 샌안토니오, 디트로이트를 홈으로 불러요"
 subtitle: "샌안토니오는 시즌 12승 2패, 디트로이트는 마이애미 원정에서 117–137로 지고 돌아왔어요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.11.18 10:00 KST · DETROIT PISTONS vs SAN ANTONIO SPURS · 경기 전 프리뷰"
+meta: "2026.11.18 10:00 KST · SAN ANTONIO SPURS vs DETROIT PISTONS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -23,8 +23,8 @@ sources: [{"label": "NBA 경기 일정 (ESPN)", "url": "https://www.espn.com/nba
 
 ::: stats
 10:00 KST | 11월 18일 · 샌안토니오 프로스트 뱅크 센터
-8승 4패 | 디트로이트 동부 3위 (평균 115.7점 · 110.2실점)
 12승 2패 | 샌안토니오 서부 1위 (평균 118.8점 · 105.9실점)
+8승 4패 | 디트로이트 동부 3위 (평균 115.7점 · 110.2실점)
 :::
 
 ## 먼저 최근 경기를 승패로 나눠 볼게요

@@ -5,7 +5,7 @@ priority: 808
 title: "연패 탈출이 급한 두 팀, 평택에서 만나요 — 3연패 대한항공과 개막 4연패 KB손해보험"
 subtitle: "대한항공은 개막전 승리 뒤 3연패 중이고, KB손해보험은 승점 없이 최하위예요 — 라미레스 감독의 V리그 첫 승이 걸렸어요"
 kicker: "SFANDOM · V-LEAGUE MEN 2026-27 R1"
-meta: "2026.11.19 19:00 KST · KOREAN AIR vs KB INSURANCE · 경기 전 프리뷰"
+meta: "2026.11.19 19:00 KST · KB INSURANCE vs KOREAN AIR · 경기 전 프리뷰"
 pick: "away"
 verdict: "대한항공 승"
 verdict_sub: "대한항공 승리 방향"
@@ -26,8 +26,8 @@ sources: [{"label": "톱스타뉴스 보도", "url": ""}, {"label": "일간스�
 
 ::: stats
 19:00 KST | 11월 19일 · 평택 이충문화체육관
-승점 4 · 1승 3패 | 대한항공 (개막전 승, 이후 3연패)
 승점 0 · 4연패 | KB손해보험 최하위
+승점 4 · 1승 3패 | 대한항공 (개막전 승, 이후 3연패)
 2경기 | 지난 시즌 확인된 맞대결 2경기 모두 대한항공 승
 :::
 

@@ -5,7 +5,7 @@ priority: 800
 title: "섀넌 34점에 졌던 포틀랜드, 하루 만에 미네소타 원정에서 다시 붙어요"
 subtitle: "같은 코트에서 이틀 연속으로 만나는 2연전의 두 번째 경기예요 — 어제는 미네소타가 106–98로 이겼어요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.11.18 10:00 KST · PORTLAND TRAIL BLAZERS vs MINNESOTA TIMBERWOLVES · 경기 전 프리뷰"
+meta: "2026.11.18 10:00 KST · MINNESOTA TIMBERWOLVES vs PORTLAND TRAIL BLAZERS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""

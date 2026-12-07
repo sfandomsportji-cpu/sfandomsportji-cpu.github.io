@@ -5,7 +5,7 @@ priority: 906
 title: "4연승이 끊긴 포틀랜드, 2연승으로 반등한 유타를 만나요"
 subtitle: "유타 5승 17패 · 포틀랜드 14승 7패 — 최근 10경기는 4승 6패와 6승 4패예요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.12.04 12:00 KST · UTAH JAZZ vs PORTLAND TRAIL BLAZERS · 경기 전 프리뷰"
+meta: "2026.12.04 12:00 KST · PORTLAND TRAIL BLAZERS vs UTAH JAZZ · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -23,9 +23,9 @@ sources: [{"label":"NBA 공식 경기 정보","url":"https://www.nba.com/game/00
 
 ::: stats
 12:00 KST | 12월 4일 · 포틀랜드 홈
-5승 17패 | 유타 (북서부 5위, 승률 22.7%)
 14승 7패 | 포틀랜드 (북서부 2위, 승률 66.7%)
-4승 6패 · 6승 4패 | 최근 10경기 원정팀 · 홈팀
+5승 17패 | 유타 (북서부 5위, 승률 22.7%)
+6승 4패 · 4승 6패 | 최근 10경기 홈팀 · 원정팀
 :::
 
 ## 먼저 두 팀 성적부터 볼까요

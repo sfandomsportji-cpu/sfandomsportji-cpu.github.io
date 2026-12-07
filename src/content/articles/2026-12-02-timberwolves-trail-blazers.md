@@ -5,7 +5,7 @@ priority: 907
 title: "4연승 포틀랜드가 올 시즌 두 번 진 미네소타를 홈에서 만나요"
 subtitle: "포틀랜드는 14승 6패 서부 6위, 미네소타는 15승 6패 서부 4위예요 — 올 시즌 맞대결은 미네소타가 2승이에요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.12.02 13:00 KST · MINNESOTA TIMBERWOLVES vs PORTLAND TRAIL BLAZERS · 경기 전 프리뷰"
+meta: "2026.12.02 13:00 KST · PORTLAND TRAIL BLAZERS vs MINNESOTA TIMBERWOLVES · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -44,7 +44,7 @@ verdict_sub: "포틀랜드 승 방향"
 오래된 경기부터 순서대로예요. 초록이 승, 빨강이 패예요. (표에서 @는 원정이에요)
 
 ::: photo
-src: /assets/editorial/min-por-20261202-form2.png
+src: /assets/editorial/min-por-20261202-form3.png
 alt: 미네소타와 포틀랜드의 최근 10경기 승패
 caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 :::
@@ -62,7 +62,7 @@ caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 **포틀랜드**은 최근 10경기에서 7승 3패, 경기당 평균 113.3점을 넣고 106.3점을 내줬어요. 가장 크게 이긴 경기는 11.28 골든스테이트전(116–94, 22점 차), 가장 크게 진 경기는 11.17 미네소타전(98–106, 8점 차)이에요. 지금은 4연승 중이에요.
 
 ::: photo
-src: /assets/editorial/min-por-20261202-goals2.png
+src: /assets/editorial/min-por-20261202-goals3.png
 alt: 미네소타와 포틀랜드의 최근 10경기 평균 득점·실점과 승리 수
 caption: 최근 10경기 평균 득점·실점과 승리 수예요.
 :::

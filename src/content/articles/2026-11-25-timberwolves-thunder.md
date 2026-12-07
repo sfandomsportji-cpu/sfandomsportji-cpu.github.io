@@ -5,7 +5,7 @@ priority: 898
 title: "2연패에 빠진 오클라호마시티 앞에 142점을 쏟아낸 미네소타가 찾아와요"
 subtitle: "오클라호마시티는 10승 8패 서부 10위, 미네소타는 13승 5패 서부 3위예요 — 직전 경기에서 한 팀은 142점을, 한 팀은 5점 차 패배를 기록했어요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.11.26 09:30 KST · MINNESOTA TIMBERWOLVES vs OKLAHOMA CITY THUNDER · 경기 전 프리뷰"
+meta: "2026.11.26 09:30 KST · OKLAHOMA CITY THUNDER vs MINNESOTA TIMBERWOLVES · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -26,8 +26,8 @@ verdict_sub: "언더/오버 220점 오버 방향"
 ::: stats
 09:30 KST | 11월 26일 · 오클라호마시티 홈
 10승 8패 | 오클라호마시티 (서부 10위, 승률 55.6%)
-13승 5패 | 미네소타 (서부 3위, 승률 72.2%)
 2연패 | 오클라호마시티 직전 두 경기 (마이애미 원정·인디애나 원정)
+13승 5패 | 미네소타 (서부 3위, 승률 72.2%)
 :::
 
 ## 먼저 두 팀 성적부터 볼까요

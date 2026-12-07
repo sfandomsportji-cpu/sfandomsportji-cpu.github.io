@@ -5,7 +5,7 @@ priority: 895
 title: "타운스 30점으로 인디애나를 잡은 닉스가 시카고에 진 클리블랜드를 홈에서 다시 만나요"
 subtitle: "뉴욕은 11승 6패 동부 4위, 클리블랜드는 9승 9패 동부 7위예요 — 보관 기록상 올 시즌 맞대결은 두 팀이 원정에서 한 번씩 이겼어요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.11.26 09:30 KST · CLEVELAND CAVALIERS vs NEW YORK KNICKS · 경기 전 프리뷰"
+meta: "2026.11.26 09:30 KST · NEW YORK KNICKS vs CLEVELAND CAVALIERS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""

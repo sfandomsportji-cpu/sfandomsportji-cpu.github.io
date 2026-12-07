@@ -5,7 +5,7 @@ priority: 897
 title: "듀란트 32점 앞세운 휴스턴이 접전 끝에 이기고 온 피닉스를 홈에서 맞아요"
 subtitle: "휴스턴은 13승 5패 서부 4위, 피닉스는 9승 7패 서부 9위예요 — 직전 경기를 이긴 두 팀이 하루 쉬고 만나요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.11.26 10:30 KST · PHOENIX SUNS vs HOUSTON ROCKETS · 경기 전 프리뷰"
+meta: "2026.11.26 10:30 KST · HOUSTON ROCKETS vs PHOENIX SUNS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""

@@ -5,7 +5,7 @@ priority: 908
 title: "3연패 피닉스가 7연패 중인 LA 클리퍼스를 홈에서 맞아요"
 subtitle: "피닉스는 9승 10패 서부 11위, LA 클리퍼스는 4승 15패 서부 13위예요 — 11월 11일 맞대결은 피닉스가 이겼어요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.12.02 11:00 KST · LA CLIPPERS vs PHOENIX SUNS · 경기 전 프리뷰"
+meta: "2026.12.02 11:00 KST · PHOENIX SUNS vs LA CLIPPERS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -44,7 +44,7 @@ verdict_sub: "피닉스 승 방향"
 오래된 경기부터 순서대로예요. 초록이 승, 빨강이 패예요. (표에서 @는 원정이에요)
 
 ::: photo
-src: /assets/editorial/lac-phx-20261202-form2.png
+src: /assets/editorial/lac-phx-20261202-form3.png
 alt: LA 클리퍼스와 피닉스의 최근 10경기 승패
 caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 :::
@@ -62,7 +62,7 @@ caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 **피닉스**은 최근 10경기에서 6승 4패, 경기당 평균 115.4점을 넣고 111.0점을 내줬어요. 가장 크게 이긴 경기는 11.11 LA 클리퍼스전(133–110, 23점 차), 가장 크게 진 경기는 11.26 휴스턴전(104–116, 12점 차)이에요. 지금은 3연패 중이에요.
 
 ::: photo
-src: /assets/editorial/lac-phx-20261202-goals2.png
+src: /assets/editorial/lac-phx-20261202-goals3.png
 alt: LA 클리퍼스와 피닉스의 최근 10경기 평균 득점·실점과 승리 수
 caption: 최근 10경기 평균 득점·실점과 승리 수예요.
 :::

@@ -454,9 +454,9 @@
     }));
 
     const head = $('[data-thread-head]', board);
-    if (head && thread) { head.hidden = false; $('[data-thread-name]', head).textContent = thread.replace('@', ' @ '); }
+    if (head && thread) { head.hidden = false; $('[data-thread-name]', head).textContent = thread.split('@').reverse().join(' vs '); }
     const sel = form && form.querySelector('[name="channel"]');
-    if (sel && thread) { const o = el('option', null, thread.replace('@', ' @ ') + ' 경기 스레드'); o.value = thread; sel.append(o); sel.value = thread; }
+    if (sel && thread) { const o = el('option', null, thread.split('@').reverse().join(' vs ') + ' 경기 스레드'); o.value = thread; sel.append(o); sel.value = thread; }
     else if (sel && channel && [...sel.options].some(o => o.value === channel)) sel.value = channel;
 
     const renderPager = () => {

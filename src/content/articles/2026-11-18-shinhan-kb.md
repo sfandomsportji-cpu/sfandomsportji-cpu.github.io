@@ -5,7 +5,7 @@ priority: 806
 title: "2위 신한은행, 2연패에 빠진 KB스타즈를 인천에서 맞아요"
 subtitle: "신한은행은 4경기에서 3승 1패, KB스타즈는 1승 3패로 2연패 중이에요 — 지난 시즌 맞대결은 3승 3패였어요"
 kicker: "SFANDOM · WKBL 2026-27 REGULAR SEASON"
-meta: "2026.11.18 19:00 KST · CHEONGJU KB STARS vs INCHEON SHINHAN BANK · 경기 전 프리뷰"
+meta: "2026.11.18 19:00 KST · INCHEON SHINHAN BANK vs CHEONGJU KB STARS · 경기 전 프리뷰"
 league: "WKBL"
 image: ""
 image_alt: ""
@@ -23,8 +23,8 @@ sources: [{"label": "점프볼 WKBL 보도", "url": ""}, {"label": "연합뉴스
 
 ::: stats
 19:00 KST | 11월 18일 · 인천도원체육관
-1승 3패 | KB스타즈 5위 (최근 4경기 평균 62.5득점 · 71.8실점)
 3승 1패 | 신한은행 2위 (최근 4경기 평균 67.8득점 · 61.0실점)
+1승 3패 | KB스타즈 5위 (최근 4경기 평균 62.5득점 · 71.8실점)
 3승 3패 | 지난 시즌 정규리그 맞대결
 :::
 

@@ -5,7 +5,7 @@ priority: 908
 title: "10경기에서 9승을 거둔 마이애미, 3연패 워싱턴이 찾아와요"
 subtitle: "워싱턴 7승 14패 · 마이애미 13승 7패 — 최근 10경기는 3승 7패와 9승 1패예요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.12.04 09:30 KST · WASHINGTON WIZARDS vs MIAMI HEAT · 경기 전 프리뷰"
+meta: "2026.12.04 09:30 KST · MIAMI HEAT vs WASHINGTON WIZARDS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -23,9 +23,9 @@ sources: [{"label":"NBA 공식 경기 정보","url":"https://www.nba.com/game/wa
 
 ::: stats
 09:30 KST | 12월 4일 · 마이애미 홈
-7승 14패 | 워싱턴 (남동부 4위, 승률 33.3%)
 13승 7패 | 마이애미 (남동부 1위, 승률 65.0%)
-3승 7패 · 9승 1패 | 최근 10경기 원정팀 · 홈팀
+7승 14패 | 워싱턴 (남동부 4위, 승률 33.3%)
+9승 1패 · 3승 7패 | 최근 10경기 홈팀 · 원정팀
 :::
 
 ## 먼저 두 팀 성적부터 볼까요

@@ -5,7 +5,7 @@ priority: 896
 title: "서부 1위 샌안토니오가 포틀랜드 원정에 와요, 직전 경기 2쿼터에만 41점을 몰아쳤죠"
 subtitle: "포틀랜드는 11승 6패 서부 7위, 샌안토니오는 15승 3패 서부 1위예요 — 둘 다 직전 경기를 원정에서 이기고 만나요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.11.26 12:00 KST · SAN ANTONIO SPURS vs PORTLAND TRAIL BLAZERS · 경기 전 프리뷰"
+meta: "2026.11.26 12:00 KST · PORTLAND TRAIL BLAZERS vs SAN ANTONIO SPURS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""

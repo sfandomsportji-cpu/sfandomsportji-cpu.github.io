@@ -5,7 +5,7 @@ priority: 909
 title: "2연패에 빠진 뉴욕이 3연승 시카고 원정에서 반등을 노려요"
 subtitle: "시카고는 7승 12패 동부 10위, 뉴욕은 12승 8패 동부 6위예요 — 올 시즌 맞대결은 뉴욕이 2승이에요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.12.02 10:00 KST · NEW YORK KNICKS vs CHICAGO BULLS · 경기 전 프리뷰"
+meta: "2026.12.02 10:00 KST · CHICAGO BULLS vs NEW YORK KNICKS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -44,7 +44,7 @@ verdict_sub: "뉴욕 승 방향"
 오래된 경기부터 순서대로예요. 초록이 승, 빨강이 패예요. (표에서 @는 원정이에요)
 
 ::: photo
-src: /assets/editorial/nyk-chi-20261202-form2.png
+src: /assets/editorial/nyk-chi-20261202-form3.png
 alt: 뉴욕와 시카고의 최근 10경기 승패
 caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 :::
@@ -62,7 +62,7 @@ caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 **시카고**은 최근 10경기에서 6승 4패, 경기당 평균 118.9점을 넣고 114.9점을 내줬어요. 가장 크게 이긴 경기는 11.19 브루클린전(137–107, 30점 차), 가장 크게 진 경기는 11.17 클리블랜드전(115–126, 11점 차)이에요. 지금은 3연승 중이에요.
 
 ::: photo
-src: /assets/editorial/nyk-chi-20261202-goals2.png
+src: /assets/editorial/nyk-chi-20261202-goals3.png
 alt: 뉴욕와 시카고의 최근 10경기 평균 득점·실점과 승리 수
 caption: 최근 10경기 평균 득점·실점과 승리 수예요.
 :::

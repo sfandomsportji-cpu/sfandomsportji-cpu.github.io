@@ -5,7 +5,7 @@ priority: 910
 title: "4연패 클리블랜드와 4연승 시카고, 다시 만나는 중부지구 라이벌"
 subtitle: "클리블랜드 9승 12패 · 시카고 8승 12패 — 최근 10경기는 4승 6패와 7승 3패예요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.12.04 10:00 KST · CLEVELAND CAVALIERS vs CHICAGO BULLS · 경기 전 프리뷰"
+meta: "2026.12.04 10:00 KST · CHICAGO BULLS vs CLEVELAND CAVALIERS · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -23,9 +23,9 @@ sources: [{"label":"NBA 공식 경기 정보","url":"https://www.nba.com/game/00
 
 ::: stats
 10:00 KST | 12월 4일 · 시카고 홈
-9승 12패 | 클리블랜드 (중부 2위, 승률 42.9%)
 8승 12패 | 시카고 (중부 3위, 승률 40.0%)
-4승 6패 · 7승 3패 | 최근 10경기 원정팀 · 홈팀
+9승 12패 | 클리블랜드 (중부 2위, 승률 42.9%)
+7승 3패 · 4승 6패 | 최근 10경기 홈팀 · 원정팀
 :::
 
 ## 먼저 두 팀 성적부터 볼까요

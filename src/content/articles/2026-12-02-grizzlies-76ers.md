@@ -5,7 +5,7 @@ priority: 910
 title: "38점 차로 무너진 필라델피아가 홈에서 멤피스를 맞아요"
 subtitle: "필라델피아는 16승 5패 동부 1위, 멤피스는 15승 6패 서부 5위예요 — 올 시즌 첫 맞대결이에요"
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
-meta: "2026.12.02 09:00 KST · MEMPHIS GRIZZLIES vs PHILADELPHIA 76ERS · 경기 전 프리뷰"
+meta: "2026.12.02 09:00 KST · PHILADELPHIA 76ERS vs MEMPHIS GRIZZLIES · 경기 전 프리뷰"
 league: "NBA"
 image: ""
 image_alt: ""
@@ -44,7 +44,7 @@ verdict_sub: "필라델피아 승 방향"
 오래된 경기부터 순서대로예요. 초록이 승, 빨강이 패예요. (표에서 @는 원정이에요)
 
 ::: photo
-src: /assets/editorial/mem-phi-20261202-form2.png
+src: /assets/editorial/mem-phi-20261202-form3.png
 alt: 멤피스와 필라델피아의 최근 10경기 승패
 caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 :::
@@ -62,7 +62,7 @@ caption: 오래된 경기부터 순서대로 놓은 최근 10경기예요.
 **필라델피아**은 최근 10경기에서 7승 3패, 경기당 평균 116.9점을 넣고 117.7점을 내줬어요. 가장 크게 이긴 경기는 11.28 인디애나전(111–87, 24점 차), 가장 크게 진 경기는 11.29 휴스턴전(93–131, 38점 차)이에요. 지금은 1연패 중이에요.
 
 ::: photo
-src: /assets/editorial/mem-phi-20261202-goals2.png
+src: /assets/editorial/mem-phi-20261202-goals3.png
 alt: 멤피스와 필라델피아의 최근 10경기 평균 득점·실점과 승리 수
 caption: 최근 10경기 평균 득점·실점과 승리 수예요.
 :::
