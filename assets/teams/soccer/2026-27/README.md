@@ -16,6 +16,10 @@ Source collection: https://github.com/luukhopman/football-logos (2026–27 data)
 
 SVG crests stored in this repository: k-league-1 (12), k-league-2 (17), j1-league (20), j2-league (20), j3-league (20). Each folder has an index.json with club names, slugs and original source URLs (FootyLogos, editorial/reference). Keys for src/content/soccer_logos.json are the upper-cased English club names, plus short keys used in article headers (e.g. SEOUL, ULSAN, SHIMIZU, FC TOKYO).
 
+## MLS club crests (added 2026-12-07)
+
+30 PNG crests (512x512) in `mls/`, provided by the operator (football-logos.cc archive, 2025-2026). `mls/index.json` maps club names (English and Korean) to files. Registered in src/content/soccer_logos.json and logo_boxes.json.
+
 ## Trademark and publication notice
 
 Club crests are owned by their respective rights holders. No license or permission to commercially redistribute or use these logos as SFANDOM branding is established merely by their availability in an open repository. Review relevant rights for any publication, advertising or merchandising, and avoid implying club endorsement. These files are archived for editorial asset review; no existing SFANDOM page or source code is changed to display them.

@@ -1,0 +1,232 @@
+{
+  "league": "MLS",
+  "season": "2025-2026",
+  "count": 30,
+  "source": "football-logos.cc (운영자 제공 압축 파일, 512x512)",
+  "added": "2026-12-07",
+  "files": [
+    {
+      "club": "Atlanta United",
+      "ko": [
+        "애틀랜타 유나이티드"
+      ],
+      "file": "atlanta-united.png"
+    },
+    {
+      "club": "Austin FC",
+      "ko": [
+        "오스틴 FC"
+      ],
+      "file": "austin-fc.png"
+    },
+    {
+      "club": "CF Montreal",
+      "ko": [
+        "CF 몬트리올",
+        "몬트리올"
+      ],
+      "file": "cf-montreal.png"
+    },
+    {
+      "club": "Charlotte FC",
+      "ko": [
+        "샬럿 FC",
+        "샬럿"
+      ],
+      "file": "charlotte-fc.png"
+    },
+    {
+      "club": "Chicago Fire FC",
+      "ko": [
+        "시카고 파이어"
+      ],
+      "file": "chicago-fire-fc.png"
+    },
+    {
+      "club": "Colorado Rapids",
+      "ko": [
+        "콜로라도 래피즈"
+      ],
+      "file": "colorado-rapids.png"
+    },
+    {
+      "club": "Columbus Crew",
+      "ko": [
+        "콜럼버스 크루"
+      ],
+      "file": "columbus-crew.png"
+    },
+    {
+      "club": "D.C. United",
+      "ko": [
+        "DC 유나이티드",
+        "D.C. 유나이티드"
+      ],
+      "file": "dc-united.png"
+    },
+    {
+      "club": "FC Cincinnati",
+      "ko": [
+        "FC 신시내티",
+        "신시내티"
+      ],
+      "file": "fc-cincinnati.png"
+    },
+    {
+      "club": "FC Dallas",
+      "ko": [
+        "FC 댈러스"
+      ],
+      "file": "fc-dallas.png"
+    },
+    {
+      "club": "Houston Dynamo",
+      "ko": [
+        "휴스턴 다이너모",
+        "휴스턴"
+      ],
+      "file": "houston-dynamo.png"
+    },
+    {
+      "club": "Inter Miami CF",
+      "ko": [
+        "인터 마이애미"
+      ],
+      "file": "inter-miami-cf.png"
+    },
+    {
+      "club": "LA Galaxy",
+      "ko": [
+        "LA 갤럭시"
+      ],
+      "file": "la-galaxy.png"
+    },
+    {
+      "club": "Los Angeles FC",
+      "ko": [
+        "LAFC",
+        "로스앤젤레스 FC"
+      ],
+      "file": "los-angeles-fc.png"
+    },
+    {
+      "club": "Minnesota United FC",
+      "ko": [
+        "미네소타 유나이티드"
+      ],
+      "file": "minnesota-united-fc.png"
+    },
+    {
+      "club": "Nashville SC",
+      "ko": [
+        "내슈빌 SC",
+        "내슈빌"
+      ],
+      "file": "nashville-sc.png"
+    },
+    {
+      "club": "New England Revolution",
+      "ko": [
+        "뉴잉글랜드 레벌루션",
+        "뉴잉글랜드"
+      ],
+      "file": "new-england-revolution.png"
+    },
+    {
+      "club": "New York City FC",
+      "ko": [
+        "뉴욕 시티",
+        "뉴욕 시티 FC"
+      ],
+      "file": "new-york-city-fc.png"
+    },
+    {
+      "club": "New York Red Bulls",
+      "ko": [
+        "뉴욕 레드불스"
+      ],
+      "file": "new-york-red-bulls.png"
+    },
+    {
+      "club": "Orlando City",
+      "ko": [
+        "올랜도 시티"
+      ],
+      "file": "orlando-city.png"
+    },
+    {
+      "club": "Philadelphia Union",
+      "ko": [
+        "필라델피아 유니언"
+      ],
+      "file": "philadelphia-union.png"
+    },
+    {
+      "club": "Portland Timbers",
+      "ko": [
+        "포틀랜드 팀버스"
+      ],
+      "file": "portland-timbers.png"
+    },
+    {
+      "club": "Real Salt Lake",
+      "ko": [
+        "레알 솔트레이크",
+        "솔트레이크"
+      ],
+      "file": "real-salt-lake.png"
+    },
+    {
+      "club": "San Diego FC",
+      "ko": [
+        "샌디에이고 FC"
+      ],
+      "file": "san-diego-fc.png"
+    },
+    {
+      "club": "San Jose Earthquakes",
+      "ko": [
+        "산호세",
+        "산호세 어스퀘이크스"
+      ],
+      "file": "san-jose-earthquakes.png"
+    },
+    {
+      "club": "Seattle Sounders FC",
+      "ko": [
+        "시애틀 사운더스"
+      ],
+      "file": "seattle-sounders-fc.png"
+    },
+    {
+      "club": "Sporting Kansas City",
+      "ko": [
+        "스포팅 캔자스시티"
+      ],
+      "file": "sporting-kansas-city.png"
+    },
+    {
+      "club": "St. Louis City SC",
+      "ko": [
+        "세인트루이스 시티",
+        "세인트루이스"
+      ],
+      "file": "st-louis-city-sc.png"
+    },
+    {
+      "club": "Toronto FC",
+      "ko": [
+        "토론토 FC"
+      ],
+      "file": "toronto-fc.png"
+    },
+    {
+      "club": "Vancouver Whitecaps FC",
+      "ko": [
+        "밴쿠버",
+        "밴쿠버 화이트캡스"
+      ],
+      "file": "vancouver-whitecaps.png"
+    }
+  ]
+}

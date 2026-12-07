@@ -5930,16 +5930,212 @@
   ],
   "soccer/2026-27/mls/san-jose-earthquakes.png": [
     0,
-    9.83,
+    10,
     0,
-    9.83,
-    0.803
+    10,
+    0.8
   ],
   "soccer/2026-27/mls/vancouver-whitecaps.png": [
     0,
-    5,
+    11.67,
     0,
-    5,
-    0.9
+    11.5,
+    0.768
+  ],
+  "soccer/2026-27/mls/atlanta-united.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/austin-fc.png": [
+    0,
+    11.5,
+    0,
+    11.5,
+    0.77
+  ],
+  "soccer/2026-27/mls/cf-montreal.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/charlotte-fc.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/chicago-fire-fc.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/colorado-rapids.png": [
+    0,
+    16.5,
+    0,
+    16.33,
+    0.672
+  ],
+  "soccer/2026-27/mls/columbus-crew.png": [
+    0,
+    22,
+    0,
+    21.83,
+    0.562
+  ],
+  "soccer/2026-27/mls/dc-united.png": [
+    0,
+    2.83,
+    0,
+    2.83,
+    0.943
+  ],
+  "soccer/2026-27/mls/fc-cincinnati.png": [
+    0,
+    1.67,
+    0,
+    1.5,
+    0.968
+  ],
+  "soccer/2026-27/mls/fc-dallas.png": [
+    0.17,
+    0,
+    0.17,
+    0,
+    1.003
+  ],
+  "soccer/2026-27/mls/houston-dynamo.png": [
+    0,
+    9,
+    0,
+    9.17,
+    0.818
+  ],
+  "soccer/2026-27/mls/inter-miami-cf.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/la-galaxy.png": [
+    0,
+    10.67,
+    0,
+    10.5,
+    0.788
+  ],
+  "soccer/2026-27/mls/los-angeles-fc.png": [
+    0,
+    13.33,
+    0,
+    13.33,
+    0.733
+  ],
+  "soccer/2026-27/mls/minnesota-united-fc.png": [
+    0,
+    18,
+    0,
+    17.83,
+    0.642
+  ],
+  "soccer/2026-27/mls/nashville-sc.png": [
+    0,
+    15.17,
+    0,
+    15,
+    0.698
+  ],
+  "soccer/2026-27/mls/new-england-revolution.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/new-york-city-fc.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/new-york-red-bulls.png": [
+    9.5,
+    0,
+    9.5,
+    0,
+    1.235
+  ],
+  "soccer/2026-27/mls/orlando-city.png": [
+    0,
+    6.33,
+    0,
+    6.17,
+    0.875
+  ],
+  "soccer/2026-27/mls/philadelphia-union.png": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "soccer/2026-27/mls/portland-timbers.png": [
+    0,
+    2.67,
+    0,
+    2.67,
+    0.947
+  ],
+  "soccer/2026-27/mls/real-salt-lake.png": [
+    0,
+    12.83,
+    0,
+    12.83,
+    0.743
+  ],
+  "soccer/2026-27/mls/san-diego-fc.png": [
+    0,
+    12,
+    0,
+    11.83,
+    0.762
+  ],
+  "soccer/2026-27/mls/seattle-sounders-fc.png": [
+    0,
+    8.5,
+    0,
+    8.33,
+    0.832
+  ],
+  "soccer/2026-27/mls/sporting-kansas-city.png": [
+    0,
+    5.33,
+    0,
+    5.33,
+    0.893
+  ],
+  "soccer/2026-27/mls/st-louis-city-sc.png": [
+    0,
+    11.67,
+    0,
+    11.5,
+    0.768
+  ],
+  "soccer/2026-27/mls/toronto-fc.png": [
+    3.17,
+    0,
+    3.17,
+    0,
+    1.068
   ]
 }
