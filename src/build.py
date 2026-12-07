@@ -408,20 +408,31 @@ def render_poster_block(b: str) -> str:
     return f'<div class="pb-stakes">{cards}</div>'
 
 
+def sides(a: Article) -> tuple:
+    """화면에 놓는 (왼쪽, 오른쪽) 순서. front matter home_left: true면 홈팀이 왼쪽이다."""
+    pair = ('away', 'home')
+    return pair[::-1] if getattr(a, 'home_left', False) else pair
+
+
+def team_pair(a: Article) -> tuple:
+    return tuple(getattr(a, s, '') for s in sides(a))
+
+
 def poster_hero(a: Article) -> str:
     """포스터형 글 상단: 팀 색 반반 + 엠블럼 + 큰 숫자. front matter `poster` = {colors:[왼쪽바탕,오른쪽바탕,왼쪽글자,오른쪽글자], big:[원정,홈], labels:[원정,홈], kick}."""
     p = a.poster
+    first, second = team_pair(a)
     bl, br, tl, tr = p['colors']
     bigl, bigr = p['big']
     ll, lr = p.get('labels', ['', ''])
-    nl, nr = p.get('names', [a.away.upper(), a.home.upper()])
+    nl, nr = p.get('names', [first.upper(), second.upper()])
     if a.league == 'SOCCER':
-        mk_l, mk_r = soccer_badge(a.away, 'lg'), soccer_badge(a.home, 'lg')
+        mk_l, mk_r = soccer_badge(first, 'lg'), soccer_badge(second, 'lg')
     elif a.league in TEAM_LOGOS:
-        mk_l = square_logo(team_logo_rel(a.league, a.away), a.away) if team_logo_rel(a.league, a.away) else ''
-        mk_r = square_logo(team_logo_rel(a.league, a.home), a.home) if team_logo_rel(a.league, a.home) else ''
+        mk_l = square_logo(team_logo_rel(a.league, first), first) if team_logo_rel(a.league, first) else ''
+        mk_r = square_logo(team_logo_rel(a.league, second), second) if team_logo_rel(a.league, second) else ''
     else:
-        mk_l, mk_r = team_mark(a.league, a.away, 'lg'), team_mark(a.league, a.home, 'lg')
+        mk_l, mk_r = team_mark(a.league, first, 'lg'), team_mark(a.league, second, 'lg')
     return (f'<div class="poster-hero" style="--bl:{bl};--br:{br};--tl:{tl};--tr:{tr}">'
             f'<div class="poster-duel"><div class="poster-team l">{mk_l}<span class="pt-name">{esc(nl)}</span>'
             f'<span class="pt-big">{esc(bigl)}</span><small>{esc(ll)}</small></div><div class="poster-vs">VS</div>'
@@ -649,8 +660,8 @@ def an_vote(a: Article) -> str:
     gid = a.file[:-3][11:]  # 날짜를 뗀 글 이름 = 경기 투표 id
     q = '누가 이길까?' if not ro else '투표 결과'
     return (f'<div class="an-vote" data-vote="{esc(gid)}"{ro} hidden><b>{q}</b>'
-            f'<button type="button" data-side="away"><span>{esc(away)}</span><em></em></button>'
-            f'<button type="button" data-side="home"><span>{esc(home)}</span><em></em></button><small></small></div>')
+            + ''.join(f'<button type="button" data-side="{s}"><span>{esc(getattr(a, s, ""))}</span><em></em></button>' for s in sides(a))
+            + '<small></small></div>')
 
 
 def an_recap_link(a: Article) -> str:
@@ -842,11 +853,11 @@ def analysis_row(a: Article, opened: bool = False) -> str:
     if res:
         mark = {'hit': ' ✔', 'miss': ' ✘'}.get(res['verdict'], '')
         label = '종료' if res['status'] == 'final' else 'LIVE'
-        state = (f'<em class="an-state" data-s="{res["status"]}" data-v="{res["verdict"]}">{label} {res["away"]}–{res["home"]}{mark}</em>')
+        state = (f'<em class="an-state" data-s="{res["status"]}" data-v="{res["verdict"]}">{label} {res[sides(a)[0]]}–{res[sides(a)[1]]}{mark}</em>')
     return (f'<details class="an-item" data-final="{1 if res and res["status"] == "final" else 0}" data-teams="{esc(away)}|{esc(home)}"{" open" if opened else ""}><summary class="an-row">{an_banner(a)}'
             f'<span class="an-time"><b>{esc(clock or "-")}</b><small>{esc(day)} {esc(a.league)}</small>{state}</span>'
             f'<span class="an-match"><span class="an-names"><small>{esc(tag)}</small>'
-            f'<span class="an-teams">{an_team(away, a.league)} <i>VS</i> {an_team(home, a.league)}</span></span></span>'
+            f'<span class="an-teams">{an_team(team_pair(a)[0], a.league)} <i>VS</i> {an_team(team_pair(a)[1], a.league)}</span></span></span>'
             f'{cells}<span class="an-go" aria-hidden="true">+</span></summary>{an_detail(a)}</details>')
 
 
@@ -1040,13 +1051,13 @@ def ta_board(picks: list) -> str:
     photo = (f'<img class="ta-feat-img" src="{esc(feat.image)}" alt="{esc(feat.image_alt)}" loading="lazy" decoding="async">'
              if feat.image.startswith('/assets/photos/') and (ROOT / feat.image.lstrip('/')).is_file() else '')
     big = (f'<a class="ta-feat" href="{feat.url}">{photo}'
-           f'<span class="ta-stage">{ta_side(feat, "away")}<i>VS</i>{ta_side(feat, "home")}</span>'
+           f'<span class="ta-stage">{ta_side(feat, sides(feat)[0])}<i>VS</i>{ta_side(feat, sides(feat)[1])}</span>'
            f'<span class="ta-meta"><em>{esc(feat.league)}</em><time>{esc(ta_when(feat))}</time></span>'
            f'<b class="ta-title">{esc(feat.title)}</b>'
            + (f'<span class="ta-key"><small>핵심</small>{esc(key(feat))}</span>' if key(feat) else '')
            + '<span class="ta-go">분석 읽기 →</span></a>')
     items = ''.join(
-        f'<a class="ta-item" href="{a.url}"><span class="ta-pair">{ta_mark(a, a.away)}{ta_mark(a, a.home)}</span>'
+        f'<a class="ta-item" href="{a.url}"><span class="ta-pair">{ta_mark(a, team_pair(a)[0])}{ta_mark(a, team_pair(a)[1])}</span>'
         f'<span class="ta-tx"><span class="ta-meta"><em>{esc(a.league)}</em><time>{esc(ta_when(a))}</time></span>'
         f'<b>{esc(a.title)}</b>'
         + (f'<small>{esc(key(a))}</small>' if key(a) else '')
@@ -1138,7 +1149,7 @@ def list_item(a: Article, h: str = 'h2') -> str:
         media, cls, vs = thumb(a), 'li', ''
     else:
         media, cls = '', 'li no-thumb'
-        away, home = getattr(a, 'away', ''), getattr(a, 'home', '')
+        away, home = team_pair(a)
         vs = f'<span class="li-vs">{esc(away)} <i>VS</i> {esc(home)}</span>' if away and home else ''
         if a.league == 'SOCCER' and all(SOCCER_LOGOS.get(n.upper().strip(), '').startswith(('euro/', '네이션스리그/')) for n in (away, home)):
             vs = f'<span class="li-vs">{soccer_badge(away)} {esc(away)} <i>VS</i> {soccer_badge(home)} {esc(home)}</span>' 
@@ -1364,7 +1375,7 @@ def fan_topics(limit: int = 3) -> str:
     qs_done = ['가장 인상 깊었던 장면은?', '이 경기의 MVP를 꼽는다면?', '다음 경기에서 달라져야 할 점은?']
     rows = ''.join(
         f'<li><a class="ft-main" href="{a.url}"><span class="ft-lg">{esc(a.league)}</span>'
-        f'<span class="ft-vs">{esc(a.away)} <i>VS</i> {esc(a.home)}</span>'
+        f'<span class="ft-vs">{esc(team_pair(a)[0])} <i>VS</i> {esc(team_pair(a)[1])}</span>'
         f'<span class="ft-q">{esc((qs_done if (getattr(a, 'kst', '') or '').endswith('final') else qs)[i % 3])}</span></a>'
         f'<a class="ft-go" href="/community/#write">의견 남기기 →</a></li>' for i, a in enumerate(picks))
     sub = '오늘 경기 얘기' if up else '최근 경기 얘기'
@@ -2684,8 +2695,8 @@ def art_game_card(a: Article) -> str:
     label = '종료 · 복기' if final else ('지난 경기 · 분석' if start and start < now - dt.timedelta(hours=3) else '예정 · 분석')
     return (f'<a class="sf-scores__game" href="{a.url}">'
             f'<span class="sf-scores__time"><time>{esc(when)}</time><small>{esc(label)}</small></span>'
-            f'<span class="sf-scores__teams"><span class="sf-scores__logo" title="{esc(a.away)}">{ta_mark(a, a.away)}</span>'
-            f'<i aria-hidden="true">VS</i><span class="sf-scores__logo" title="{esc(a.home)}">{ta_mark(a, a.home)}</span></span>'
+            f'<span class="sf-scores__teams"><span class="sf-scores__logo" title="{esc(team_pair(a)[0])}">{ta_mark(a, team_pair(a)[0])}</span>'
+            f'<i aria-hidden="true">VS</i><span class="sf-scores__logo" title="{esc(team_pair(a)[1])}">{ta_mark(a, team_pair(a)[1])}</span></span>'
             f'<span class="sf-scores__tag">{"복기 보기" if a.kind == "news" else "분석 보기"}</span></a>')
 
 
