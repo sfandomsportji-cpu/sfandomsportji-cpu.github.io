@@ -807,6 +807,10 @@ def game_result(a: Article):
     pick = getattr(a, 'pick', '')
     if pick == 'draw' and res['status'] == 'final':
         res['verdict'] = 'hit' if res['away'] == res['home'] else 'miss'
+    elif pick in ('away', 'home') and res['status'] == 'final' and getattr(a, 'spread', ''):
+        # spread: 홈 점수에서 빼는 점수(예: 3 = 홈 −3 적용). 적용 뒤 같아지면 빗나간 것으로 센다.
+        margin = res['home'] - float(a.spread) - res['away']
+        res['verdict'] = 'hit' if (margin < 0 if pick == 'away' else margin > 0) else 'miss'
     elif pick in ('away', 'home') and res['status'] == 'final':
         if res['away'] == res['home']:  # 승리 방향 분석인데 무승부로 끝난 경기는 빗나간 것으로 센다(승·패 집계에서 빠지지 않게)
             res['verdict'] = 'miss'
@@ -1975,7 +1979,7 @@ def build_lists():
             continue
         side = '무승부' if a.pick == 'draw' else (a.away if a.pick == 'away' else a.home)
         auto_recs.append({'no': f'#A{len(auto_recs) + 1:02d}', 'date': a.date, 'league': a.league, 'match': ' vs '.join(team_pair(a)),
-                          'venue': f'{getattr(a, "kst", "")} KST', 'outlook': ('무승부 전망' if a.pick == 'draw' else f'{side} 우세 전망'),
+                          'venue': f'{getattr(a, "kst", "")} KST', 'outlook': ('무승부 전망' if a.pick == 'draw' else f'{a.home} −{a.spread} 적용, {side} 승 전망' if getattr(a, 'spread', '') else f'{side} 우세 전망'),
                           'result': f'{team_pair(a)[0]} {r[sides(a)[0]]}–{r[sides(a)[1]]} {team_pair(a)[1]}',
                           'detail': f'경기 전에 남긴 전망과 끝난 뒤 결과를 그대로 맞춰 봤어요. 분석: {a.headline}',
                           'matched': r['verdict'] == 'hit', 'reason': '' if r['verdict'] == 'hit' else r.get('reason', '')})

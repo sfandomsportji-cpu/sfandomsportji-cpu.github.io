@@ -216,3 +216,6 @@
 - 글 원본과 데이터의 `away`/`home`, `pick`, `poster`·`::: compare`·`::: forms`·`::: motive` JSON, `result` 문구, 스레드 id(`AWAY@HOME`)는 계속 (원정, 홈) 순서로 둔다. 화면 뒤집기는 `build.py`(`sides()`, `home_score_first()` 등)와 `preview_charts.py`, `build_article_cards.py`가 한다. 원본까지 뒤집으면 두 번 뒤집힌다.
 - 자유 문장인 `::: stats` 줄, `meta`, 본문 설명은 직접 홈 먼저 쓴다.
 - 매거진은 운영자 승인 없이 배치를 바꾸지 않아 그대로 두었다.
+
+## 2026-12-08 추가: 점수 차를 적용한 분석 방향 (`spread`)
+- 운영자가 "-3 ○○승"처럼 주면 글 머리말에 `pick`(away/home)과 함께 `spread: 3`을 넣는다. `spread`는 홈 점수에서 빼는 값이고, 적용 뒤 점수가 같으면 빗나간 것으로 센다(`game_result()`). 어느 팀에 적용하는지 불분명하면 먼저 묻는다.
