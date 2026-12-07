@@ -5,7 +5,7 @@ priority: 900
 title: "개막 10경기를 모두 이긴 포르투가 승점 24점 스포르팅을 홈으로 불러요"
 subtitle: "리그 11경기 기준 포르투는 승점 33점, 스포르팅은 24점이에요. 최근 10경기는 포르투가 10승, 스포르팅이 7승 2무 1패예요"
 kicker: "SFANDOM · PRIMEIRA LIGA 2026-27 R12"
-meta: "2026.11.30 05:30 KST · SPORTING CP vs PORTO · 경기 전 프리뷰"
+meta: "2026.11.30 05:30 KST · PORTO vs SPORTING CP · 경기 전 프리뷰"
 league: "SOCCER"
 image: ""
 image_alt: ""
@@ -23,10 +23,10 @@ sources: [{"label":"ESPN 포르투 경기 결과","url":"https://www.espn.com/so
 
 ::: stats
 05:30 KST | 11월 30일 · 프리메이라리가 12라운드 · 포르투 홈
-승점 24 | 스포르팅 (11경기 7승 3무 1패)
 승점 33 | 포르투 (11경기 11승)
-최근 10경기 7승 2무 1패 | 스포르팅의 리그 흐름이에요
+승점 24 | 스포르팅 (11경기 7승 3무 1패)
 최근 10경기 10승 | 포르투의 리그 흐름이에요
+최근 10경기 7승 2무 1패 | 스포르팅의 리그 흐름이에요
 :::
 
 ## 두 팀 성적을 막대로 비교해 볼게요
@@ -42,7 +42,7 @@ sources: [{"label":"ESPN 포르투 경기 결과","url":"https://www.espn.com/so
 오래된 경기부터 순서대로예요. 포르투는 열 경기를 모두 이겼어요. 스포르팅은 앞쪽 네 경기를 연달아 이긴 뒤 9월에 무승부를 두 번 거쳤고, 10월 25일 아카데미쿠 드 비제우에 홈에서 1–2로 진 게 이 열 경기 중 유일한 패배예요. 개막부터 세어 보면 포르투는 10라운드까지도 전승이었어요. (표에서 @는 원정이에요)
 
 ::: photo
-src: /assets/editorial/por-spo-20261130-form2.png
+src: /assets/editorial/por-spo-20261130-form3.png
 alt: 스포르팅과 포르투의 최근 리그 10경기 승무패
 caption: 오래된 경기부터 순서대로 놓은 최근 리그 10경기예요.
 :::
@@ -56,13 +56,13 @@ caption: 오래된 경기부터 순서대로 놓은 최근 리그 10경기예요
 10경기 동안 포르투는 25골을 넣고 5골을 내줬어요. 스포르팅은 22골을 넣고 9골을 내줬어요. 득점은 3골 차이지만 실점은 포르투가 4골 적어요. 스포르팅은 최근 10경기에서 한 경기에 두 골 넘게 내준 적이 없어요.
 
 ::: photo
-src: /assets/editorial/por-spo-20261130-goals2.png
+src: /assets/editorial/por-spo-20261130-goals3.png
 alt: 스포르팅과 포르투의 리그 10경기 득점·실점·승점 막대
 caption: 최근 리그 10경기 동안의 득점·실점·승점이에요.
 :::
 
 ::: photo
-src: /assets/editorial/por-spo-20261130-points2.png
+src: /assets/editorial/por-spo-20261130-points3.png
 alt: 스포르팅과 포르투의 최근 10경기 누적 승점 그래프
 caption: 최근 리그 10경기를 오래된 순서로 쌓은 누적 승점이에요. 선이 가파를수록 승점을 빨리 모은 구간이에요.
 :::

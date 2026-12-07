@@ -58,7 +58,7 @@ def card_key(fm):
     headline = f"{fm.get('title', '')} {fm.get('subtitle', '')}".strip()
     extra = ''
     if is_match_card(fm):
-        extra = f"|{fm.get('away')}|{fm.get('home')}|{'HL|' if str(fm.get('home_left', '')).lower() == 'true' else ''}{fm.get('kst', '')}|{json.dumps(fm.get('glance', ''), ensure_ascii=False)}|v2"
+        extra = f"|{fm.get('away')}|{fm.get('home')}|{'HL|' if fm.get('league') == 'SOCCER' else ''}{fm.get('kst', '')}|{json.dumps(fm.get('glance', ''), ensure_ascii=False)}|v2"
     return hashlib.sha1(f"{headline}|{fm.get('league', 'MLB')}|{fm.get('kind', 'news')}{extra}|ig1".encode()).hexdigest()[:6]
 
 
@@ -109,7 +109,7 @@ def render_match(fm, dest):
     d.text((1130 - bw - 18, 57), badge, font=bf, fill=(255, 255, 255, 255))
     d.text((70, 128), f"{fm.get('kst', '')} KST", font=load_font(52), fill=(229, 23, 63, 255))
     away, home = str(fm.get('away', '')).upper(), str(fm.get('home', '')).upper()
-    if str(fm.get('home_left', '')).lower() == 'true':
+    if fm.get('league') == 'SOCCER':  # 축구는 홈팀이 왼쪽
         away, home = home, away
     nf = load_font(88)
     vs = ' VS '

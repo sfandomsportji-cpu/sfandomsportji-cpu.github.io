@@ -157,7 +157,7 @@ def auto_editions() -> None:
         if not games:
             continue
         leagues = ' · '.join(dict.fromkeys(a.league for a in group))
-        names = ', '.join(f"{a.away}–{a.home}" for a in games[:5])
+        names = ', '.join('–'.join(team_pair(a)) for a in games[:5])
         m, dd = int(d[5:7]), int(d[8:10])
         EDITIONS[d] = {
             'title': f'{m}월 {dd}일, 오늘의 분석 {len(games)}경기',
@@ -365,7 +365,7 @@ def render_photo(b: str) -> str:
             f'<figcaption>{cap}</figcaption></figure>')
 
 
-def render_poster_block(b: str) -> str:
+def render_poster_block(b: str, flip: bool = False) -> str:
     """포스터형 글(front matter `poster`)용 블록. 블록 안은 한 줄 JSON이다. compare=좌우 비교 막대, forms=최근 경기 두 줄, table=조 순위표, stakes=동기 카드, motive=동기부여 칸(앞은 데이터 표, 끝에 유리한 점 한 줄)."""
     lines = b.splitlines()
     kind = lines[0][4:].strip().split()[0]
@@ -373,6 +373,14 @@ def render_poster_block(b: str) -> str:
         d = json.loads(' '.join(lines[1:-1]))
     except json.JSONDecodeError as exc:
         raise SystemExit(f'포스터 블록 JSON 오류({kind}): {exc}')
+    if flip and kind in ('compare', 'forms', 'motive'):
+        if kind == 'compare':
+            d['rows'] = [[lb, rv, lv, rt, lt] for lb, lv, rv, lt, rt in d['rows']]
+            d['gd'] = d.get('gd', [])[::-1]
+        else:
+            d['l'], d['r'] = d['r'], d['l']
+            if kind == 'motive':
+                d['rows'] = [[lb, rx, lx] for lb, lx, rx in d['rows']]
     if kind == 'compare':
         rows = []
         for label, lv, rv, lt, rt in d['rows']:
@@ -409,9 +417,13 @@ def render_poster_block(b: str) -> str:
 
 
 def sides(a: Article) -> tuple:
-    """화면에 놓는 (왼쪽, 오른쪽) 순서. front matter home_left: true면 홈팀이 왼쪽이다."""
+    """화면에 놓는 (왼쪽, 오른쪽) 순서. 축구는 홈팀이 왼쪽, 그 밖의 종목은 원정팀이 왼쪽. 매거진은 기존 배치를 둔다."""
     pair = ('away', 'home')
-    return pair[::-1] if getattr(a, 'home_left', False) else pair
+    return pair[::-1] if home_first(a) else pair
+
+
+def home_first(a: Article) -> bool:
+    return a.league == 'SOCCER' and a.kind != 'magazine'
 
 
 def team_pair(a: Article) -> tuple:
@@ -425,7 +437,10 @@ def poster_hero(a: Article) -> str:
     bl, br, tl, tr = p['colors']
     bigl, bigr = p['big']
     ll, lr = p.get('labels', ['', ''])
-    nl, nr = p.get('names', [first.upper(), second.upper()])
+    nl, nr = p.get('names', [a.away.upper(), a.home.upper()])
+    if home_first(a):
+        bl, br, tl, tr = br, bl, tr, tl
+        bigl, bigr, ll, lr, nl, nr = bigr, bigl, lr, ll, nr, nl
     if a.league == 'SOCCER':
         mk_l, mk_r = soccer_badge(first, 'lg'), soccer_badge(second, 'lg')
     elif a.league in TEAM_LOGOS:
@@ -452,7 +467,7 @@ def render_body(a: Article) -> str:
             cells = ''.join(f'<div class="stat"><b>{esc(v.strip())}</b><span>{esc(l.strip())}</span></div>' for v, l in rows)
             out.append(f'<div class="stats">{cells}</div>')
         elif re.match(r'::: (compare|forms|table|stakes|motive)\b', b):
-            out.append(render_poster_block(b))
+            out.append(render_poster_block(b, home_first(a)))
         elif b.startswith('::: photo'):
             out.append(render_photo(b))
         elif b.startswith('::: split'):
@@ -636,8 +651,9 @@ def matchup_strip(a: Article) -> str:
     if isinstance(getattr(a, 'poster', None), dict):
         return poster_hero(a)
     if a.league == 'SOCCER' and soccer_badge(getattr(a, 'away', '')) and soccer_badge(getattr(a, 'home', '')):
-        return (f'<div class="mc-stage in-article"><div class="mc-team">{soccer_badge(a.away, "lg")}<small>AWAY</small><span class="display">{esc(a.away.upper())}</span></div>'
-                f'<span class="mc-vs">VS</span><div class="mc-team r">{soccer_badge(a.home, "lg")}<small>HOME</small><span class="display">{esc(a.home.upper())}</span></div></div>')
+        (first, ft), (second, st) = [(getattr(a, s), s.upper()) for s in sides(a)]
+        return (f'<div class="mc-stage in-article"><div class="mc-team">{soccer_badge(first, "lg")}<small>{ft}</small><span class="display">{esc(first.upper())}</span></div>'
+                f'<span class="mc-vs">VS</span><div class="mc-team r">{soccer_badge(second, "lg")}<small>{st}</small><span class="display">{esc(second.upper())}</span></div></div>')
     if a.league in ('NHL', 'NFL', 'NBA') and not getattr(a, 'teams', None):  # 영문 팀 이름(away/home)으로 로고를 찾는다
         la, lh = team_mark(a.league, getattr(a, 'away', ''), 'lg'), team_mark(a.league, getattr(a, 'home', ''), 'lg')
         if la and lh:
@@ -1947,9 +1963,9 @@ def build_lists():
         if not r or not r['verdict']:
             continue
         side = '무승부' if a.pick == 'draw' else (a.away if a.pick == 'away' else a.home)
-        auto_recs.append({'no': f'#A{len(auto_recs) + 1:02d}', 'date': a.date, 'league': a.league, 'match': f'{a.away} vs {a.home}',
+        auto_recs.append({'no': f'#A{len(auto_recs) + 1:02d}', 'date': a.date, 'league': a.league, 'match': ' vs '.join(team_pair(a)),
                           'venue': f'{getattr(a, "kst", "")} KST', 'outlook': ('무승부 전망' if a.pick == 'draw' else f'{side} 우세 전망'),
-                          'result': f'{a.away} {r["away"]}–{r["home"]} {a.home}',
+                          'result': f'{team_pair(a)[0]} {r[sides(a)[0]]}–{r[sides(a)[1]]} {team_pair(a)[1]}',
                           'detail': f'경기 전에 남긴 전망과 끝난 뒤 결과를 그대로 맞춰 봤어요. 분석: {a.headline}',
                           'matched': r['verdict'] == 'hit', 'reason': '' if r['verdict'] == 'hit' else r.get('reason', '')})
     all_recs = auto_recs[::-1] + RECORDS['records']
