@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-07T09:25+09:00",
+  "updated_at": "2026-12-07T09:28+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-07T09:25+09:00",
+      "checked_at": "2026-12-07T09:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-07T09:25+09:00",
+      "checked_at": "2026-12-07T09:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -60,10 +60,10 @@
           "home": "UTAH",
           "away_name": "Milwaukee Bucks",
           "home_name": "Utah Jazz",
-          "status": "live",
+          "status": "final",
           "away_score": 109,
           "home_score": 136,
-          "source_url": "https://www.espn.com/nba/game?gameId=401937097"
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401937097/bucks-jazz"
         },
         {
           "id": "NBA-401937098",
@@ -74,7 +74,7 @@
           "away_name": "Orlando Magic",
           "home_name": "Cleveland Cavaliers",
           "status": "live",
-          "away_score": 57,
+          "away_score": 59,
           "home_score": 54,
           "source_url": "https://www.espn.com/nba/game?gameId=401937098"
         },
@@ -100,8 +100,8 @@
           "away_name": "LA Clippers",
           "home_name": "Minnesota Timberwolves",
           "status": "live",
-          "away_score": 9,
-          "home_score": 16,
+          "away_score": 14,
+          "home_score": 20,
           "source_url": "https://www.espn.com/nba/game?gameId=401937100"
         },
         {
@@ -113,8 +113,8 @@
           "away_name": "Los Angeles Lakers",
           "home_name": "Oklahoma City Thunder",
           "status": "live",
-          "away_score": 22,
-          "home_score": 25,
+          "away_score": 28,
+          "home_score": 29,
           "source_url": "https://www.espn.com/nba/game?gameId=401937101"
         },
         {
@@ -211,7 +211,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-07T09:25+09:00",
+      "checked_at": "2026-12-07T09:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -387,7 +387,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-07T09:25+09:00",
+      "checked_at": "2026-12-07T09:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
