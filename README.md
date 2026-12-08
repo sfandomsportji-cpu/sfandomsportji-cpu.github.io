@@ -52,7 +52,7 @@ python3 src/tools/check.py
 
 ## 문의(쪽지) 양식
 
-`/contact/`의 양식은 `src/site.json`의 `contact.endpoint`에 적힌 주소로 내용을 보냅니다. 받는 쪽은 운영자 Google Drive의 "SFANDOM 쪽지함" 시트에 붙인 Apps Script 웹 앱입니다. 주소가 비어 있으면 양식은 보이지만 전송되지 않습니다.
+`/contact/`의 양식은 `src/site.json`의 `contact.endpoint`에 적힌 주소로 내용을 보냅니다. 받는 쪽은 담당자 Google Drive의 "SFANDOM 쪽지함" 시트에 붙인 Apps Script 웹 앱입니다. 주소가 비어 있으면 양식은 보이지만 전송되지 않습니다.
 
 ## 자산
 
