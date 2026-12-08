@@ -13,7 +13,7 @@ credit: "ARTWORK · SFANDOM 제공"
 slug: "kairo-vol001-cle-chi"
 kairo_story: "cle-chi"
 summary: ["네 번의 패배와 네 번의 승리. 연승이라는 자신감과 연패라는 압박은 실제 코트에서 어떻게 드러날까."]
-sources: [{"label":"SFANDOM 기존 경기 전 분석 기록 · 세부 원자료 재검증 미완료"}]
+sources: [{"label":"SFANDOM 제공"}]
 ---
 네 번의 패배와 네 번의 승리. 연승이라는 자신감과 연패라는 압박은 실제 코트에서 어떻게 드러날까.
 

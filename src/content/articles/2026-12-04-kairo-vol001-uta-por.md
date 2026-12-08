@@ -13,7 +13,7 @@ credit: "ARTWORK · SFANDOM 제공"
 slug: "kairo-vol001-uta-por"
 kairo_story: "uta-por"
 summary: ["젊은 선수의 가능성과 경험의 가치. 한 팀이 성장한다는 것은 결국 무엇을 배워 가는 과정일까."]
-sources: [{"label":"SFANDOM 기존 경기 전 분석 기록 · 세부 원자료 재검증 미완료"}]
+sources: [{"label":"SFANDOM 제공"}]
 ---
 젊은 선수의 가능성과 경험의 가치. 한 팀이 성장한다는 것은 결국 무엇을 배워 가는 과정일까.
 
