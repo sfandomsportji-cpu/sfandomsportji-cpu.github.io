@@ -1861,3 +1861,6 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
 .duel-mid em{font-style:normal;font-size:12px;font-weight:800;line-height:1.5;color:#fff;background:#cc102e;border-radius:999px;padding:1px 10px}
 .duel-mid i{font-style:normal;font-size:18px;font-weight:800;color:#cc102e}
 @media (max-width:700px){.prose .duel-team .tlogo-wrap.lg.sc{width:80px;height:80px;min-width:80px}.duel-team b{font-size:14px}}
+.article-head h1.logo-head{margin:18px 0;max-width:780px;letter-spacing:0;text-transform:none}
+.article-head .duel-team .tlogo-wrap.lg.sc{display:flex;align-items:center;justify-content:center;width:128px;height:128px;min-width:128px;background:none;box-shadow:none}
+@media (max-width:700px){.article-head .duel-team .tlogo-wrap.lg.sc{width:92px;height:92px;min-width:92px}}

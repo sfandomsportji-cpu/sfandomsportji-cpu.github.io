@@ -515,5 +515,17 @@
   "세인트루이스 시티": "mls/st-louis-city-sc.png",
   "세인트루이스": "mls/st-louis-city-sc.png",
   "TORONTO FC": "mls/toronto-fc.png",
-  "토론토 FC": "mls/toronto-fc.png"
+  "토론토 FC": "mls/toronto-fc.png",
+  "비킹": "champions-league/viking-fk.svg",
+  "페예노르트": "champions-league/feyenoord.svg",
+  "사바흐": "champions-league/sabah.svg",
+  "AEK 아테네": "conference-league/aek-athens.png",
+  "갈라타사라이": "champions-league/galatasaray.svg",
+  "AS 로마": "serie-a/as-roma.png",
+  "바이에른 뮌헨": "champions-league/bayern-munich.png",
+  "슬라비아": "champions-league/slavia-prague.png",
+  "맨유": "champions-league/manchester-united.png",
+  "라이프치히": "champions-league/rb-leipzig.png",
+  "나폴리": "champions-league/napoli.png",
+  "브뤼허": "champions-league/club-brugge.png"
 }
