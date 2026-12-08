@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-08T08:40+09:00",
+  "updated_at": "2026-12-08T09:06+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-08T08:40+09:00",
+      "checked_at": "2026-12-08T09:06+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-08T08:40+09:00",
+      "checked_at": "2026-12-08T09:06+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -185,7 +185,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-08T08:40+09:00",
+      "checked_at": "2026-12-08T09:06+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -361,7 +361,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-08T08:40+09:00",
+      "checked_at": "2026-12-08T09:06+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -477,10 +477,10 @@
           "home": "NYR",
           "away_name": "New Jersey Devils",
           "home_name": "New York Rangers",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892879/devils-rangers"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892879"
         },
         {
           "id": "NHL-401892880",
