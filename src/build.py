@@ -1183,7 +1183,7 @@ def list_item(a: Article, h: str = 'h2') -> str:
         vs = f'<span class="li-vs">{esc(away)} <i>VS</i> {esc(home)}</span>' if away and home else ''
         if a.league == 'SOCCER' and all(SOCCER_LOGOS.get(n.upper().strip(), '').startswith(('euro/', '네이션스리그/')) for n in (away, home)):
             vs = f'<span class="li-vs">{soccer_badge(away)} {esc(away)} <i>VS</i> {soccer_badge(home)} {esc(home)}</span>' 
-    return (f'<a class="{cls}" href="{a.url}">{media}<div><span class="tag red">{esc(a.section)} · {esc(a.league)}</span>{vs}'
+    return (f'<a class="{cls}" href="{a.url}">{media}<div><span class="tag red">{esc(a.section)} · {esc({"KOVO_M": "남자배구", "KOVO_W": "여자배구"}.get(a.league, a.league))}</span>{vs}'
             f'<{h}>{esc(a.headline)}</{h}><p>{esc(a.excerpt)}</p>'
             f'<span class="foot"><time datetime="{a.date}">{a.date_dot}</time><span class="talk">{talk_icon()}토론</span></span></div></a>')
 
@@ -1774,7 +1774,21 @@ def build_kairo_magazine(a: Article):
                   'd': a.date_dot, 'x': a.excerpt})
 
 
+def build_mag2(a: Article):
+    body = (CONTENT / 'magazine-vol002' / (a.mag2_story + '.html')).read_text(encoding='utf-8')
+    page = layout(a.headline, body, path=a.url, description=a.excerpt, image=a.image,
+                  og_type='article', active='/magazine/')
+    page = page.replace('</head>', '<link rel="stylesheet" href="/assets/css/magazine-vol002.css?v='
+                        + av('/assets/css/magazine-vol002.css') + '"></head>', 1)
+    write(a.url, page, lastmod=a.date,
+          search={'u': a.url, 't': a.headline, 's': a.subtitle, 'k': a.section,
+                  'd': a.date_dot, 'x': a.excerpt})
+
+
 def build_article(a: Article):
+    if a.kind == 'magazine' and getattr(a, 'mag2_story', ''):
+        build_mag2(a)
+        return
     if a.kind == 'magazine' and getattr(a, 'kairo_story', ''):
         build_kairo_magazine(a)
         return
