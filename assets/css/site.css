@@ -1847,3 +1847,16 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
 .pb-fold{margin:10px 0}.pb-fold summary{cursor:pointer;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700}
 .pb-fold summary::after{content:' ▾';color:var(--muted)}.pb-fold[open] summary::after{content:' ▴'}.pb-fold[open] summary{margin-bottom:10px}
 @media(max-width:700px){.pb-table.slim table{min-width:0}.pb-table.slim th:nth-child(n+3):nth-child(-n+6),.pb-table.slim td:nth-child(n+3):nth-child(-n+6){display:none}.pb-table.slim td{padding:9px 5px;font-size:14px}.pb-table.slim td.pts{font-size:20px}}
+
+/* 글 제목 자리에 로고 대진 */
+.article-head h1.logo-head{margin:18px 0 18px}
+.lh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lh-game{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:start;padding:10px 8px 12px;border:1px solid #333a55;border-radius:12px;background:rgba(255,255,255,.04);letter-spacing:0;text-transform:none}
+.lh-game em{grid-column:1/-1;justify-self:center;font-style:normal;font-size:12px;font-weight:800;line-height:1.5;color:#fff;background:#cc102e;border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.lh-game>i{align-self:center;justify-self:center;font-style:normal;font-size:13px;font-weight:800;color:#cc102e;margin-bottom:24px}
+.lh-team{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.article-head .lh-team .tlogo-wrap.lg.sc{display:flex;align-items:center;justify-content:center;width:72px;height:72px;min-width:72px;background:none;box-shadow:none}
+.lh-team .tlogo{object-fit:contain;object-position:center}
+.lh-team b{font-size:14px;line-height:1.25;word-break:keep-all}
+@media (max-width:700px){.lh-grid{gap:6px}.lh-game{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:8px 3px 9px;column-gap:2px}.lh-game>i{display:none}.lh-game em{font-size:10px;padding:0 7px;margin-bottom:5px}.article-head .lh-team .tlogo-wrap.lg.sc{width:48px;height:48px;min-width:48px}.lh-team b{display:none}}

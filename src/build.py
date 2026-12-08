@@ -655,6 +655,17 @@ def split_teams(a: Article) -> tuple[str, str]:
     return (t[0], t[1]) if len(t) > 1 else (a.title.rstrip('.'), '')
 
 
+def article_h1(a: Article) -> str:
+    """글 제목. 머리말에 headline_logos([[시각, [로고키, 이름], [로고키, 이름]], ...], 홈 먼저)가 있으면 글자 대신 로고 대진을 보여 준다."""
+    games = getattr(a, 'headline_logos', None)
+    if not games:
+        return f'<h1>{esc(a.title)}</h1>'
+    team = lambda k, n: f'<span class="lh-team">{soccer_badge(k, "lg")}<b>{esc(n)}</b></span>'
+    cells = ''.join(f'<span class="lh-game"><em>{esc(t)}</em>{team(*h)}<i>VS</i>{team(*w)}</span>' for t, h, w in games)
+    return (f'<h1 class="logo-head"><span class="lh-sr">{esc(a.title)}</span>'
+            f'<span class="lh-grid" aria-hidden="true">{cells}</span></h1>')
+
+
 def matchup_strip(a: Article) -> str:
     """분석 글 상단의 대진 표시 (팀 로고 + 팀 이름)."""
     if isinstance(getattr(a, 'poster', None), dict):
@@ -1880,9 +1891,9 @@ def build_article(a: Article):
     body = f'''
 <div class="wrap">
   <header class="article-head">
-    {crumbs(trail)}
+    {crumbs(trail[:-1] + [(a.crumb, trail[-1][1])] if getattr(a, 'crumb', '') else trail)}
     <div class="kick"><span class="chip">{esc(a.section)} · {esc(a.league)}</span><span class="tag">{esc(a.kicker)}</span></div>
-    <h1>{esc(a.title)}</h1>
+    {article_h1(a)}
     {f'<p class="sub">{esc(a.subtitle)}</p>' if a.subtitle else ''}
     <div class="byline"><span>글 <b>SFANDOM</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
   </header>
