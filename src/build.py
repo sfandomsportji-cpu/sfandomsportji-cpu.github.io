@@ -1096,6 +1096,35 @@ def ta_board(picks: list) -> str:
     return f'<div class="ta-wrap">{big}<div class="ta-list">{items}</div></div>'
 
 
+NBA_KO = dict(zip(
+    'ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS'.split(),
+    '애틀랜타 보스턴 브루클린 샬럿 시카고 클리블랜드 댈러스 덴버 디트로이트 골든스테이트 휴스턴 인디애나 클리퍼스 레이커스 멤피스 마이애미 밀워키 미네소타 뉴올리언스 뉴욕 오클라호마시티 올랜도 필라델피아 피닉스 포틀랜드 새크라멘토 샌안토니오 토론토 유타 워싱턴'.split()))
+TA_PICKS: list = []
+
+
+def mobile_home() -> str:
+    """휴대폰 홈(760px 이하)의 분석 → 토론. 매거진은 기존 칸을 CSS로 카드처럼 보여 준다. 모두 옆으로 넘겨 보는 짧은 구성."""
+    def ko(a, name):
+        return NBA_KO.get(nba_abbr(name) or '', name) if a.league == 'NBA' else name
+    cards = ''
+    for a in TA_PICKS[:3]:
+        left, right = team_pair(a)
+        cards += (f'<a class="m-an" href="{a.url}"><span class="m-meta"><em>{esc(a.league)}</em><time>{esc(ta_when(a))}</time></span>'
+                  f'<span class="m-vs"><span>{ta_mark(a, left)}<b>{esc(ko(a, left))}</b></span><i>VS</i>'
+                  f'<span>{ta_mark(a, right)}<b>{esc(ko(a, right))}</b></span></span><strong>{esc(a.title)}</strong></a>')
+    talk = ''
+    if TA_PICKS:
+        a = TA_PICKS[0]
+        left, right = team_pair(a)
+        q = '인상 깊었던 장면은?' if (getattr(a, 'kst', '') or '').endswith('final') else '눈여겨볼 선수는?'
+        talk = (f'<a class="m-talk" href="/community/#write"><span><small>토론 · {esc(ko(a, left))} vs {esc(ko(a, right))}</small>'
+                f'<b>{q}</b></span><em>한마디</em></a>')
+    hit, total = hit_rate()
+    rate = f'<u data-rate>{hit}/{total} · {hit / total * 100:.1f}%</u>' if total else ''
+    return (f'<div class="m-home"><div class="m-head"><h2>오늘의 분석{rate}</h2><a href="/analysis/">전체 →</a></div>'
+            f'<div class="m-row">{cards}</div>{talk}</div>')
+
+
 def today_analysis() -> str:
     """Keep the approved morning edition and surface newer analysis on home."""
     ed_latest = max(EDITIONS, default='')
@@ -1143,6 +1172,7 @@ def today_analysis() -> str:
     head = ('<div class="an-head" aria-hidden="true"><span>KST</span><span>MATCHUP</span>'
             '<span>핵심</span><span>변수</span><span>시선</span><span></span></div>')
     board = ta_board(picks)
+    TA_PICKS[:] = picks
     special_blocks = ''.join(
         f'<div class="sec-head" style="margin-top:40px"><h2 class="sec-title">{esc(f["title_a"])} <span class="outline">{esc(f["title_b"])}</span> '
         f'<span class="kr">{esc(f["kr"])} {len(ps)}경기</span></h2><a class="more" href="/special/{f["id"]}/">특집 전체 →</a></div>'
@@ -1702,8 +1732,9 @@ def build_home():
 {news_section}
 
 {home_magazine}
+{mobile_home()}
 
-<section class="wrap sec m-fan" aria-labelledby="fanTitle">
+<section class="wrap sec" aria-labelledby="fanTitle">
   <div class="sec-head"><h2 class="sec-title" id="fanTitle">FAN ZONE<span class="accent">.</span> <span class="kr">먼저 놀고</span></h2><a class="pill" href="/community/#write">+ 글쓰기</a></div>
   {nba_band}
   {channel_chips()}
@@ -1718,7 +1749,6 @@ def build_home():
       <div data-board-list><div class="empty">팬들이 나누는 경기·선수 이야기를 여기서 만나 보세요. <a href="/community/">팬 보드에서 최신 글 보기 →</a></div></div>
       <a class="fan-write" href="/community/#write"><span class="fan-write-ph">오늘 경기, 무슨 얘기 하고 싶어요?</span><span class="pill">글쓰기</span></a>
       {fan_topics()}
-      <a class="pill m-board" href="/community/">팬 보드 전체 보기 →</a>
     </div>
     <aside class="fan-side">
       {game_threads_wide()}
