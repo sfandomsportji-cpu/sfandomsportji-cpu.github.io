@@ -1842,3 +1842,8 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
 .m-mag .li h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px!important;line-height:1.4;margin:7px 0 0!important;color:#fff}
 .m-mag .li p,.m-mag .li .foot{display:none}
 }
+
+/* 정리 글: 접는 점수표와 한 화면 순위표 */
+.pb-fold{margin:10px 0}.pb-fold summary{cursor:pointer;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700}
+.pb-fold summary::after{content:' ▾';color:var(--muted)}.pb-fold[open] summary::after{content:' ▴'}.pb-fold[open] summary{margin-bottom:10px}
+@media(max-width:700px){.pb-table.slim table{min-width:0}.pb-table.slim th:nth-child(n+3):nth-child(-n+6),.pb-table.slim td:nth-child(n+3):nth-child(-n+6){display:none}.pb-table.slim td{padding:9px 5px;font-size:14px}.pb-table.slim td.pts{font-size:20px}}

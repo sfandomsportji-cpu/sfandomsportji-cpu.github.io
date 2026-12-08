@@ -401,7 +401,10 @@ def render_poster_block(b: str, flip: bool = False) -> str:
         def col(c, title, ms):
             items = ''.join(f'<div class="pb-m {k}"><em>{esc(r)}</em><span>{esc(o)}</span><b>{esc(sc)}</b></div>' for r, o, sc, k in ms)
             return f'<div class="pb-form {c}"><h3>{esc(title)}</h3>{items}</div>'
-        return f'<div class="pb-forms">{col("l", *d["l"])}{col("r", *d["r"])}</div>'
+        html = f'<div class="pb-forms">{col("l", *d["l"])}{col("r", *d["r"])}</div>'
+        if d.get('fold'):  # 경기가 많은 정리 글은 점수표를 접어 둔다
+            return f'<details class="pb-fold"><summary>{esc(d["fold"])}</summary>{html}</details>'
+        return html
     if kind == 'table':
         head = ''.join(f'<th>{esc(h)}</th>' for h in d.get('head', ['#', '팀', '경기', '승', '무', '패', '득실', '승점', '상황']))
         body = []
@@ -410,7 +413,7 @@ def render_poster_block(b: str, flip: bool = False) -> str:
             body.append(f'<tr{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}><td>{rk}</td><td class="t">{esc(team)}</td><td>{pl}</td><td>{w}</td><td>{dr}</td>'
                         f'<td>{l}</td><td>{esc(str(gf))}</td><td class="pts">{pts}</td><td><span class="pb-chip {ck}">{esc(chip)}</span></td></tr>')
         note = f'<p class="pb-note">{esc(d["note"])}</p>' if d.get('note') else ''
-        return f'<div class="pb-table"><table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>{note}'
+        return f'<div class="pb-table{" slim" if d.get("slim") else ""}"><table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>{note}'
     if kind == 'motive':
         lt_, rt_ = d['l'], d['r']
         head = f'<div class="pb-mv-head"><span></span><b class="l">{esc(lt_)}</b><b class="r">{esc(rt_)}</b></div>'
@@ -2814,7 +2817,9 @@ def ucl_card() -> str:
         b = soccer_badge(name_key)
         return b if b else f'<span class="ucl-chip" title="{esc(ko)}">{esc(ko[:2])}</span>'
 
-    def row(m: dict) -> str:
+    bracket = d.get('variant') == 'bracket'
+
+    def row(m: dict, when: str = '') -> str:
         (hk, hn), (ak, an) = m['h'], m['a']
         sc = m.get('s')
         mid = f'<b class="ucl-score">{sc[0]}<i>:</i>{sc[1]}</b>' if sc else '<i class="ucl-vs">VS</i>'
@@ -2822,18 +2827,35 @@ def ucl_card() -> str:
                  f'<span class="ucl-lg">{mark(ak, an)}</span><span class="ucl-nm r">{esc(an)}</span>')
         if m.get('lg'):
             inner += f'<em class="ucl-tag">{esc(m["lg"])}</em>'
+        if bracket:  # 대진표: 로고 → 팀 이름 → 지난 경기 결과("점수 승무패 · 상대전")
+            def side(key: str, ko: str, prev: str) -> str:
+                res, _, opp = prev.partition(' · ')
+                score, _, wdl = res.partition(' ')
+                tone = {'승': 'w', '무': 'd', '패': 'l'}.get(wdl, 'd')
+                return (f'<span class="br-team"><span class="ucl-lg">{mark(key, ko)}</span><span class="br-nm">{esc(ko)}</span>'
+                        f'<span class="br-res"><em class="{tone}">{esc(wdl)}</em><b>{esc(score)}</b></span>'
+                        f'<small>{esc(opp)}</small></span>')
+            body = f'<time class="br-time">{esc(when)}</time>' + side(hk, hn, m['p'][0]) + mid + side(ak, an, m['p'][1])
+            if m.get('href'):
+                return f'<li><a href="{esc(m["href"])}" aria-label="{esc(hn)} 대 {esc(an)} 분석 보기">{body}</a></li>'
+            return f'<li>{body}</li>'
         if m.get('href'):
             return f'<li class="has-an"><a href="{esc(m["href"])}" aria-label="{esc(hn)} 대 {esc(an)} 분석 보기">{inner}<em class="ucl-an">분석</em></a></li>'
         return f'<li>{inner}</li>'
 
     cols = ''
     for day in d['days']:
+        if bracket:  # 시각 묶음 없이 한 판(3×3)으로, 순서는 "pos"
+            games = sorted(((x.get('pos', 99), s['time'], x) for s in day['slots'] for x in s['matches']), key=lambda g: g[:2])
+            cols += (f'<div class="ucl-day"><h4>{esc(day["label"])}<small>{esc(day["note"])}</small></h4>'
+                     f'<ul class="br-grid">{"".join(row(x, t) for _, t, x in games)}</ul></div>')
+            continue
         slots = ''.join(f'<div class="ucl-slot"><div class="ucl-slot-h"><b class="ucl-time">{esc(s["time"])}</b>'
                         f'<span class="ucl-cnt">KST · {len(s["matches"])}경기</span></div>'
                         f'<ul>{"".join(row(m) for m in s["matches"])}</ul></div>' for s in day['slots'])
         cols += f'<div class="ucl-day"><h4>{esc(day["label"])}<small>{esc(day["note"])}</small></h4><div class="ucl-slots">{slots}</div></div>'
     total = sum(len(s['matches']) for day in d['days'] for s in day['slots'])
-    return (f'<div class="ucl-card{" uel" if uel else ""}{" board" if board else ""}" aria-label="{full} {esc(d["sub"])} 일정"><div class="ucl-top"><strong>{full}</strong>'
+    return (f'<div class="ucl-card{" uel" if uel else ""}{" board" if board else ""}{" br" if bracket else ""}" aria-label="{full} {esc(d["sub"])} 일정"><div class="ucl-top"><strong>{full}</strong>'
             f'<span class="ucl-date">{esc(d["sub"])} · {total}경기</span></div><div class="ucl-grid">{cols}</div>'
             f'<p class="ucl-note">{esc(d["note"])}</p></div>')
 
