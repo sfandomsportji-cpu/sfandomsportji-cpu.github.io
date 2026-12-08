@@ -1583,7 +1583,7 @@ def message_box() -> str:
 # ───────────────────────── 홈 ─────────────────────────
 def build_home():
     _mags = [a for a in ARTICLES if a.kind == 'magazine'][:3]
-    home_magazine = ('<section class="wrap sec" aria-labelledby="magTitle">\n  <div class="sec-head"><h2 class="sec-title" id="magTitle">MAGAZINE<span class="accent">.</span></h2>'
+    home_magazine = ('<section class="wrap sec m-mag" aria-labelledby="magTitle">\n  <div class="sec-head"><h2 class="sec-title" id="magTitle">MAGAZINE<span class="accent">.</span></h2>'
                      '<a class="more" href="/magazine/">매거진 전체 →</a></div>\n  ' + item_list(_mags) + '\n</section>') if _mags else ''
     news = [a for a in ARTICLES if a.kind == 'news' and not (HOME_HIDE_MLB and a.league == 'MLB') and 'preseason' not in a.slug]  # 홈에서 프리시즌 기사 제외(글·목록은 유지)
     analysis = [a for a in ARTICLES if a.kind == 'analysis']
@@ -1703,7 +1703,7 @@ def build_home():
 
 {home_magazine}
 
-<section class="wrap sec" aria-labelledby="fanTitle">
+<section class="wrap sec m-fan" aria-labelledby="fanTitle">
   <div class="sec-head"><h2 class="sec-title" id="fanTitle">FAN ZONE<span class="accent">.</span> <span class="kr">먼저 놀고</span></h2><a class="pill" href="/community/#write">+ 글쓰기</a></div>
   {nba_band}
   {channel_chips()}
@@ -1718,6 +1718,7 @@ def build_home():
       <div data-board-list><div class="empty">팬들이 나누는 경기·선수 이야기를 여기서 만나 보세요. <a href="/community/">팬 보드에서 최신 글 보기 →</a></div></div>
       <a class="fan-write" href="/community/#write"><span class="fan-write-ph">오늘 경기, 무슨 얘기 하고 싶어요?</span><span class="pill">글쓰기</span></a>
       {fan_topics()}
+      <a class="pill m-board" href="/community/">팬 보드 전체 보기 →</a>
     </div>
     <aside class="fan-side">
       {game_threads_wide()}

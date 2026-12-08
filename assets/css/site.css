@@ -1786,3 +1786,20 @@ h1,h2,h3,h4,b,strong{font-weight:400}
   #today-analysis .ta-feat{justify-content:center}
   #today-analysis .ta-stage{flex:0 0 auto}
 }
+
+/* Mobile home: video + schedule, magazine, analysis, talk only (2026-12-08). */
+.m-board{display:none}
+@media(max-width:760px){
+main:has(>.hero){display:flex;flex-direction:column}
+main:has(>.hero)>*{width:100%;min-width:0}
+main:has(>.hero)>:not(.hero):not(.m-mag):not(#today-analysis):not(.m-fan){display:none}
+main:has(>.hero)>.hero{order:1}
+main:has(>.hero)>.m-mag{order:2}
+main:has(>.hero)>#today-analysis{order:3}
+main:has(>.hero)>.m-fan{order:4}
+#today-analysis .ta-list .ta-item:nth-of-type(n+3){display:none}
+.m-fan>:not(.sec-head):not(.fan-grid){display:none}
+.m-fan .fan-side,.m-fan .fan-main>:not(.ft-box):not(.m-board){display:none!important}
+#today-analysis .ta-foot,#today-analysis .sc-hint,#today-analysis .review-link{display:none!important}
+.m-fan .m-board{display:block;text-align:center;margin-top:12px}
+}
