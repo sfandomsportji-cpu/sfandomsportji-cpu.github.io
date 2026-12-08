@@ -1272,6 +1272,7 @@ def footer() -> str:
     socials = ''.join(f'<a href="{s["url"]}" target="_blank" rel="noopener">{s["label"]}</a>' for s in SITE['socials'])
     return f'''<footer class="site-footer">
   <div class="wrap">
+    <div class="m-foot"><a href="/" aria-label="SFANDOM 홈"><img src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="128" height="32" loading="lazy"></a><a class="m-ask" href="/contact/">문의하기</a></div>
     <div class="footer-in">
       <div><a class="logo" href="/" aria-label="SFANDOM 홈"><img src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="223" height="56" loading="lazy"></a>
         <p>{esc(SITE['motto'])} — <a href="/contact/">문의하기</a></p>
