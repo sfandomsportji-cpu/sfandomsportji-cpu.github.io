@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-08T15:37+09:00",
+  "updated_at": "2026-12-08T16:11+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-08T15:37+09:00",
+      "checked_at": "2026-12-08T16:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-08T15:37+09:00",
+      "checked_at": "2026-12-08T16:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -259,11 +259,37 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401937111/cavaliers-heat"
+        },
+        {
+          "id": "NBA-401937112",
+          "league": "NBA",
+          "start_kst": "2026-12-11T10:00+09:00",
+          "away": "TOR",
+          "home": "MIL",
+          "away_name": "Toronto Raptors",
+          "home_name": "Milwaukee Bucks",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401937112/raptors-bucks"
+        },
+        {
+          "id": "NBA-401938765",
+          "league": "NBA",
+          "start_kst": "2026-12-11T10:00+09:00",
+          "away": "POR",
+          "home": "DAL",
+          "away_name": "Portland Trail Blazers",
+          "home_name": "Dallas Mavericks",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401938765/trail-blazers-mavericks"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-08T15:37+09:00",
+      "checked_at": "2026-12-08T16:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -348,7 +374,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-08T15:37+09:00",
+      "checked_at": "2026-12-08T16:11+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
