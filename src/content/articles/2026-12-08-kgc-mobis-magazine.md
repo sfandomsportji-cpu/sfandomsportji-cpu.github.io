@@ -9,7 +9,7 @@ meta: "2026.12.08 19:00 KST"
 league: "KBL"
 image: "/assets/editorial/magazine-vol002/kgc-mobis-cover.jpg"
 image_alt: "안양 정관장 VS 울산 현대모비스 표지 사진"
-credit: "PHOTO · SFANDOM 운영자 제공"
+credit: "PHOTO · SFANDOM 제공"
 slug: "vol002-kgc-mobis"
 mag2_story: "kgc-mobis"
 summary: ["2위 정관장의 수비와, 친정을 만나면 뜨거워진 스펠맨. 올 시즌 세 번째 만남이에요."]

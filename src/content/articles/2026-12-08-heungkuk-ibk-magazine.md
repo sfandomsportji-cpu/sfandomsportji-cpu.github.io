@@ -9,7 +9,7 @@ meta: "2026.12.08 19:00 KST"
 league: "KOVO_W"
 image: "/assets/editorial/magazine-vol002/heungkuk-ibk-cover.jpg"
 image_alt: "흥국생명 VS IBK기업은행 표지 사진"
-credit: "PHOTO · SFANDOM 운영자 제공"
+credit: "PHOTO · SFANDOM 제공"
 slug: "vol002-heungkuk-ibk"
 mag2_story: "heungkuk-ibk"
 summary: ["두 일본인 감독이 다시 만나요. 정규리그 첫 대결은 3–0이었지만 속은 그렇게 단순하지 않았어요."]

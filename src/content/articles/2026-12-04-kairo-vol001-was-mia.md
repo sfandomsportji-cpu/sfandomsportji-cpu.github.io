@@ -9,7 +9,7 @@ meta: "2026.12.04 KST · 테스트 공개판"
 league: "NBA"
 image: "/assets/editorial/kairo-vol001/was-mia-cover.jpg"
 image_alt: "워싱턴 VS 마이애미 제작 표지"
-credit: "ARTWORK · SFANDOM 운영자 제공"
+credit: "ARTWORK · SFANDOM 제공"
 slug: "kairo-vol001-was-mia"
 kairo_story: "was-mia"
 summary: ["높이의 싸움처럼 보이는 농구. 그러나 진짜 경쟁은 상대의 수비를 얼마나 움직일 수 있는가에서 시작된다."]

@@ -9,7 +9,7 @@ meta: "2026.12.08 19:00 KST"
 league: "KOVO_M"
 image: "/assets/editorial/magazine-vol002/kb-kepco-cover.jpg"
 image_alt: "KB손해보험 VS 한국전력 표지 사진"
-credit: "PHOTO · SFANDOM 운영자 제공"
+credit: "PHOTO · SFANDOM 제공"
 slug: "vol002-kb-kepco"
 mag2_story: "kb-kepco"
 summary: ["외국인 선수를 모두 교체한 최하위가 5연승 팀을 눌렀어요. 다음 상대는 선두 자리를 되찾으려는 2위예요."]

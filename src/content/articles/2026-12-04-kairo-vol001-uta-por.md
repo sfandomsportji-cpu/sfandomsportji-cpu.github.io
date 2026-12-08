@@ -9,7 +9,7 @@ meta: "2026.12.04 KST · 테스트 공개판"
 league: "NBA"
 image: "/assets/editorial/kairo-vol001/uta-por-cover.jpg"
 image_alt: "유타 VS 포틀랜드 제작 표지"
-credit: "ARTWORK · SFANDOM 운영자 제공"
+credit: "ARTWORK · SFANDOM 제공"
 slug: "kairo-vol001-uta-por"
 kairo_story: "uta-por"
 summary: ["젊은 선수의 가능성과 경험의 가치. 한 팀이 성장한다는 것은 결국 무엇을 배워 가는 과정일까."]

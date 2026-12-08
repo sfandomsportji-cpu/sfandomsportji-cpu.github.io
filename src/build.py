@@ -1602,12 +1602,12 @@ def message_box() -> str:
         return ''
     return (f'<section class="wrap sec" id="message" aria-labelledby="msgTitle"><form class="composer msg-box" data-message data-endpoint="{esc(ep)}" novalidate>'
             f'<div class="msg-head"><h2 class="display" id="msgTitle">MESSAGE</h2><span class="kr">SFANDOM과 대화하기</span></div>'
-            f'<p class="muted" style="margin:0">제보도, 제안도, 문의도 좋아요. 운영자에게 바로 전달돼요.</p>'
+            f'<p class="muted" style="margin:0">제보도, 제안도, 문의도 좋아요. SFANDOM에 바로 전달돼요.</p>'
             f'<div class="msg-row"><div><label class="sr-only" for="msgNick">닉네임</label><input id="msgNick" name="name" type="text" maxlength="40" placeholder="닉네임 (선택)"></div>'
             f'<div><label class="sr-only" for="msgMail">답장 받을 이메일</label><input id="msgMail" name="reply" type="email" maxlength="120" placeholder="답장 받을 이메일 (선택)" autocomplete="email"></div></div>'
             f'<label class="sr-only" for="msgBody">쪽지 내용</label><textarea id="msgBody" name="body" maxlength="1000" required placeholder="하고 싶은 이야기를 적어주세요 (최대 1,000자)"></textarea>'
             f'<label class="hp" aria-hidden="true">website<input name="website" tabindex="-1" autocomplete="off"></label>'
-            f'<div class="composer-foot"><span class="status" data-message-status role="status" aria-live="polite">보내 주신 내용은 운영자만 볼 수 있어요. 이메일은 답장이 필요할 때만 적어 주세요. <a href="/privacy/" class="accent">개인정보처리방침</a></span>'
+            f'<div class="composer-foot"><span class="status" data-message-status role="status" aria-live="polite">보내 주신 내용은 SFANDOM만 볼 수 있어요. 이메일은 답장이 필요할 때만 적어 주세요. <a href="/privacy/" class="accent">개인정보처리방침</a></span>'
             f'<button class="pill" type="submit">쪽지 보내기</button></div></form></section>')
 
 
@@ -2033,7 +2033,7 @@ def build_lists():
     updated = TODAY
     recs = ''.join(f'''<div class="record"><span class="no">{r["no"]}</span><div><span class="tag red">{r["league"]} · {r["date"].replace("-", ".")} · {esc(r["venue"])}</span><h3>{esc(r["match"])}</h3>
 <p>경기 전 · {esc(r["outlook"])} → 결과 · {esc(r["result"])}. {esc(r["detail"])}</p>{(f'<p class="rec-why">{esc(r["reason"])}</p>' if r.get('reason') and not r['matched'] else '')}</div><span class="verdict {"ok" if r["matched"] else "no"}">{"MATCHED" if r["matched"] else "NOT MATCHED"}</span></div>''' for r in all_recs)
-    # 상단 집계는 홈 '분석 성공'과 같은 누적 기준(운영자 집계 + 자동 대조)으로 맞춘다. 아래 목록은 상세 공개분만 보여준다.
+    # 상단 집계는 홈 '분석 성공'과 같은 누적 기준(SFANDOM 집계 + 자동 대조)으로 맞춘다. 아래 목록은 상세 공개분만 보여준다.
     _rb = SITE.get('analysis_record_base') or {}
     cum_total = int(_rb.get('total', 0)) + len(auto_recs)
     cum_ok = int(_rb.get('hit', 0)) + sum(r['matched'] for r in auto_recs)
@@ -2459,7 +2459,7 @@ def build_static():
 <li><strong>게시물 신고·삭제 요청</strong> — 게시물 번호나 제목, 요청 사유(명예훼손·개인정보·저작권 등)</li>
 <li><strong>제휴·광고 문의</strong> — 회사명, 담당자 연락처, 제안 내용</li></ul>
 <h2>운영 원칙</h2>
-<p>보내 주신 내용은 운영자만 볼 수 있는 곳에 보관하며, 답변이 필요한 문의는 적어 주신 이메일로 회신합니다. 권리침해 신고가 들어온 게시물은 확인 전까지 임시로 비공개 처리할 수 있으며, 처리 기준은 <a href="/rules/">커뮤니티 규칙</a>과 <a href="/legal/">법률고지</a>를 따릅니다. SFANDOM은 금전이 걸린 게임, 불법 스포츠도박 사이트와 관련된 제휴 문의에는 응하지 않습니다.</p>
+<p>보내 주신 내용은 SFANDOM만 볼 수 있는 곳에 보관하며, 답변이 필요한 문의는 적어 주신 이메일로 회신합니다. 권리침해 신고가 들어온 게시물은 확인 전까지 임시로 비공개 처리할 수 있으며, 처리 기준은 <a href="/rules/">커뮤니티 규칙</a>과 <a href="/legal/">법률고지</a>를 따릅니다. SFANDOM은 금전이 걸린 게임, 불법 스포츠도박 사이트와 관련된 제휴 문의에는 응하지 않습니다.</p>
 </div></div>'''
     write('/contact/', layout('문의', page_head('CONTACT<span class="accent">.</span> <span class="kr">문의</span>', 'SFANDOM에 전하고 싶은 이야기가 있다면 쪽지로 남겨 주세요.', [('문의', '')]) + contact,
           path='/contact/', description='SFANDOM 문의 양식 · 오류 제보 · 권리침해 신고', noindex=True), index=False)

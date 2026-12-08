@@ -9,7 +9,7 @@ meta: "2026.12.04 KST · 테스트 공개판"
 league: "NBA"
 image: "/assets/editorial/kairo-vol001/cle-chi-cover.jpg"
 image_alt: "클리블랜드 VS 시카고 제작 표지"
-credit: "ARTWORK · SFANDOM 운영자 제공"
+credit: "ARTWORK · SFANDOM 제공"
 slug: "kairo-vol001-cle-chi"
 kairo_story: "cle-chi"
 summary: ["네 번의 패배와 네 번의 승리. 연승이라는 자신감과 연패라는 압박은 실제 코트에서 어떻게 드러날까."]
