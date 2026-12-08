@@ -371,6 +371,14 @@ def home_score_first(text: str, g: dict) -> str:
     return re.sub(rf'\b{a} (\d+)([–-])(\d+) {h}\b', lambda m: f'{g["home"]} {m[3]}{m[2]}{m[1]} {g["away"]}', str(text))
 
 
+def render_duel(b: str) -> str:
+    """경기 구간 제목을 로고 대진으로. 블록 안 JSON: {"id", "time", "h": [로고키, 이름], "a": [로고키, 이름], "alt"} (홈 먼저)."""
+    d = json.loads(' '.join(b.splitlines()[1:-1]))
+    team = lambda k, n: f'<span class="duel-team">{soccer_badge(k, "lg")}<b>{esc(n)}</b></span>'
+    return (f'<h2 class="duel" id="{esc(d["id"])}"><span class="duel-sr">{esc(d["alt"])}</span><span class="duel-row" aria-hidden="true">'
+            f'{team(*d["h"])}<span class="duel-mid"><em>{esc(d["time"])}</em><i>VS</i></span>{team(*d["a"])}</span></h2>')
+
+
 def render_poster_block(b: str, flip: bool = False) -> str:
     """포스터형 글(front matter `poster`)용 블록. 블록 안은 한 줄 JSON이다. compare=좌우 비교 막대, forms=최근 경기 두 줄, table=조 순위표, stakes=동기 카드, motive=동기부여 칸(앞은 데이터 표, 끝에 유리한 점 한 줄)."""
     lines = b.splitlines()
@@ -477,6 +485,8 @@ def render_body(a: Article) -> str:
             out.append(f'<div class="stats">{cells}</div>')
         elif re.match(r'::: (compare|forms|table|stakes|motive)\b', b):
             out.append(render_poster_block(b, home_first(a)))
+        elif b.startswith('::: duel'):
+            out.append(render_duel(b))
         elif b.startswith('::: photo'):
             out.append(render_photo(b))
         elif b.startswith('::: split'):
@@ -653,17 +663,6 @@ def team_mark(league: str, name: str, size: str = '') -> str:
 def split_teams(a: Article) -> tuple[str, str]:
     t = re.split(r'\s+(?:at|vs\.?|@)\s+', a.title.rstrip('.'), maxsplit=1, flags=re.I)
     return (t[0], t[1]) if len(t) > 1 else (a.title.rstrip('.'), '')
-
-
-def article_h1(a: Article) -> str:
-    """글 제목. 머리말에 headline_logos([[시각, [로고키, 이름], [로고키, 이름]], ...], 홈 먼저)가 있으면 글자 대신 로고 대진을 보여 준다."""
-    games = getattr(a, 'headline_logos', None)
-    if not games:
-        return f'<h1>{esc(a.title)}</h1>'
-    team = lambda k, n: f'<span class="lh-team">{soccer_badge(k, "lg")}<b>{esc(n)}</b></span>'
-    cells = ''.join(f'<span class="lh-game"><em>{esc(t)}</em>{team(*h)}<i>VS</i>{team(*w)}</span>' for t, h, w in games)
-    return (f'<h1 class="logo-head"><span class="lh-sr">{esc(a.title)}</span>'
-            f'<span class="lh-grid" aria-hidden="true">{cells}</span></h1>')
 
 
 def matchup_strip(a: Article) -> str:
@@ -1574,6 +1573,10 @@ def game_threads_wide() -> str:
     def heat(g):
         return (3 if (g['away'], g['home']) in covered else 0) + (g['away'] in HOT_NBA) + (g['home'] in HOT_NBA)
     hot = sorted(sorted(soon, key=lambda g: g['_t']), key=heat, reverse=True)[:3]
+    if len(hot) < 3:  # 화면 3칸이 비지 않게 그다음 예정 경기(관심 팀 먼저)로 채운다
+        rest = [g for g in ahead if g not in hot]
+        day = rest[0]['_t'] + dt.timedelta(hours=30) if rest else now
+        hot += sorted([g for g in rest if g['_t'] <= day], key=heat, reverse=True)[:3 - len(hot)]
     hot = sorted(hot, key=lambda g: g['_t'])
     hot_ids = {id(g) for g in hot}
     logos = lambda g: (badge(g['home'], NBA['colors'].get(g['home'], '#444'), league='nba') + '<i class="thread-vs">VS</i>'
@@ -1891,9 +1894,9 @@ def build_article(a: Article):
     body = f'''
 <div class="wrap">
   <header class="article-head">
-    {crumbs(trail[:-1] + [(a.crumb, trail[-1][1])] if getattr(a, 'crumb', '') else trail)}
+    {crumbs(trail)}
     <div class="kick"><span class="chip">{esc(a.section)} · {esc(a.league)}</span><span class="tag">{esc(a.kicker)}</span></div>
-    {article_h1(a)}
+    <h1>{esc(a.title)}</h1>
     {f'<p class="sub">{esc(a.subtitle)}</p>' if a.subtitle else ''}
     <div class="byline"><span>글 <b>SFANDOM</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
   </header>
