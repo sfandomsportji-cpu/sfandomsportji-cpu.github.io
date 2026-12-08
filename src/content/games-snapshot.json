@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-08T09:33+09:00",
+  "updated_at": "2026-12-08T09:54+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-08T09:33+09:00",
+      "checked_at": "2026-12-08T09:54+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-08T09:33+09:00",
+      "checked_at": "2026-12-08T09:54+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -113,8 +113,8 @@
           "away_name": "Miami Heat",
           "home_name": "Indiana Pacers",
           "status": "live",
-          "away_score": 34,
-          "home_score": 32,
+          "away_score": 58,
+          "home_score": 56,
           "source_url": "https://www.espn.com/nba/game?gameId=401937103"
         },
         {
@@ -125,10 +125,10 @@
           "home": "TOR",
           "away_name": "Charlotte Hornets",
           "home_name": "Toronto Raptors",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401937104/hornets-raptors"
+          "status": "live",
+          "away_score": 14,
+          "home_score": 10,
+          "source_url": "https://www.espn.com/nba/game?gameId=401937104"
         },
         {
           "id": "NBA-401937105",
@@ -185,7 +185,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-08T09:33+09:00",
+      "checked_at": "2026-12-08T09:54+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -361,7 +361,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-08T09:33+09:00",
+      "checked_at": "2026-12-08T09:54+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -478,7 +478,7 @@
           "away_name": "New Jersey Devils",
           "home_name": "New York Rangers",
           "status": "live",
-          "away_score": 0,
+          "away_score": 1,
           "home_score": 0,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892879"
         },
