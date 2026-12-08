@@ -38,6 +38,10 @@ TEAM_COLORS = {
     "에버턴": "#4C7DFF", "리버풀": "#E8384F", "풀럼": WHITE, "본머스": "#F04B4B",
     "선덜랜드": "#F0463C", "토트넘": WHITE, "데포르티보": "#4C8DFF", "바르셀로나": "#D4457A",
     "맨시티": "#6CABDD", "아스널": "#F0455A", "유벤투스": WHITE, "코모": "#4C8DFF", "포르투": "#4C8DFF", "스포르팅": WHITE,
+    # 2026-12-08 챔피언스리그
+    "비킹": "#E0556B", "페예노르트": WHITE, "비야레알": "#F2D24E", "사바흐": "#F06FB4", "AEK 아테네": "#F2C94E", "갈라타사라이": "#F0743C",
+    "AS 로마": "#E8637A", "PSG": "#5AA2FF", "바이에른 뮌헨": "#F0455A", "슬라비아": WHITE, "맨유": "#F0463C", "라이프치히": WHITE,
+    "나폴리": "#4FC3F7", "브뤼허": "#4C7DFF",
     "몬차": "#E8384F", "레버쿠젠": "#F0455A", "묀헨글라트바흐": WHITE, "애스턴 빌라": "#B07CFF", "크리스털 팰리스": "#4C8DFF",
     "리즈": "#F2C94E", "입스위치": "#5AA2FF", "헐 시티": "#F5A623", "셀타 비고": "#8AC3EE",
     # NBA (글 머리말의 영문 팀 이름)
@@ -48,6 +52,7 @@ TEAM_COLORS = {
     "Brooklyn Nets": WHITE, "Golden State Warriors": "#F2C14E", "New Orleans Pelicans": "#F0545F",
 }
 NBA = False  # build_one 이 league == "NBA" 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
+MIXED = False  # 머리말 mixed: true면 켠다
 DEFAULT_AWAY, DEFAULT_HOME = WHITE, "#4C8DFF"
 
 
@@ -106,6 +111,8 @@ def draw_goals(path, away, home, am, hm, ca, ch):
     ag, hg = goals_for_against(am), goals_for_against(hm)
     ap, hp = cumulative(am)[-1], cumulative(hm)[-1]
     rows = [("평균 득점", ag[0], hg[0]), ("평균 실점", ag[1], hg[1]), ("승리 · 10경기", ap, hp)] if NBA else [("득점", ag[0], hg[0]), ("실점", ag[1], hg[1]), ("승점", ap, hp)]
+    if MIXED:  # 리그·컵·유럽 대회가 섞인 10경기는 승점 대신 승리 수
+        rows[2] = ("승리", sum(m[3] == "w" for m in am), sum(m[3] == "w" for m in hm))
     fig = plt.figure(figsize=(8, 3.8), dpi=200, facecolor=BG)
     ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
     blank(ax)
@@ -169,8 +176,9 @@ def read_article(path):
 
 
 def build_one(path, out):
-    global NBA
+    global NBA, MIXED
     meta, forms, text = read_article(path)
+    MIXED = bool(meta.get("mixed"))
     NBA = meta.get("league") == "NBA"
     away, home = meta["away"], meta["home"]
     am, hm = forms["l"][1], forms["r"][1]

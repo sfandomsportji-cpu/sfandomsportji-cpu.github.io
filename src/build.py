@@ -1907,7 +1907,7 @@ def build_article(a: Article):
     {crumbs(trail)}
     <div class="kick"><span class="chip">{esc(a.section)} · {esc(a.league)}</span><span class="tag">{esc(a.kicker)}</span></div>
     {article_h1(a)}
-    {f'<p class="sub">{esc(a.subtitle)}</p>' if a.subtitle else ''}
+    {f'<p class="sub">{esc(a.subtitle)}</p>' if a.subtitle and not getattr(a, 'headline_logos', None) else ''}
     <div class="byline"><span>글 <b>SFANDOM</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
   </header>
   <div class="article-grid">
