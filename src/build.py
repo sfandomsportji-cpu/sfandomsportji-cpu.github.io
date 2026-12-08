@@ -1341,7 +1341,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
     robots = 'noindex,follow' if noindex else 'index,follow,max-image-preview:large'
     on_board = path == '/community/'
     on_article = path in ARTICLE_URLS
-    thread_css = (f'<link rel="stylesheet" href="/assets/css/community-thread.css?v={VER}-v3">'
+    thread_css = (f'<link rel="stylesheet" href="/assets/css/community-thread.css?v={VER}-v4">'
                   + (f'<link rel="stylesheet" href="/assets/css/community-admin.css?v={VER}-v1">' if on_board else '') if (on_board or on_article) else '')
     news_comments_css = (f'<link rel="stylesheet" href="/assets/css/news-comments.css?v={VER}-v3">' if on_article else '')
     thread_js = (f'<script src="/assets/js/community-thread.js?v={VER}-v6" defer></script>'
@@ -2378,15 +2378,15 @@ def build_sitemap():
 
 
 def fan_creed() -> str:
+    # 순서 고정: 한글 한 줄 먼저, 그 아래 영어 (check.py 46번이 확인)
     return ('<section class="fan-creed" aria-labelledby="fanCreedTitle">'
-            '<span class="fan-creed__eyebrow">FAN BOARD · OUR CREED</span>'
-            '<h2 class="fan-creed__title" id="fanCreedTitle">Connecting Fans.<br>Returning Value.</h2>'
-            '<p class="fan-creed__lede">This board was built to connect sports fans '
-            '&mdash; and to return the value we create to people and society.</p>'
-            '<p class="fan-creed__line">When community grows, responsibility grows.</p>'
-            '<p class="fan-creed__share">Share a play. Share a thought. '
-            '<strong>Share it back.</strong></p>'
-            '</section>')
+            '<h2 class="fan-creed__ko" id="fanCreedTitle">팬을 잇고, 가치를 돌려드려요.</h2>'
+            '<div class="fan-creed__en" lang="en">'
+            '<p class="fan-creed__motto">Connecting Fans. Returning Value.</p>'
+            '<p>This board was built to connect sports fans &mdash; and to return the value we create to people and society.</p>'
+            '<p>When community grows, responsibility grows.</p>'
+            '<p>Share a play. Share a thought. <strong>Share it back.</strong></p>'
+            '</div></section>')
 
 
 def build_community():

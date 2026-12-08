@@ -264,6 +264,9 @@ if _badge and _rec and _mat and (int(_badge.group(1)), int(_badge.group(2))) != 
     _mis.append(f'홈 {_badge.group(1)}/{_badge.group(2)} ≠ 복기 {_mat.group(1)}/{_rec.group(1)}')
 check('45 홈 분석 기록 배지와 복기 리포트 집계가 같은 숫자', _mis)
 
+_fc = re.search(r'<section class="fan-creed".*?</section>', H.get('community/index.html', ''), re.S)
+check('46 팬 보드 신조는 한글 한 줄이 먼저, 영어는 그 아래', [] if _fc and re.search(r'<h2[^>]*>[^<]*[가-힣][^<]*</h2><div class="fan-creed__en"', _fc.group(0)) else ['community/index.html'])
+
 fails = [r for r in res if not r[0]]
 for ok, name, note in res:
     print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else '\n      → ' + note))

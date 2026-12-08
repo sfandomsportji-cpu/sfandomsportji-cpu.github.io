@@ -119,16 +119,14 @@
   :is([data-board],[data-thread-scope]) .ct-comment{margin-left:0;padding:8px 6px 8px calc(7px + min(var(--ct-indent,0px),8px))}
 }
 
-/* ── 팬 보드 고정 신조 (FAN BOARD · OUR CREED) ── */
-.fan-creed{position:relative;overflow:hidden;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;background:radial-gradient(120% 140% at 100% 0%,rgba(200,16,46,.22),transparent 58%),linear-gradient(135deg,var(--panel-2),var(--panel));padding:30px 34px}
-.fan-creed__eyebrow{display:block;font-family:var(--head);font-size:13.5px;letter-spacing:.14em;color:var(--red);margin-bottom:12px}
-.fan-creed__title{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:.01em;margin:0 0 14px;color:#fff}
-.fan-creed__lede{margin:0 0 10px;max-width:60ch;font-size:17.5px;line-height:1.6;color:var(--text-2)}
-.fan-creed__line{margin:0 0 14px;font-size:16px;color:var(--muted)}
-.fan-creed__share{margin:0;font-family:var(--head);font-size:17px;letter-spacing:.01em;color:var(--text-3)}
-.fan-creed__share strong{font-weight:400;color:var(--red)}
+/* ── 팬 보드 고정 신조: 한글 한 줄 먼저, 그 아래 영어 ── */
+.fan-creed{border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;background:radial-gradient(120% 140% at 100% 0%,rgba(200,16,46,.22),transparent 58%),linear-gradient(135deg,var(--panel-2),var(--panel));padding:26px 34px}
+.fan-creed__ko{margin:0 0 14px;font-family:var(--display);font-weight:600;font-size:clamp(24px,3.6vw,42px);line-height:1.2;color:#fff;word-break:keep-all}
+.fan-creed__en p{margin:0 0 4px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.fan-creed__en p:last-child{margin-bottom:0}
+.fan-creed__en .fan-creed__motto{margin-bottom:8px;font-family:var(--display);font-size:clamp(18px,2vw,23px);color:var(--text-2)}
+.fan-creed__en strong{font-weight:400;color:var(--red)}
 @media(max-width:640px){
-  .fan-creed{padding:22px 20px;border-left-width:5px;border-radius:12px}
-  .fan-creed__lede{font-size:16px}
-  .fan-creed__line,.fan-creed__share{font-size:15px}
+  .fan-creed{padding:20px 18px;border-left-width:5px;border-radius:12px}
+  .fan-creed__en p{font-size:14.5px}
 }
