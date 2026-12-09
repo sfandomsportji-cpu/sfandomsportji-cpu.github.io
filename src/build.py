@@ -1327,7 +1327,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
            noindex: bool = False, active: str = '', og_type: str = 'website') -> str:
     full_title = title if title.startswith('SFANDOM') else f'{title} | SFANDOM'
     desc = meta_clip(description or SITE['description'])
-    img = image or f'{BASE}/assets/share/sfandom-social-20261209.png'
+    img = image or f'{BASE}/assets/share/sfandom-social-20261209b.png'
     if img.startswith('/'):
         img = f'{BASE}{img}'  # SNS crawlers need an absolute image URL.
     social_card = img.startswith(f'{BASE}/assets/share/')  # 대표 카드 · 글별 카드 모두 1200x630 PNG
@@ -1371,7 +1371,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{esc(img)}">
 <meta property="og:image:secure_url" content="{esc(img)}">
-{image_hints}<meta property="og:image:alt" content="{esc('SFANDOM 스포츠 팬 커뮤니티' if img.endswith('sfandom-social-20261209.png') else full_title)}">
+{image_hints}<meta property="og:image:alt" content="{esc('SFANDOM 스포츠 팬 커뮤니티' if img.endswith('sfandom-social-20261209b.png') else full_title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{esc(img)}">
 <meta name="twitter:title" content="{esc(full_title)}">
