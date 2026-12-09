@@ -2862,7 +2862,7 @@ def ucl_card() -> str:
             body = f'<time class="br-time">{esc(when)}</time>' + side(hk, hn, m['p'][0]) + mid + side(ak, an, m['p'][1])
             if m.get('href'):
                 return f'<li><a href="{esc(m["href"])}" aria-label="{esc(hn)} 대 {esc(an)} 분석 보기">{body}</a></li>'
-            return f'<li>{body}</li>'
+            return f'<li><div>{body}</div></li>'
         if m.get('href'):
             return f'<li class="has-an"><a href="{esc(m["href"])}" aria-label="{esc(hn)} 대 {esc(an)} 분석 보기">{inner}<em class="ucl-an">분석</em></a></li>'
         return f'<li>{inner}</li>'
