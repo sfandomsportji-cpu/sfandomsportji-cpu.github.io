@@ -414,12 +414,13 @@ def render_poster_block(b: str, flip: bool = False) -> str:
             return f'<details class="pb-fold"><summary>{esc(d["fold"])}</summary>{html}</details>'
         return html
     if kind == 'table':
-        head = ''.join(f'<th>{esc(h)}</th>' for h in d.get('head', ['#', '팀', '경기', '승', '무', '패', '득실', '승점', '상황']))
+        no_gd = all(r[6] is None for r in d['rows'])  # 득실을 모르면 득실 칸을 뺀다
+        head = ''.join(f'<th>{esc(h)}</th>' for h in d.get('head', ['#', '팀', '경기', '승', '무', '패'] + ([] if no_gd else ['득실']) + ['승점', '상황']))
         body = []
         for i, (rk, team, pl, w, dr, l, gf, pts, chip, ck, hl) in enumerate(d['rows']):
             cls = ' '.join(x for x in (['hl'] if hl else []) + (['cut'] if i + 1 == d.get('cut', 0) else []))
             body.append(f'<tr{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}><td>{rk}</td><td class="t">{esc(team)}</td><td>{pl}</td><td>{w}</td><td>{dr}</td>'
-                        f'<td>{l}</td><td>{esc(str(gf))}</td><td class="pts">{pts}</td><td><span class="pb-chip {ck}">{esc(chip)}</span></td></tr>')
+                        f'<td>{l}</td>{"" if gf is None else f"<td>{esc(str(gf))}</td>"}<td class="pts">{pts}</td><td><span class="pb-chip {ck}">{esc(chip)}</span></td></tr>')
         note = f'<p class="pb-note">{esc(d["note"])}</p>' if d.get('note') else ''
         return f'<div class="pb-table{" slim" if d.get("slim") else ""}"><table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>{note}'
     if kind == 'motive':
