@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-09T09:35+09:00",
+  "updated_at": "2026-12-09T09:58+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-09T09:35+09:00",
+      "checked_at": "2026-12-09T09:58+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-09T09:35+09:00",
+      "checked_at": "2026-12-09T09:58+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -74,8 +74,8 @@
           "away_name": "Boston Celtics",
           "home_name": "Atlanta Hawks",
           "status": "live",
-          "away_score": 27,
-          "home_score": 18,
+          "away_score": 45,
+          "home_score": 33,
           "source_url": "https://www.espn.com/nba/game?gameId=401937079"
         },
         {
@@ -263,7 +263,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-09T09:35+09:00",
+      "checked_at": "2026-12-09T09:58+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -296,7 +296,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-09T09:35+09:00",
+      "checked_at": "2026-12-09T09:58+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -375,7 +375,7 @@
           "home_name": "Ottawa Senators",
           "status": "live",
           "away_score": 0,
-          "home_score": 0,
+          "home_score": 1,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892882"
         },
         {
@@ -401,7 +401,7 @@
           "home_name": "Carolina Hurricanes",
           "status": "live",
           "away_score": 0,
-          "home_score": 1,
+          "home_score": 2,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892885"
         },
         {
@@ -413,7 +413,7 @@
           "away_name": "Philadelphia Flyers",
           "home_name": "Winnipeg Jets",
           "status": "live",
-          "away_score": 0,
+          "away_score": 2,
           "home_score": 2,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892887"
         },
@@ -425,10 +425,10 @@
           "home": "PIT",
           "away_name": "Chicago Blackhawks",
           "home_name": "Pittsburgh Penguins",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892884/blackhawks-penguins"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 1,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892884"
         },
         {
           "id": "NHL-401892886",
