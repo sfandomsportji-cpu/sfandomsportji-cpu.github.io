@@ -527,5 +527,16 @@
   "맨유": "champions-league/manchester-united.png",
   "라이프치히": "champions-league/rb-leipzig.png",
   "나폴리": "champions-league/napoli.png",
-  "브뤼허": "champions-league/club-brugge.png"
+  "브뤼허": "champions-league/club-brugge.png",
+  "베티스": "conference-league/real-betis.png",
+  "슬로반": "conference-league/slovan-bratislava.svg",
+  "샤흐타르": "conference-league/shakhtar-donetsk.svg",
+  "도르트문트": "champions-league/borussia-dortmund.png",
+  "페네르바체": "europa-league/fenerbahce.png",
+  "PSV": "champions-league/psv.png",
+  "AT마드리드": "champions-league/atletico-madrid.png",
+  "랑스": "champions-league/lens.png",
+  "보되/글림트": "champions-league/bodo-glimt.svg",
+  "슈투트가르트": "bundesliga/vfb-stuttgart.png",
+  "릴": "champions-league/lille.png"
 }
