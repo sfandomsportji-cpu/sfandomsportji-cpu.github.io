@@ -48,7 +48,10 @@ TEAM_COLORS = {
     "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
     "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
     "Portland Trail Blazers": "#E8384F", "Minnesota Timberwolves": "#8BD13A",
-    "Los Angeles Lakers": "#B08CFF", "Oklahoma City Thunder": "#4C9BFF", "Sacramento Kings": "#A98BFF", "Denver Nuggets": "#F2C14E",
+    "Los Angeles Lakers": "#B08CFF", "Oklahoma City Thunder": "#4C9BFF", "Sacramento Kings": "#A98BFF", "Denver Nuggets": "#5AA2FF",
+    "Washington Wizards": "#E8566B", "Indiana Pacers": "#F2C14E", "Charlotte Hornets": "#3FC4C9", "Detroit Pistons": "#F0545F",
+    "Orlando Magic": "#4C9BFF", "Miami Heat": "#F0545F", "Cleveland Cavaliers": "#F2B04E", "Dallas Mavericks": "#4C9BFF",
+    "Milwaukee Bucks": "#5CC96B", "Toronto Raptors": "#F0545F", "Utah Jazz": "#4FD1C5", "Houston Rockets": "#F0545F",
     "Brooklyn Nets": WHITE, "Golden State Warriors": "#F2C14E", "New Orleans Pelicans": "#F0545F",
 }
 NBA = False  # build_one 이 league == "NBA" 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
