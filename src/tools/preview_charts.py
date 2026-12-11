@@ -53,6 +53,7 @@ TEAM_COLORS = {
     "Orlando Magic": "#4C9BFF", "Miami Heat": "#F0545F", "Cleveland Cavaliers": "#F2B04E", "Dallas Mavericks": "#4C9BFF",
     "Milwaukee Bucks": "#5CC96B", "Toronto Raptors": "#F0545F", "Utah Jazz": "#4FD1C5", "Houston Rockets": "#F0545F",
     "Brooklyn Nets": WHITE, "Golden State Warriors": "#F2C14E", "New Orleans Pelicans": "#F0545F",
+    "Boston Celtics": "#3FBF7F", "San Antonio Spurs": "#C9D1D9",
 }
 NBA = False  # build_one 이 league == "NBA" 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
 MIXED = False  # 머리말 mixed: true면 켠다
