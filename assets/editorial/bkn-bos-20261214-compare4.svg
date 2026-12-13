@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="Noto Sans CJK KR,Malgun Gothic,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="650" rx="20" fill="#0e0e13"/>
+<text x="45" y="52" text-anchor="start" font-size="22" fill="#ABB3C5" font-weight="600">SFANDOM   /   NBA     •     12.14</text>
+<text x="1155" y="52" text-anchor="end" font-size="20" fill="#ABB3C5" font-weight="600">02   /   COMPARISON</text>
+<text x="45" y="113" text-anchor="start" font-size="39" fill="#F5F6FA" font-weight="800">최근 10경기  ·  득점과 실점</text>
+<text x="50" y="183" text-anchor="start" font-size="32" fill="#A5C9FF" font-weight="600">홈  ·  브루클린</text>
+<text x="1150" y="183" text-anchor="end" font-size="32" fill="#52DC9E" font-weight="600">원정  ·  보스턴</text>
+<text x="600" y="252" text-anchor="middle" font-size="25" fill="#F5F6FA" font-weight="600">평균 득점</text>
+<rect x="147" y="231" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="215" y="231" width="265" height="22" rx="6" fill="#A5C9FF"/>
+<text x="46" y="253" text-anchor="start" font-size="30" fill="#F5F6FA" font-weight="600">111.5</text>
+<rect x="720" y="231" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="720" y="231" width="253" height="22" rx="6" fill="#52DC9E"/>
+<text x="1154" y="253" text-anchor="end" font-size="30" fill="#F5F6FA" font-weight="600">106.4</text>
+<text x="600" y="328" text-anchor="middle" font-size="25" fill="#F5F6FA" font-weight="600">평균 실점</text>
+<rect x="147" y="307" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="205" y="307" width="275" height="22" rx="6" fill="#A5C9FF"/>
+<text x="46" y="329" text-anchor="start" font-size="30" fill="#F5F6FA" font-weight="600">115.6</text>
+<rect x="720" y="307" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="720" y="307" width="242" height="22" rx="6" fill="#52DC9E"/>
+<text x="1154" y="329" text-anchor="end" font-size="30" fill="#F5F6FA" font-weight="600">101.9</text>
+<text x="600" y="404" text-anchor="middle" font-size="25" fill="#F5F6FA" font-weight="600">승리</text>
+<rect x="147" y="383" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="313" y="383" width="167" height="22" rx="6" fill="#A5C9FF"/>
+<text x="46" y="405" text-anchor="start" font-size="30" fill="#F5F6FA" font-weight="600">5회</text>
+<rect x="720" y="383" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="720" y="383" width="167" height="22" rx="6" fill="#52DC9E"/>
+<text x="1154" y="405" text-anchor="end" font-size="30" fill="#F5F6FA" font-weight="600">5회</text>
+<text x="600" y="480" text-anchor="middle" font-size="25" fill="#F5F6FA" font-weight="600">110점 이상 득점</text>
+<rect x="147" y="459" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="280" y="459" width="200" height="22" rx="6" fill="#A5C9FF"/>
+<text x="46" y="481" text-anchor="start" font-size="30" fill="#F5F6FA" font-weight="600">6회</text>
+<rect x="720" y="459" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="720" y="459" width="133" height="22" rx="6" fill="#52DC9E"/>
+<text x="1154" y="481" text-anchor="end" font-size="30" fill="#F5F6FA" font-weight="600">4회</text>
+<text x="600" y="556" text-anchor="middle" font-size="25" fill="#F5F6FA" font-weight="600">110점 미만 실점</text>
+<rect x="147" y="535" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="380" y="535" width="100" height="22" rx="6" fill="#A5C9FF"/>
+<text x="46" y="557" text-anchor="start" font-size="30" fill="#F5F6FA" font-weight="600">3회</text>
+<rect x="720" y="535" width="333" height="22" rx="6" fill="#292B38"/>
+<rect x="720" y="535" width="266" height="22" rx="6" fill="#52DC9E"/>
+<text x="1154" y="557" text-anchor="end" font-size="30" fill="#F5F6FA" font-weight="600">8회</text>
+<text x="45" y="622" text-anchor="start" font-size="22" fill="#ABB3C5" font-weight="600">정규시즌 최근 10경기   /   평균은 경기당 점수, 나머지는 해당 경기 수입니다.</text>
+</svg>
