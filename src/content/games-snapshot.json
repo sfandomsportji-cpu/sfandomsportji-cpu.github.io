@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-14T03:03+09:00",
+  "updated_at": "2026-12-14T04:49+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-14T03:03+09:00",
+      "checked_at": "2026-12-14T04:49+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-14T03:03+09:00",
+      "checked_at": "2026-12-14T04:49+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -367,7 +367,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-14T03:03+09:00",
+      "checked_at": "2026-12-14T04:49+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -380,8 +380,8 @@
           "away_name": "Atlanta Falcons",
           "home_name": "Cleveland Browns",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 6,
+          "home_score": 24,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873110"
         },
         {
@@ -393,8 +393,8 @@
           "away_name": "Chicago Bears",
           "home_name": "Miami Dolphins",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 19,
+          "home_score": 13,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873111"
         },
         {
@@ -406,8 +406,8 @@
           "away_name": "Denver Broncos",
           "home_name": "New York Jets",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 10,
+          "home_score": 9,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873112"
         },
         {
@@ -419,8 +419,8 @@
           "away_name": "Houston Texans",
           "home_name": "Washington Commanders",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 13,
+          "home_score": 13,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873113"
         },
         {
@@ -432,7 +432,7 @@
           "away_name": "Indianapolis Colts",
           "home_name": "Philadelphia Eagles",
           "status": "live",
-          "away_score": 0,
+          "away_score": 17,
           "home_score": 0,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873114"
         },
@@ -445,8 +445,8 @@
           "away_name": "New Orleans Saints",
           "home_name": "Carolina Panthers",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 21,
+          "home_score": 28,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873115"
         },
         {
@@ -458,8 +458,8 @@
           "away_name": "Tampa Bay Buccaneers",
           "home_name": "Baltimore Ravens",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 14,
+          "home_score": 16,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873116"
         },
         {
@@ -471,8 +471,8 @@
           "away_name": "Tennessee Titans",
           "home_name": "Detroit Lions",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 10,
+          "home_score": 17,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873117"
         },
         {
@@ -484,8 +484,8 @@
           "away_name": "Kansas City Chiefs",
           "home_name": "Cincinnati Bengals",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 13,
+          "home_score": 13,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873119"
         },
         {
@@ -556,7 +556,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-14T03:03+09:00",
+      "checked_at": "2026-12-14T04:49+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -737,10 +737,10 @@
           "home": "CAR",
           "away_name": "Boston Bruins",
           "home_name": "Carolina Hurricanes",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892922/bruins-hurricanes"
+          "status": "live",
+          "away_score": 1,
+          "home_score": 3,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892922"
         },
         {
           "id": "NHL-401892923",
