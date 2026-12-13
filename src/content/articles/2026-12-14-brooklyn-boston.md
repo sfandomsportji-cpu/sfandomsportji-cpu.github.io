@@ -17,7 +17,7 @@ kst: "12.14 05:00"
 summary: ["브루클린 · 시즌 8승 15패, 최근 10경기 5승 5패, 최근 5경기 4승 1패","보스턴 · 시즌 16승 8패, 최근 10경기 5승 5패, 최근 5경기 4승 1패","브루클린은 뉴올리언스와 연장까지 가서 121–116으로 이겼고, 보스턴은 NBA컵 결승에서 샌안토니오를 94–84로 꺾었어요."]
 glance: [["핵심","브루클린 8승 15패 · 보스턴 16승 8패"],["변수","수비 리바운드 뒤 첫 패스"],["시선","바클레이스 센터 · 05:00 KST"]]
 poster: {"colors":["#F0545F","#E8E8EC","#F2F2F5","#FAFAFB"],"big":["16","8"],"labels":["16승 8패","8승 15패"],"kick":"12월 14일(월) 05:00 KST · 브루클린 홈 · NBA 정규시즌"}
-sources: [{"label":"CBS Sports · NBA 경기 일정","url":"https://www.cbssports.com/nba/schedule/20261213/"},{"label":"브루클린 2026–27 경기별 기록","url":"https://www.thescore.com/nba/teams/2-brooklyn-nets/schedule"},{"label":"보스턴 2026–27 경기별 기록","url":"https://www.basketball-reference.com/teams/BOS/2027.html"},{"label":"NBA 공식 출전 보고서 · 12월 13일 04시 미국 동부시간","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_00AM.pdf"},{"label":"브루클린 2025–26 정규시즌 경기 기록","url":"https://www.landofbasketball.com/results_by_team/2025_2026_nets.htm"},{"label":"보스턴 2025–26 정규시즌 경기 기록","url":"https://www.landofbasketball.com/results_by_team/2025_2026_celtics.htm"}]
+sources: [{"label":"CBS Sports · NBA 경기 일정","url":"https://www.cbssports.com/nba/schedule/20261213/"},{"label":"브루클린 2026–27 경기별 기록","url":"https://www.thescore.com/nba/teams/2-brooklyn-nets/schedule"},{"label":"보스턴 2026–27 경기별 기록","url":"https://www.basketball-reference.com/teams/BOS/2027.html"},{"label":"NBA 공식 출전 보고서 · 12월 13일 04시 미국 동부시간","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_00AM.pdf"},{"label":"브루클린 2025–26 정규시즌 경기 기록","url":"https://www.landofbasketball.com/results_by_team/2025_2026_nets.htm"},{"label":"보스턴 2025–26 정규시즌 경기 기록","url":"https://www.landofbasketball.com/results_by_team/2025_2026_celtics.htm"},{"label":"CelticsBlog · 12월 14일 양 팀 선발 및 결장 명단","url":"https://www.celticsblog.com/boston-celtics-news/152263/celtics-starting-lineup-brooklyn-nets"}]
 ---
 
 12월 14일 월요일 한국시간 05:00, 바클레이스 센터에서 브루클린과 보스턴이 만나요. 브루클린은 뉴올리언스와 연장까지 가서 121–116으로 이겼고, 보스턴은 NBA컵 결승에서 샌안토니오를 94–84로 꺾었어요. 정규시즌 성적만 보면 여덟 승이나 차이 나는 두 팀이지만, 최근 다섯 경기로 좁히면 둘 다 네 번 이겼어요. 브루클린이 달라진 건 공격일까요, 수비일까요?
@@ -109,11 +109,15 @@ caption: 10경기 평균과 110점을 기준으로 나눈 득점·실점 횟수�
 
 브루클린이 서둘러 던진 외곽슛을 놓쳤을 때도 지켜보세요. 공이 길게 튀면 슛을 던진 쪽에 두 명이 남아 보스턴에 속공을 내줄 수 있어요. 공격 속도를 올리면서도 한 명은 뒤를 지키는 균형이 중요해요.
 
-## 경기 전에 확인할 선수들
+## 선발 명단과 결장 선수
 
-보스턴의 폴 조지와 니미어스 퀘타는 휴식 사유로 출전이 불투명해요. 브루클린의 모리츠 바그너와 놀란 트라오레는 결장 명단에 올랐어요. 퀘타가 빠지면 브루클린이 작은 수비수를 골밑으로 끌어들일 때 누가 뒤에서 버텨 주는지 보세요.
+브루클린 홈 선발 5명 · 마이켈 브라운 주니어, 트레이 머피 3세, 대니 울프, 줄리어스 랜들, 데이론 샤프
 
-미국 동부시간 12월 13일 오전 4시 NBA 공식 보고서를 기준으로 정리했어요. 출전이 불투명한 선수의 최종 합류 여부와 선발 명단은 경기 직전 달라질 수 있어요.
+보스턴 원정 선발 5명 · 데릭 화이트, 조던 월시, 론 하퍼 주니어, 제이슨 테이텀, 미첼 로빈슨
+
+한국시간 12월 14일 오전 4시 45분 셀틱스블로그가 전한 경기장 선발 명단 기준이에요. 보스턴은 페이턴 프리처드, 폴 조지, 니미어스 퀘타가 결장 명단에 올랐어요. 브루클린은 그랜트 넬슨, 모리츠 바그너, 놀란 트라오레가 빠져요.
+
+론 하퍼 주니어가 이번 시즌 처음으로 선발에 들어갔어요. 브루클린이 화이트에게 압박을 붙이면 테이텀이 직접 공을 운반할지, 하퍼가 중간에서 패스를 받아 두 번째 돌파를 맡을지 보세요. 골밑에선 샤프와 로빈슨의 리바운드 경합이 중요해요. 로빈슨이 공격 리바운드를 잡아내면 브루클린의 빠른 첫 패스 기회도 그만큼 줄어들어요.
 
 ## 오늘 경기 전망
 
