@@ -1133,9 +1133,12 @@ def mobile_home() -> str:
     cards = ''
     for a in TA_PICKS[:3]:
         left, right = team_pair(a)
+        gl = dict(getattr(a, 'glance', None) or [])  # 글 머리말의 핵심·변수 한 줄(이미 올라간 글의 확인된 내용만 그대로 보여 준다)
+        key = ''.join(f'<span><b>{k}</b>{esc(gl[k])}</span>' for k in ('핵심', '변수') if gl.get(k))
+        key = f'<span class="m-key">{key}</span>' if key else ''
         cards += (f'<a class="m-an" href="{a.url}"><span class="m-meta"><em>{esc(a.league)}</em><time>{esc(ta_when(a))}</time></span>'
                   f'<span class="m-vs"><span>{ta_mark(a, left)}<b>{esc(ko(a, left))}</b></span><i>VS</i>'
-                  f'<span>{ta_mark(a, right)}<b>{esc(ko(a, right))}</b></span></span><strong>{esc(a.title)}</strong></a>')
+                  f'<span>{ta_mark(a, right)}<b>{esc(ko(a, right))}</b></span></span><strong>{esc(a.title)}</strong>{key}</a>')
     talk = ''
     if TA_PICKS:
         a = TA_PICKS[0]
