@@ -3033,25 +3033,5 @@ def main():
     print(f'built {len(PAGES)} indexable pages, {len(ARTICLES)} articles')
 
 
-def migrate_mobile_banner():
-    import hashlib
-    folder = ROOT / 'assets/css'
-    image = folder / 'chorok-1214.webp'
-    if not image.exists():
-        return
-    from PIL import Image
-    css = folder / 'site.css'
-    text = css.read_text(encoding='utf-8')
-    ref = 'chorok-1214.webp) center .32%/100% 508%'
-    if text.count(ref) != 1 or hashlib.sha256(image.read_bytes()).hexdigest() != '63811082f0167b051c43c18145020595dc51c0b7cd30e782aa4173c83be8c955':
-        raise ValueError('Unexpected mobile banner version')
-    target = image.with_suffix('.jpg')
-    with Image.open(image) as source:
-        source.crop((0, 1, 887, 353)).convert('RGB').save(target, quality=92, optimize=True)
-    css.write_text(text.replace(ref, 'chorok-1214.jpg) center/cover'), encoding='utf-8')
-    image.unlink()
-
-
 if __name__ == '__main__':
-    migrate_mobile_banner()
     main()
