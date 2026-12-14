@@ -1,31 +1,18 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-14T18:55+09:00",
+  "updated_at": "2026-12-14T19:04+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-14T18:55+09:00",
+      "checked_at": "2026-12-14T19:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-14T18:55+09:00",
+      "checked_at": "2026-12-14T19:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NBA-401910090",
-          "league": "NBA",
-          "start_kst": "2026-12-13T07:00+09:00",
-          "away": "MIL",
-          "home": "MEM",
-          "away_name": "Milwaukee Bucks",
-          "home_name": "Memphis Grizzlies",
-          "status": "final",
-          "away_score": 103,
-          "home_score": 136,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910090/bucks-grizzlies"
-        },
         {
           "id": "NBA-401910091",
           "league": "NBA",
@@ -536,7 +523,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-14T18:55+09:00",
+      "checked_at": "2026-12-14T19:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -725,7 +712,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-14T18:55+09:00",
+      "checked_at": "2026-12-14T19:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
