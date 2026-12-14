@@ -1126,6 +1126,13 @@ NBA_KO = dict(zip(
 TA_PICKS: list = []
 
 
+def mobile_reel() -> str:
+    """휴대폰 홈(760px 이하) 맨 위 짧은 릴스. 소리 없이 반복 재생하고, PC·태블릿에서는 CSS로 숨긴다."""
+    return ('<div class="m-reel"><video muted autoplay loop playsinline preload="metadata" '
+            'poster="/assets/videos/sfandom-reel-poster.jpg" aria-label="SFANDOM 릴스" '
+            'src="/assets/videos/sfandom-threads-promo-2026-11-21.mp4"></video></div>')
+
+
 def mobile_home() -> str:
     """휴대폰 홈(760px 이하)의 분석 → 토론. 매거진은 기존 칸을 CSS로 카드처럼 보여 준다. 모두 옆으로 넘겨 보는 짧은 구성."""
     def ko(a, name):
@@ -1810,6 +1817,7 @@ def build_home():
 {news_section}
 
 {home_magazine}
+{mobile_reel()}
 {mobile_home()}
 
 <section class="wrap sec" aria-labelledby="fanTitle">
