@@ -1323,6 +1323,48 @@ def meta_clip(text: str, limit: int = 150) -> str:
     return cut[:cut.rfind(' ')].rstrip(' ,·') + '…' if ' ' in cut[40:] else cut.rstrip() + '…'
 
 
+def mint_sections(path: str) -> str:
+    # The existing schedule, article selection and community links remain authoritative.
+    banner = {
+        '/news/': ('NEWS', '오늘, 무슨 일이 있었을까?', 'yellow'),
+        '/news/morning/': ('MORNING', '아침에 읽는 경기 소식', ''),
+        '/nba/': ('REGULAR SEASON', '다음 경기,<br>어디 볼까?', ''),
+        '/community/': ('QUICK TALK', '오늘 경기,<br>어땠어?', 'pink')
+    }
+    parts = []
+    if path in banner:
+        title, line, color = banner[path]
+        action = ''
+        if path == '/community/':
+            action = '<a href="#write">한 줄 쓰기 ＋</a>'
+        elif path == '/nba/':
+            action = '<a href="/games/">경기 전체 →</a>'
+        parts.append(f'<div class="mint-banner {color}"><small>{title}</small><strong>{line}</strong>{action}</div>')
+    if path == '/nba/':
+        games = ''.join(nba_home_story(g) for g in nba_home_games()[:5])
+        league = game_snapshot().get('leagues', {}).get('NBA', {})
+        done = sorted([g for g in league.get('games', []) if g.get('status') == 'final'],
+                      key=lambda g: g.get('start_kst', ''), reverse=True)[:6]
+        checked = league.get('checked_at', '')
+        cards = ''.join(game_card(g, checked_at=checked) for g in done)
+        parts.append('<div class="mint-links"><a href="#mint-games">경기</a><a href="#results">시즌 기록</a><a href="/analysis/nba/">분석</a><a href="#magazine">매거진</a></div>')
+        parts.append(f'<div id="mint-games"><h2>경기 일정 · KST</h2><div class="mint-rail">{games}</div></div>')
+        if cards:
+            parts.append(f'<h2>최근 종료 경기</h2><div class="mint-results">{cards}</div>')
+    if path == '/community/':
+        parts.append('<div class="mint-links"><a href="#mint-talk">경기방</a><a href="#mint-quick">한 줄 평</a><a href="/weekly/">주간 베스트</a><a href="#mint-channels">채널</a></div>')
+        parts.append('<div id="mint-talk">' + game_threads_wide() + '</div>')
+    if path == '/analysis/':
+        hit, total = hit_rate()
+        if total:
+            parts.append(f'<a class="mint-rate" href="/analysis/review/"><span>누적 분석 성공률<br>{hit} / {total}경기　·　복기 보기 ›</span><b>{hit / total * 100:.1f}%</b></a>')
+        parts.append(mobile_home())
+    if path in ('/news/', '/news/morning/'):
+        dest, label = ('/news/morning/', '☀　모닝 에디션 →') if path == '/news/' else ('/news/', '‹ 전체 뉴스')
+        parts.append(f'<div class="mint-links"><a href="{dest}">{label}</a><button type="button" id="mint-saved">♡　보관함</button></div>')
+    return '<div class="mint-only mint-intro" hidden>' + ''.join(parts) + '</div>' if parts else ''
+
+
 def layout(title: str, body: str, *, path: str, description: str = '', image: str = '', ld: list | None = None,
            noindex: bool = False, active: str = '', og_type: str = 'website') -> str:
     full_title = title if title.startswith('SFANDOM') else f'{title} | SFANDOM'
@@ -1389,17 +1431,21 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 {(f'<link rel="stylesheet" href="/assets/css/analysis-cycle.css?v={av("/assets/css/analysis-cycle.css")}">' if path in ('/analysis/', '/analysis/review/') else '')}
 {(f'<link rel="stylesheet" href="/assets/css/editorial-links.css?v={av("/assets/css/editorial-links.css")}">' if path.startswith(('/analysis/', '/news/', '/magazine/')) else '')}
 {thread_css}{news_comments_css}
+<link rel="stylesheet" href="/src/mint.css?v={av('/src/mint.css')}">
+
 <script>window.SFANDOM={json.dumps(cfg, ensure_ascii=False)};</script>
 {lds}
 </head>
 <body>
 {header(active)}
-<main id="main">
+<main id="main" data-mint="{esc(path)}">
+{mint_sections(path)}
 {body}
 </main>
 {footer()}
 <script src="/assets/js/site.js?v={av("/assets/js/site.js")}" defer></script>
 {thread_js}{news_comments_js}{vote_js}
+<script defer src="/src/mint.js?v={av('/src/mint.js')}"></script>
 </body>
 </html>
 '''
