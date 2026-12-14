@@ -1881,7 +1881,7 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
  main:has(>.m-home)>.hero>.hero-copy{
   position:relative!important;inset:auto;width:93%;max-width:none;aspect-ratio:2.54;
   margin:auto!important;padding:3vw 4vw!important;border-radius:5vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.6vw;
-  color:var(--mint-ink);background:#b8f6d7 url(chorok-1214.webp) center .32%/100% 508% no-repeat;text-shadow:none
+  color:var(--mint-ink);background:#b8f6d7 url(chorok-1214.jpg) center/cover no-repeat;text-shadow:none
  }
  main:has(>.m-home) .hero-copy .hero-badge{display:block!important;background:none;padding:0;margin:0;color:inherit;font:bold 2.6vw Arial;letter-spacing:0}
  main:has(>.m-home) .hero-badge b,main:has(>.m-home) .hero-copy .ghost{display:none!important}
