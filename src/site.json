@@ -31,9 +31,9 @@
     "link": "/nba/",
     "use_latest_google_post": false,
     "video": {
-      "src": "/assets/main-background.mp4",
-      "poster": "/assets/main-background-poster.jpg",
-      "label": "코비 브라이언트 영상 (메인 배경)"
+      "src": "/assets/main-background.mp4?v=20261214",
+      "poster": "/assets/main-background-poster.jpg?v=20261214",
+      "label": "SFANDOM 메인 배경 영상"
     }
   },
   "ads": {
