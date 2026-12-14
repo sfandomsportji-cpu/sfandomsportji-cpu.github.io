@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-14T17:20+09:00",
+  "updated_at": "2026-12-14T18:50+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-14T17:20+09:00",
+      "checked_at": "2026-12-14T18:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-14T17:20+09:00",
+      "checked_at": "2026-12-14T18:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -519,11 +519,24 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401910128/bucks-rockets"
+        },
+        {
+          "id": "NBA-401910129",
+          "league": "NBA",
+          "start_kst": "2026-12-17T11:30+09:00",
+          "away": "LAL",
+          "home": "MIN",
+          "away_name": "Los Angeles Lakers",
+          "home_name": "Minnesota Timberwolves",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910129/lakers-timberwolves"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-14T17:20+09:00",
+      "checked_at": "2026-12-14T18:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -712,36 +725,10 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-14T17:20+09:00",
+      "checked_at": "2026-12-14T18:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NHL-401892911",
-          "league": "NHL",
-          "start_kst": "2026-12-13T05:30+09:00",
-          "away": "PIT",
-          "home": "TB",
-          "away_name": "Pittsburgh Penguins",
-          "home_name": "Tampa Bay Lightning",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 1,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892911/penguins-lightning"
-        },
-        {
-          "id": "NHL-401892912",
-          "league": "NHL",
-          "start_kst": "2026-12-13T05:30+09:00",
-          "away": "WPG",
-          "home": "MIN",
-          "away_name": "Winnipeg Jets",
-          "home_name": "Minnesota Wild",
-          "status": "final",
-          "away_score": 1,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892912/jets-wild"
-        },
         {
           "id": "NHL-401892913",
           "league": "NHL",
@@ -1157,6 +1144,19 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892944/canucks-ducks"
+        },
+        {
+          "id": "NHL-401892945",
+          "league": "NHL",
+          "start_kst": "2026-12-17T12:00+09:00",
+          "away": "SJ",
+          "home": "VGK",
+          "away_name": "San Jose Sharks",
+          "home_name": "Vegas Golden Knights",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892945/sharks-golden-knights"
         }
       ]
     }
