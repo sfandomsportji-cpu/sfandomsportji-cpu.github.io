@@ -118,6 +118,13 @@ body .search-bar{color:var(--text);background:white}
 #main .mint-values .pb-mid span{color:var(--text)}
 #main .m2-body,#main .m2-end,#main .m2-part,#main .m2-copy,#main .mag2,#main .m2-chapter{background:#f6fdfa;color:#053c31}
 #main .mag2 :is(.m2-lead,.m2-cap,.m2-body p,.m2-chapter p,.m2-body h2,.m2-by){color:#053c31}
+/* 매거진 기사: 밝은 본문 위에서 어두운 상자·카드 글씨가 묻히던 곳을 읽히게 한다 */
+#main .mag2 .m2-body .m2-view p{color:#f1f0ed}
+#main .mag2 .m2-body .m2-view small{color:#ff8a92}
+#main .mag2 .m2-watch{border-bottom-color:#cfeade}
+#main .mag2 .m2-watch>b{flex:0 0 52px;white-space:nowrap;line-height:1.1}
+#main .mag2 .m2-next a{background:white;border-color:#cfeade;color:#053c31}
+#main .mag2 .m2-next a small{color:#c8102e}
 .site-footer .logo img{background:#053c31;border-radius:5px;padding:3px}
 }
 @media screen and (max-width:760px){

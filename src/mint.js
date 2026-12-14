@@ -114,6 +114,11 @@
       q('.m-home .m-an')?.after(feature());
       const rate=q('.m-home [data-rate]');
       if(rate)rate.replaceChildren(link('/analysis/review/',rate.textContent+' ＋'));
+      // 홈 매거진 카드: "MAGAZINE" 대신 몇 호인지 보여 준다 (VOL.04 · SOCCER)
+      all('.m-mag a.li').forEach(a=>{
+        const v=a.pathname.match(/vol0*(\d+)/i)?.[1],t=q('.tag',a);
+        if(v&&t)t.textContent=t.textContent.replace('MAGAZINE','VOL.'+v.padStart(2,'0'));
+      });
     }
     if(path==='/news/'||path==='/news/morning/'){hide(head);news(list)}
     else if(path.startsWith('/news/'))saveArticle();
@@ -137,13 +142,15 @@
       const groups=['전체',...new Set(vols.filter(Boolean))];
       const ad=feature();
       filter(list,groups.map(s=>s.padStart(2,'0')),i=>{
-        let first=true;
+        // 전체 보기는 첫 카드만 크게, 호(VOL)를 고르면 그 호의 커버 스토리를 모두 크게 보여 주고 특집 링크는 맨 끝에 둔다.
+        let first=true,last=null;
         cards.forEach((a,j)=>{
           const show=!i||vols[j]===groups[i];
           a.classList.toggle('mint-hide',!show);
-          a.classList.toggle('mint-feature',first&&show&&!!q('img',a));
-          if(first&&show){a.after(ad);first=false}
+          a.classList.toggle('mint-feature',show&&!!q('img',a)&&(!!i||first));
+          if(show){last=a;if(first&&!i)a.after(ad);first=false}
         });
+        if(i&&last)last.after(ad);
       });
     }
     if(path==='/mlb/'){
