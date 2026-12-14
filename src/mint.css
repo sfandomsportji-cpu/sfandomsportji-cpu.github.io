@@ -125,7 +125,12 @@ body .search-bar{color:var(--text);background:white}
 #main .mag2 .m2-watch>b{flex:0 0 52px;white-space:nowrap;line-height:1.1}
 #main .mag2 .m2-next a{background:white;border-color:#cfeade;color:#053c31}
 #main .mag2 .m2-next a small{color:#c8102e}
-.site-footer .logo img{background:#053c31;border-radius:5px;padding:3px}
+.site-footer .m-foot p{color:#3f5f56}
+.site-footer .m-foot .m-privacy{color:#5a756c}
+.site-footer .f-pc{display:none}
+.site-footer .f-mob{display:inline-flex;align-items:center;gap:10px}
+.site-footer .f-mob img{width:40px;height:40px;border-radius:10px;display:block}
+.site-footer .f-mob b{font-size:21px;font-weight:900;letter-spacing:.14em;color:#053c31}
 }
 @media screen and (max-width:760px){
  #main .mag2 .m2-hero :is(h1,.m2-top,.m2-top span){color:#fff!important;text-shadow:0 2px 6px #000}

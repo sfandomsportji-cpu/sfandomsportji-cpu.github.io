@@ -1908,3 +1908,6 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
  .m-home .m-an strong{min-height:0;text-align:left;font-size:16px}
  .m-home .m-talk,main:has(>.m-home) .m-mag .li .tag{background:#00684d}
 }
+
+/* Footer mobile brand mark (icon + text) is shown only on phones via mint.css. */
+.f-mob{display:none}

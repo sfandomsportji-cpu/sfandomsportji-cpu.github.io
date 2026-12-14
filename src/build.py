@@ -1299,9 +1299,9 @@ def footer() -> str:
     socials = ''.join(f'<a href="{s["url"]}" target="_blank" rel="noopener">{s["label"]}</a>' for s in SITE['socials'])
     return f'''<footer class="site-footer">
   <div class="wrap">
-    <div class="m-foot"><a href="/" aria-label="SFANDOM 홈"><img src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="128" height="32" loading="lazy"></a><a class="m-ask" href="/contact/">문의하기</a><p>스포츠를 데이터로 읽고, 팬과 함께 나눠요.</p><a class="m-privacy" href="/privacy/">개인정보처리방침</a></div>
+    <div class="m-foot"><a class="f-logo" href="/" aria-label="SFANDOM 홈"><img class="f-pc" src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="128" height="32" loading="lazy"><span class="f-mob"><img src="/assets/brand/sfandom-icon-192.png" alt="" width="40" height="40" loading="lazy"><b>SFANDOM</b></span></a><a class="m-ask" href="/contact/">문의하기</a><p>스포츠를 데이터로 읽고, 팬과 함께 나눠요.</p><a class="m-privacy" href="/privacy/">개인정보처리방침</a></div>
     <div class="footer-in">
-      <div><a class="logo" href="/" aria-label="SFANDOM 홈"><img src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="223" height="56" loading="lazy"></a>
+      <div><a class="logo f-logo" href="/" aria-label="SFANDOM 홈"><img class="f-pc" src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="223" height="56" loading="lazy"><span class="f-mob"><img src="/assets/brand/sfandom-icon-192.png" alt="" width="40" height="40" loading="lazy"><b>SFANDOM</b></span></a>
         <p>{esc(SITE['motto'])} — <a href="/contact/">문의하기</a></p>
         <p>SFANDOM은 스포츠 정보와 팬 토론을 위한 미디어입니다. 금전이 걸린 게임을 운영·중개하지 않습니다.</p></div>
       <div class="footer-right">
