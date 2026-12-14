@@ -1878,6 +1878,8 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
  main:has(>.m-home){display:flex;flex-direction:column;background:linear-gradient(white,#ecfbf5 340px,#fafdfb);color:var(--mint-ink)}
  main:has(>.m-home)>.hero{height:auto!important;background:none;padding:0;margin:10px 0 0;width:100%}
  main:has(>.m-home)>.hero>:is(.hero-shade,button){display:none!important}
+ main:has(>.m-home)>.hero>.hero-media{background:#05060b url(/assets/main-background-poster.jpg) center/cover no-repeat!important}
+ main:has(>.m-home)>.hero>.hero-media .hero-art{display:none}
  main:has(>.m-home)>.hero>.hero-media{position:relative!important;inset:auto!important;display:block;width:93%;height:auto!important;aspect-ratio:16/9;margin:0 auto 10px;border-radius:5vw;overflow:hidden}
  main:has(>.m-home)>.hero>.hero-copy{
   position:relative!important;inset:auto;width:93%;max-width:none;aspect-ratio:2.54;
