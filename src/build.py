@@ -2340,7 +2340,7 @@ def news_kobe() -> str:
             'The court is a little quieter without him. But every time a kid takes one more shot after dark, '
             'the Mamba is there.</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
-            '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
+            '</section>')
 
 
 def news_nadal() -> str:
@@ -2358,7 +2358,7 @@ def news_nadal() -> str:
             'Rafa played on anyway, through years of pain, and climbed back to the top again and again. '
             'Twenty-two Grand Slam titles, one unbreakable spirit. Thank you, Rafa.</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
-            '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
+            '</section>')
 
 
 def news_ohtani() -> str:
@@ -2380,7 +2380,7 @@ def news_ohtani() -> str:
             'He steps onto the mound and into the batter\'s box with the same quiet smile, '
             'and somehow the impossible starts to look ordinary. Keep going, Shohei.</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
-            '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
+            '</section>')
 
 
 def news_tomorrow_nba() -> str:
