@@ -2030,7 +2030,7 @@ def build_lists():
     news_tabs = tabs([('전체 뉴스', '/news/'), ('모닝 에디션', '/news/morning/')], '/news/')
     write('/news/', layout('NEWS · 스포츠 뉴스', page_head('NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span>',
           '공식 기록으로 확인한 경기 소식. 모든 뉴스는 팬 보드 토론으로 이어집니다.', [('NEWS', '')], news_tabs)
-          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba() + news_kobe()),
+          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba() + news_kobe() + news_nadal()),
           path='/news/', description='NBA 새 시즌과 MLB 포스트시즌 소식을 공식 기록을 바탕으로 정리했어요.', active='/news/',
           ld=[breadcrumb_ld([('NEWS', '/news/')])]))
 
@@ -2339,6 +2339,24 @@ def news_kobe() -> str:
             'We miss the late nights, the fadeaway that hushed a whole arena, and the way he made hard work look like art. '
             'The court is a little quieter without him. But every time a kid takes one more shot after dark, '
             'the Mamba is there.</p></div>'
+            f'<div class="mint-rail kb-rail">{slides}</div>'
+            '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
+
+
+def news_nadal() -> str:
+    """뉴스 맨 아래 나달 특집: 사진 3장을 옆으로 넘겨 보는 띠(세로 사진)."""
+    pics = [("nadal-roar", "포효하는 라파엘 나달", 522, 559),
+            ("nadal-fist", "주먹을 쥐고 경기에 집중하는 라파엘 나달", 615, 745),
+            ("nadal-wave", "관중에게 손을 들어 인사하는 라파엘 나달", 570, 690)]
+    slides = "".join(
+        f'<figure class="kb-slide nd-slide"><img src="/assets/editorial/{n}.jpg?v=20261216" alt="{a}" '
+        f'width="{w}" height="{h}" loading="lazy" decoding="async"></figure>' for n, a, w, h in pics)
+    return ('<section class="news-kobe news-nadal"><h2 class="mint-title">THANK YOU, RAFA</h2>'
+            '<div class="kb-text"><p class="kb-ko">한 점 한 점 끝까지 달려든 선수였어요.<br>'
+            '코트를 떠난 지금도, 우리는 고마운 마음을 전해요.</p>'
+            '<p class="kb-en">Some players win with grace. Rafa won with heart. '
+            'Every point was a fight, every wave to the crowd a thank-you. '
+            'The racket is quiet now, but the roar is still ours. Thank you, Rafa.</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
             '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
 
