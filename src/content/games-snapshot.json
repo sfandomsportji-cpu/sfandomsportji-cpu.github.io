@@ -1,31 +1,18 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-15T16:58+09:00",
+  "updated_at": "2026-12-15T17:03+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-15T16:58+09:00",
+      "checked_at": "2026-12-15T17:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-15T16:58+09:00",
+      "checked_at": "2026-12-15T17:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NBA-401910098",
-          "league": "NBA",
-          "start_kst": "2026-12-14T05:00+09:00",
-          "away": "BOS",
-          "home": "BKN",
-          "away_name": "Boston Celtics",
-          "home_name": "Brooklyn Nets",
-          "status": "final",
-          "away_score": 115,
-          "home_score": 105,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910098/celtics-nets"
-        },
         {
           "id": "NBA-401910099",
           "league": "NBA",
@@ -454,11 +441,24 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
+        },
+        {
+          "id": "NBA-401910132",
+          "league": "NBA",
+          "start_kst": "2026-12-18T11:00+09:00",
+          "away": "ATL",
+          "home": "DEN",
+          "away_name": "Atlanta Hawks",
+          "home_name": "Denver Nuggets",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910132/hawks-nuggets"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-15T16:58+09:00",
+      "checked_at": "2026-12-15T17:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -543,7 +543,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-15T16:58+09:00",
+      "checked_at": "2026-12-15T17:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -936,6 +936,19 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892952/stars-oilers"
+        },
+        {
+          "id": "NHL-401892953",
+          "league": "NHL",
+          "start_kst": "2026-12-18T11:00+09:00",
+          "away": "CAR",
+          "home": "UTA",
+          "away_name": "Carolina Hurricanes",
+          "home_name": "Utah Mammoth",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892953/hurricanes-mammoth"
         }
       ]
     }
