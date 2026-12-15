@@ -2352,11 +2352,11 @@ def news_nadal() -> str:
         f'<figure class="kb-slide nd-slide"><img src="/assets/editorial/{n}.jpg?v=20261216" alt="{a}" '
         f'width="{w}" height="{h}" loading="lazy" decoding="async"></figure>' for n, a, w, h in pics)
     return ('<section class="news-kobe news-nadal"><h2 class="mint-title">THANK YOU, RAFA</h2>'
-            '<div class="kb-text"><p class="kb-ko">한 점 한 점 끝까지 달려든 선수였어요.<br>'
-            '코트를 떠난 지금도, 우리는 고마운 마음을 전해요.</p>'
-            '<p class="kb-en">Some players win with grace. Rafa won with heart. '
-            'Every point was a fight, every wave to the crowd a thank-you. '
-            'The racket is quiet now, but the roar is still ours. Thank you, Rafa.</p></div>'
+            '<div class="kb-text"><p class="kb-ko">열아홉에 찾아온 발 부상을 끝까지 안고 뛰었어요.<br>'
+            '그렇게 그랜드슬램 22번, 우리는 고마운 마음을 전해요.</p>'
+            '<p class="kb-en">At nineteen, a rare foot condition threatened everything. '
+            'Rafa played on anyway, through years of pain, and climbed back to the top again and again. '
+            'Twenty-two Grand Slam titles, one unbreakable spirit. Thank you, Rafa.</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
             '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
 
