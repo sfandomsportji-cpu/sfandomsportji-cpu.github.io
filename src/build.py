@@ -2030,7 +2030,7 @@ def build_lists():
     news_tabs = tabs([('전체 뉴스', '/news/'), ('모닝 에디션', '/news/morning/')], '/news/')
     write('/news/', layout('NEWS · 스포츠 뉴스', page_head('NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span>',
           '공식 기록으로 확인한 경기 소식. 모든 뉴스는 팬 보드 토론으로 이어집니다.', [('NEWS', '')], news_tabs)
-          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba()),
+          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba() + news_kobe()),
           path='/news/', description='NBA 새 시즌과 MLB 포스트시즌 소식을 공식 기록을 바탕으로 정리했어요.', active='/news/',
           ld=[breadcrumb_ld([('NEWS', '/news/')])]))
 
@@ -2320,6 +2320,22 @@ def nba_cards(games: list, preseason_anchors: bool = False) -> str:
                 f'<b class="vsline">{badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba")}<i class="match-separator">VS</i>{badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba")}</b>'
                 f'<time>{esc(g["kst"])}</time>{tag}</div>')
     return out
+
+
+def news_kobe() -> str:
+    """뉴스 맨 아래 코비 추모특집: 사진 4장을 옆으로 넘겨 보는 띠."""
+    pics = [("kobe-allstar-dunk", "올스타 위크엔드에서 덩크하는 코비 브라이언트"),
+            ("kobe-trophies", "우승 트로피를 들고 있는 코비 브라이언트"),
+            ("kobe-point", "홈 팬들의 환호 속에 손가락을 들어 올린 코비 브라이언트"),
+            ("kobe-dunk-gold", "레이커스 노란 유니폼으로 덩크하는 코비 브라이언트")]
+    slides = "".join(
+        f'<figure class="kb-slide"><img src="/assets/editorial/{n}.jpg?v=20261215" alt="{a}" '
+        f'width="1280" height="{720 if n != "kobe-point" else 696}" loading="lazy" decoding="async"></figure>'
+        for n, a in pics)
+    return ('<section class="news-kobe"><h2 class="mint-title">KOBE BRYANT TRIBUTE</h2>'
+            '<p class="kb-copy">A Legend We Miss</p>'
+            f'<div class="mint-rail kb-rail">{slides}</div>'
+            '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
 
 
 def news_tomorrow_nba() -> str:
