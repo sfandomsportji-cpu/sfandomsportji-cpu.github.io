@@ -1731,8 +1731,11 @@ def build_home():
         media = f'<img src="{esc(hero["image"])}" alt="{esc(hero["alt"])}" fetchpriority="high">'
     elif v:
         poster = f' poster="{esc(v["poster"])}"' if v.get('poster') else ''
-        media = '<div class="hero-art" aria-hidden="true"></div>' + (f'<video class="hero-video" muted autoplay loop playsinline preload="metadata"{poster} aria-label="{esc(v.get("label", ""))}"'
-                       f' data-src="{esc(v.get("src", ""))}"></video>')
+        media = '<div class="hero-art" aria-hidden="true"></div>' + (f'<video class="hero-video" muted autoplay loop playsinline preload="auto"{poster} aria-label="{esc(v.get("label", ""))}"'
+                       f' data-src="{esc(v.get("src", ""))}"></video>'
+                       '<script>(function(){var v=document.currentScript.previousElementSibling;'
+                       'if(!v||v.getAttribute("src")||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;'
+                       'v.src=matchMedia("(max-width:760px)").matches?"/assets/main-background-m.mp4?v=20261215":v.dataset.src;})();</script>')
     else:
         media = art
     credit = f'<span class="hero-credit">{esc(hero["credit"])}</span>' if hero.get('credit') else ''
