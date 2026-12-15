@@ -23,6 +23,12 @@ import xml.etree.ElementTree as ET
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
+LANDSCAPE_VIEWPORT_JS = (
+    "<script>(function(){var m=document.querySelector('meta[name=viewport]');if(!m||!window.matchMedia)return;"
+    "var q=matchMedia('(pointer:coarse) and (orientation:landscape) and (max-height:520px)');"
+    "function f(){m.setAttribute('content',q.matches?'width=680, initial-scale=1':'width=device-width, initial-scale=1')}"
+    "f();if(q.addEventListener)q.addEventListener('change',f);else if(q.addListener)q.addListener(f);"
+    "addEventListener('orientationchange',f)})();</script>")
 CONTENT = SRC / 'content'
 SITE = json.loads((SRC / 'site.json').read_text(encoding='utf-8'))
 BASE = SITE['url'].rstrip('/')
@@ -1399,6 +1405,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{LANDSCAPE_VIEWPORT_JS}
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{esc(full_title)}</title>
