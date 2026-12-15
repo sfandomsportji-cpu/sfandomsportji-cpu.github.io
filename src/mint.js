@@ -73,7 +73,7 @@
     if(!list)return;
     const cards=all('a.li',list);
     const msg=mobile('p','mint-board','이 종목의 뉴스는 준비 중이에요.');
-    const label=mobile('h2','mint-title','주요 뉴스');
+    const label=mobile('h2','mint-title','TOP STORIES');
     list.before(label,msg);
     const groups=['전체','농구','야구','축구','배드민턴','배구'];
     const match=[/./,/농구|NBA|KBL/i,/야구|KBO|MLB|NPB/i,/축구|SOCCER|EPL|UEFA/i,/배드민턴|BWF/i,/배구|KOVO/i];
@@ -87,7 +87,7 @@
         if(show)count++;
       });
       msg.classList.toggle('mint-hide',!!count || !cards.length);
-      label.textContent=i?groups[i]+' 뉴스':'주요 뉴스';
+      label.textContent=i?groups[i]+' 뉴스':'TOP STORIES';
     });
   }
   function saveArticle(){
