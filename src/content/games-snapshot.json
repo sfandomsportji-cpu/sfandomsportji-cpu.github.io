@@ -1,70 +1,18 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-15T18:10+09:00",
+  "updated_at": "2026-12-16T02:28+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-15T18:10+09:00",
+      "checked_at": "2026-12-16T02:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-15T18:10+09:00",
+      "checked_at": "2026-12-16T02:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NBA-401910100",
-          "league": "NBA",
-          "start_kst": "2026-12-14T07:00+09:00",
-          "away": "DET",
-          "home": "IND",
-          "away_name": "Detroit Pistons",
-          "home_name": "Indiana Pacers",
-          "status": "final",
-          "away_score": 108,
-          "home_score": 122,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910100/pistons-pacers"
-        },
-        {
-          "id": "NBA-401910101",
-          "league": "NBA",
-          "start_kst": "2026-12-14T08:00+09:00",
-          "away": "HOU",
-          "home": "CHI",
-          "away_name": "Houston Rockets",
-          "home_name": "Chicago Bulls",
-          "status": "final",
-          "away_score": 107,
-          "home_score": 115,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910101/rockets-bulls"
-        },
-        {
-          "id": "NBA-401910102",
-          "league": "NBA",
-          "start_kst": "2026-12-14T09:00+09:00",
-          "away": "LAC",
-          "home": "SA",
-          "away_name": "LA Clippers",
-          "home_name": "San Antonio Spurs",
-          "status": "final",
-          "away_score": 106,
-          "home_score": 111,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910102/clippers-spurs"
-        },
-        {
-          "id": "NBA-401910103",
-          "league": "NBA",
-          "start_kst": "2026-12-14T11:00+09:00",
-          "away": "NO",
-          "home": "SAC",
-          "away_name": "New Orleans Pelicans",
-          "home_name": "Sacramento Kings",
-          "status": "final",
-          "away_score": 122,
-          "home_score": 110,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910103/pelicans-kings"
-        },
         {
           "id": "NBA-401910104",
           "league": "NBA",
@@ -445,49 +393,10 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-15T18:10+09:00",
+      "checked_at": "2026-12-16T02:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NFL-401873120",
-          "league": "NFL",
-          "start_kst": "2026-12-14T06:25+09:00",
-          "away": "LAR",
-          "home": "SF",
-          "away_name": "Los Angeles Rams",
-          "home_name": "San Francisco 49ers",
-          "status": "final",
-          "away_score": 12,
-          "home_score": 27,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873120/rams-49ers"
-        },
-        {
-          "id": "NFL-401873121",
-          "league": "NFL",
-          "start_kst": "2026-12-14T06:25+09:00",
-          "away": "NYG",
-          "home": "SEA",
-          "away_name": "New York Giants",
-          "home_name": "Seattle Seahawks",
-          "status": "final",
-          "away_score": 10,
-          "home_score": 38,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873121/giants-seahawks"
-        },
-        {
-          "id": "NFL-401873122",
-          "league": "NFL",
-          "start_kst": "2026-12-14T10:20+09:00",
-          "away": "BUF",
-          "home": "GB",
-          "away_name": "Buffalo Bills",
-          "home_name": "Green Bay Packers",
-          "status": "final",
-          "away_score": 40,
-          "home_score": 37,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers"
-        },
         {
           "id": "NFL-401873123",
           "league": "NFL",
@@ -517,49 +426,10 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-15T18:10+09:00",
+      "checked_at": "2026-12-16T02:28+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NHL-401892923",
-          "league": "NHL",
-          "start_kst": "2026-12-14T08:00+09:00",
-          "away": "CBJ",
-          "home": "NYR",
-          "away_name": "Columbus Blue Jackets",
-          "home_name": "New York Rangers",
-          "status": "final",
-          "away_score": 1,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892923/blue-jackets-rangers"
-        },
-        {
-          "id": "NHL-401892924",
-          "league": "NHL",
-          "start_kst": "2026-12-14T09:00+09:00",
-          "away": "ANA",
-          "home": "TOR",
-          "away_name": "Anaheim Ducks",
-          "home_name": "Toronto Maple Leafs",
-          "status": "final",
-          "away_score": 4,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892924/ducks-maple-leafs"
-        },
-        {
-          "id": "NHL-401892925",
-          "league": "NHL",
-          "start_kst": "2026-12-14T10:00+09:00",
-          "away": "TB",
-          "home": "STL",
-          "away_name": "Tampa Bay Lightning",
-          "home_name": "St. Louis Blues",
-          "status": "final",
-          "away_score": 7,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892925/lightning-blues"
-        },
         {
           "id": "NHL-401892926",
           "league": "NHL",
