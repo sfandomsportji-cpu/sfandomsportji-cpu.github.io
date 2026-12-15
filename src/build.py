@@ -1362,8 +1362,8 @@ def mint_sections(path: str) -> str:
         if total:
             parts.append(f'<a class="mint-rate" href="/analysis/review/"><span>누적 분석 성공률<br>{hit} / {total}경기　·　복기 보기 ›</span><b>{hit / total * 100:.1f}%</b></a>')
         parts.append(mobile_home())
-    if path in ('/news/', '/news/morning/'):
-        dest, label = ('/news/morning/', '☀　모닝 에디션 →') if path == '/news/' else ('/news/', '‹ 전체 뉴스')
+    if path == '/news/morning/':
+        dest, label = ('/news/', '‹ 전체 뉴스')
         parts.append(f'<div class="mint-links"><a href="{dest}">{label}</a><button type="button" id="mint-saved">♡　보관함</button></div>')
     return '<div class="mint-only mint-intro" hidden>' + ''.join(parts) + '</div>' if parts else ''
 

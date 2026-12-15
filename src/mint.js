@@ -59,15 +59,17 @@
   }
   function news(list){
     const savedBtn=q('#mint-saved');
-    const shelf=mobile('div','mint-board mint-hide');
-    savedBtn.after(shelf);
-    savedBtn.onclick=()=>{
-      shelf.classList.toggle('mint-hide');
-      shelf.replaceChildren();
-      const records=saved();
-      for (const item of records)shelf.append(link(item.url,item.title,'mint-special'));
-      if(!records.length)shelf.textContent='기사에서 ♡를 누르면 이 기기에 보관돼요.';
-    };
+    if(savedBtn){
+      const shelf=mobile('div','mint-board mint-hide');
+      savedBtn.after(shelf);
+      savedBtn.onclick=()=>{
+        shelf.classList.toggle('mint-hide');
+        shelf.replaceChildren();
+        const records=saved();
+        for (const item of records)shelf.append(link(item.url,item.title,'mint-special'));
+        if(!records.length)shelf.textContent='기사에서 ♡를 누르면 이 기기에 보관돼요.';
+      };
+    }
     if(!list)return;
     const cards=all('a.li',list);
     const msg=mobile('p','mint-board','이 종목의 뉴스는 준비 중이에요.');
@@ -75,6 +77,7 @@
     list.before(label,msg);
     const groups=['전체','농구','야구','축구','배드민턴','배구'];
     const match=[/./,/농구|NBA|KBL/i,/야구|KBO|MLB|NPB/i,/축구|SOCCER|EPL|UEFA/i,/배드민턴|BWF/i,/배구|KOVO/i];
+    if(path==='/news/'){msg.classList.add('mint-hide');return}
     filter(list.parentElement,groups,i=>{
       let count=0;
       cards.forEach(a=>{
