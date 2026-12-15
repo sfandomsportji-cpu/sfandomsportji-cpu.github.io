@@ -1944,3 +1944,6 @@ body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5
 .news-nadal .kb-slide.nd-slide{flex:0 0 66%;aspect-ratio:4/5}
 .news-nadal .kb-slide.nd-slide img{object-position:center 18%}
 @media(min-width:761px){.news-nadal .kb-slide.nd-slide{flex:0 0 340px}}
+.news-ohtani .kb-slide.od-slide{flex:0 0 72%;aspect-ratio:5/6}
+.news-ohtani .kb-slide.od-slide img{object-position:center 30%}
+@media(min-width:761px){.news-ohtani .kb-slide.od-slide{flex:0 0 360px}}

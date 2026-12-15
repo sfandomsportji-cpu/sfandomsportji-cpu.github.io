@@ -2030,7 +2030,7 @@ def build_lists():
     news_tabs = tabs([('전체 뉴스', '/news/'), ('모닝 에디션', '/news/morning/')], '/news/')
     write('/news/', layout('NEWS · 스포츠 뉴스', page_head('NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span>',
           '공식 기록으로 확인한 경기 소식. 모든 뉴스는 팬 보드 토론으로 이어집니다.', [('NEWS', '')], news_tabs)
-          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba() + news_kobe() + news_nadal()),
+          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba() + news_kobe() + news_nadal() + news_ohtani()),
           path='/news/', description='NBA 새 시즌과 MLB 포스트시즌 소식을 공식 기록을 바탕으로 정리했어요.', active='/news/',
           ld=[breadcrumb_ld([('NEWS', '/news/')])]))
 
@@ -2357,6 +2357,28 @@ def news_nadal() -> str:
             '<p class="kb-en">At nineteen, a rare foot condition threatened everything. '
             'Rafa played on anyway, through years of pain, and climbed back to the top again and again. '
             'Twenty-two Grand Slam titles, one unbreakable spirit. Thank you, Rafa.</p></div>'
+            f'<div class="mint-rail kb-rail">{slides}</div>'
+            '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
+
+
+def news_ohtani() -> str:
+    """뉴스 맨 아래 오타니 특집: 사진 4장을 옆으로 넘겨 보는 띠."""
+    from PIL import Image as _Im
+    pics = [("ohtani-pitch", "마운드에서 공을 던지는 오타니 쇼헤이", "45% 40%"),
+            ("ohtani-homer", "홈런을 치고 손을 들어 올리는 오타니 쇼헤이", "72% 40%"),
+            ("ohtani-wave", "두 팔을 들어 올려 인사하는 오타니 쇼헤이", "50% 15%"),
+            ("ohtani-base", "베이스 위에서 두 팔을 벌리고 웃는 오타니 쇼헤이", "50% 30%")]
+    slides = ""
+    for n, a, pos in pics:
+        w, h = _Im.open(ROOT / "assets" / "editorial" / f"{n}.jpg").size
+        slides += (f'<figure class="kb-slide od-slide"><img src="/assets/editorial/{n}.jpg?v=20261216" alt="{a}" '
+                   f'width="{w}" height="{h}" style="object-position:{pos}" loading="lazy" decoding="async"></figure>')
+    return ('<section class="news-kobe news-ohtani"><h2 class="mint-title">TWO WAYS, ONE DREAM</h2>'
+            '<div class="kb-text"><p class="kb-ko">던지고 치는 두 개의 꿈을 한 몸으로 이뤄냈어요.<br>'
+            '불가능이라던 길을, 오늘도 웃으며 걸어가요.</p>'
+            '<p class="kb-en">They said you had to choose. Shohei chose both. '
+            'He steps onto the mound and into the batter\'s box with the same quiet smile, '
+            'and somehow the impossible starts to look ordinary. Keep going, Shohei.</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
             '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
 
