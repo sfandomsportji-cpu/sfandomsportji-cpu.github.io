@@ -1,31 +1,18 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-15T17:19+09:00",
+  "updated_at": "2026-12-15T18:10+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-15T17:19+09:00",
+      "checked_at": "2026-12-15T18:10+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-15T17:19+09:00",
+      "checked_at": "2026-12-15T18:10+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NBA-401910099",
-          "league": "NBA",
-          "start_kst": "2026-12-14T05:30+09:00",
-          "away": "TOR",
-          "home": "OKC",
-          "away_name": "Toronto Raptors",
-          "home_name": "Oklahoma City Thunder",
-          "status": "final",
-          "away_score": 110,
-          "home_score": 116,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910099/raptors-thunder"
-        },
         {
           "id": "NBA-401910100",
           "league": "NBA",
@@ -458,23 +445,10 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-15T17:19+09:00",
+      "checked_at": "2026-12-15T18:10+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NFL-401873118",
-          "league": "NFL",
-          "start_kst": "2026-12-14T06:05+09:00",
-          "away": "LAC",
-          "home": "LV",
-          "away_name": "Los Angeles Chargers",
-          "home_name": "Las Vegas Raiders",
-          "status": "final",
-          "away_score": 41,
-          "home_score": 18,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873118/chargers-raiders"
-        },
         {
           "id": "NFL-401873120",
           "league": "NFL",
@@ -543,7 +517,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-15T17:19+09:00",
+      "checked_at": "2026-12-15T18:10+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
