@@ -1915,3 +1915,13 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
 
 /* Footer mobile brand mark (icon + text) is shown only on phones via mint.css. */
 .f-mob{display:none}
+
+/* 뉴스 목록 카드: 사진 옆 두 줄 요약 */
+.li h2.li-brief{font-size:19px;line-height:1.5;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 8px}
+/* 폰 뉴스 페이지 하단: 로고·회사 이름·개인정보처리방침 링크만 */
+@media(max-width:760px){
+body:has(#main[data-mint="/news/"]) .site-footer{padding:28px 0 96px}
+body:has(#main[data-mint="/news/"]) .site-footer .footer-in,body:has(#main[data-mint="/news/"]) .site-footer .copy,body:has(#main[data-mint="/news/"]) .m-foot .m-ask,body:has(#main[data-mint="/news/"]) .m-foot p{display:none!important}
+body:has(#main[data-mint="/news/"]) .m-foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5f58}
+}

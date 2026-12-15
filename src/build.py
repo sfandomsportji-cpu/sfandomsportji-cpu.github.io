@@ -1241,7 +1241,7 @@ def list_item(a: Article, h: str = 'h2') -> str:
         if a.league == 'SOCCER' and all(SOCCER_LOGOS.get(n.upper().strip(), '').startswith(('euro/', '네이션스리그/')) for n in (away, home)):
             vs = f'<span class="li-vs">{soccer_badge(away)} {esc(away)} <i>VS</i> {soccer_badge(home)} {esc(home)}</span>' 
     return (f'<a class="{cls}" href="{a.url}">{media}<div><span class="tag red">{esc(a.section)} · {esc({"KOVO_M": "남자배구", "KOVO_W": "여자배구"}.get(a.league, a.league))}</span>{vs}'
-            f'<{h}>{esc(a.headline)}</{h}><p>{esc(a.excerpt)}</p>'
+            + (f'<{h} class="li-brief">{esc(a.brief)}</{h}>' if getattr(a, 'brief', '') else f'<{h}>{esc(a.headline)}</{h}><p>{esc(a.excerpt)}</p>') +
             f'<span class="foot"><time datetime="{a.date}">{a.date_dot}</time><span class="talk">{talk_icon()}토론</span></span></div></a>')
 
 
@@ -2030,7 +2030,7 @@ def build_lists():
     news_tabs = tabs([('전체 뉴스', '/news/'), ('모닝 에디션', '/news/morning/')], '/news/')
     write('/news/', layout('NEWS · 스포츠 뉴스', page_head('NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span>',
           '공식 기록으로 확인한 경기 소식. 모든 뉴스는 팬 보드 토론으로 이어집니다.', [('NEWS', '')], news_tabs)
-          + two_col(item_list(news, empty_note=True), latest_box('news')),
+          + two_col(item_list(news, empty_note=True)),
           path='/news/', description='NBA 새 시즌과 MLB 포스트시즌 소식을 공식 기록을 바탕으로 정리했어요.', active='/news/',
           ld=[breadcrumb_ld([('NEWS', '/news/')])]))
 
