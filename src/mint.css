@@ -1,6 +1,6 @@
-@media not screen and (max-width:760px){.mint-only{display:none!important}}
+@media print,screen and (min-width:761px) and (min-height:521px),screen and (min-width:761px) and (pointer:fine),screen and (min-width:761px) and (orientation:portrait){.mint-only{display:none!important}}
 /* Small screens only. Reuse the same content, forms, IDs and article URLs. */
-@media screen and (max-width:760px){
+@media screen and (max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
 html{color-scheme:light;scroll-padding-top:108px}
 body{--bg:#f6fdfa;--panel:white;--panel-2:#eef9f3;--panel-3:#e6f7ef;--text:#053c31;--text-2:#124b3e;--text-3:#285c4f;--line:#d6ebdf;--line-2:#c1e5d4;--red:#00694e;--red-soft:#def8eb;--muted:#416e60;--faint:#4a796a;--blue:#006b54;--gut:3.5vw;background:var(--bg);color:var(--text);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 body .site-header{background:#053c31;border-color:#cfeade;color:white}
@@ -106,7 +106,7 @@ body .search-bar{color:var(--text);background:white}
 .mint-dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .site-footer,.site-footer .m-foot{background:#effaf5;color:var(--text)}
 }
-@media screen and (max-width:760px){
+@media screen and (max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
 #main{overflow-wrap:anywhere}
 #main>.wrap{min-width:0}
 #main .article-grid,#main .prose,#main .article-head,#main .article-grid>*{min-width:0;max-width:100%}
@@ -149,7 +149,7 @@ body .search-bar{color:var(--text);background:white}
 .site-footer .f-mob img{width:40px;height:40px;border-radius:10px;display:block}
 .site-footer .f-mob b{font-size:21px;font-weight:900;letter-spacing:.14em;color:#053c31}
 }
-@media screen and (max-width:760px){
+@media screen and (max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
  #main .mag2 .m2-hero :is(h1,.m2-top,.m2-top span){color:#fff!important;text-shadow:0 2px 6px #000}
  #main .mag2 .m2-hero h1 em{color:#fff!important;background:#92132a!important}
 }

@@ -334,8 +334,8 @@ main{display:block}
 .verdict{font-family:var(--display);font-size:17.6px;letter-spacing:.01em;padding:6px 14px;border-radius:6px;white-space:nowrap}
 .verdict.ok{background:var(--red);color:#fff}.verdict.no{border:1px solid var(--line-2);color:var(--muted)}
 .record .rec-why{display:block;margin-top:10px;padding:8px 12px;background:var(--red);color:#fff;border-radius:6px;font-size:14px;font-weight:600;line-height:1.45}
-@media (max-width:1480px){.motto{display:none}.nav{gap:16px}}
-@media (max-width:1180px){
+@media(max-width:1480px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.motto{display:none}.nav{gap:16px}}
+@media(max-width:1180px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   :root{--gut:32px}
   .nav{display:none}
   .motto{display:none}
@@ -352,8 +352,8 @@ main{display:block}
   .article-grid,.board-grid{grid-template-columns:1fr}
   .article-aside{display:none}
 }
-@media (max-width:1180px){.sm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:760px){
+@media(max-width:1180px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.sm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sm-rows{grid-template-columns:1fr}
   .sm-row{grid-template-columns:78px 1fr}
@@ -469,8 +469,8 @@ main{display:block}
 .nba-card .vsline{margin:0}
 .nba-card time{font-weight:700;font-size:14px;color:#F58426;font-family:var(--head)}
 .nba-card .nba-tag{margin:0}
-@media (max-width:1100px){.nba-stage{grid-template-columns:1fr}.nba-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.nba-stage{padding:22px 18px}
+@media(max-width:1100px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.nba-stage{grid-template-columns:1fr}.nba-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.nba-stage{padding:22px 18px}
   .nba-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding-right:18px}.nba-card{flex:0 0 190px;scroll-snap-align:start}}
 /* ── NBA 중심 홈 · 허브 ── */
 
@@ -483,8 +483,8 @@ main{display:block}
 .nba-story h3{margin:0;font-family:var(--head);font-weight:700;font-size:21px;line-height:1.3}
 .nba-story p{margin:0;font-size:14.5px;line-height:1.65;color:var(--text-3)}
 .nav a.hot{color:#F58426}
-@media (max-width:1100px){.nba-rail.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.nba-stage.solo{padding:18px}.nba-stage.solo .nba-rail{margin-right:-18px}}
+@media(max-width:1100px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.nba-rail.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.nba-stage.solo{padding:18px}.nba-stage.solo .nba-rail{margin-right:-18px}}
 
 .tlogo-wrap.nologo img{display:none}
 .tlogo-wrap.nologo::after{content:attr(data-abbr);display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:26px;padding:0 7px;border-radius:13px;
@@ -518,12 +518,12 @@ main{display:block}
 .reel-fill .reel-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .reel-fill .reel-fallback[hidden]{display:none}
 .reel-fill.failed iframe{display:none}
-@media (max-width:1100px){
+@media(max-width:1100px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .nba-band.fill{grid-template-columns:1fr}
   .nba-band.fill .nba-copy{grid-row:1;padding:24px 22px}
   .reel-fill{grid-column:1;grid-row:2}
 }
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .blog-grid.home{gap:12px}
   .blog-grid.home .mag{flex-direction:row;align-items:stretch}
   .blog-grid.home .mag .thumb{flex:0 0 116px;height:auto;min-height:116px}
@@ -570,13 +570,13 @@ main{display:block}
 .msg-head .kr{font-family:var(--head);font-size:18px;color:var(--text-3)}
 .msg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg-box textarea{min-height:120px}
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1 * var(--gut));padding-right:var(--gut);scrollbar-width:none}
   .composer .row3{grid-template-columns:1fr}
   .msg-row{grid-template-columns:1fr}
 }
 /* 와이드 화면(본문 폭보다 넓을 때): 첫 화면 글과 TIP-OFF 표를 헤더·본문과 같은 세로선에 맞춥니다. 영상은 화면 끝까지 깔립니다. */
-@media (min-width:1500px){
+@media(min-width:1500px) and (min-height:521px),(min-width:1500px) and (pointer:fine),(min-width:1500px) and (orientation:portrait){
   .hero{--side:calc((100% - var(--wrap)) / 2)}
   .hero-media,.hero-shade{inset:0}
   .hero-shade{background:linear-gradient(90deg,rgba(11,11,15,.82) 0%,rgba(11,11,15,.5) 38%,rgba(11,11,15,.12) 70%,rgba(11,11,15,.4) 100%),linear-gradient(0deg,rgba(11,11,15,.85) 0%,rgba(11,11,15,0) 42%)}
@@ -592,16 +592,16 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .box-title{gr
 section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt{min-width:0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 10px;border:1px solid var(--line);border-radius:8px}
 section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt small{font-size:14px;line-height:1.5}
 section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-self:flex-end}
-@media(max-width:1180px){
+@media(max-width:1180px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-main{grid-column:1/-1}
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:10px}
 }
 
 /* HERO mute control: mobile safe-area placement */
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .hero-mute-toggle{
     top:calc(env(safe-area-inset-top, 0px) + 72px)!important;
     right:14px!important;
@@ -622,7 +622,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .tlogo-wrap.nologo{width:auto;height:auto;padding:0;background:transparent;box-shadow:none}
 .mc-team .tlogo-wrap.lg{width:82px;height:82px}
 .nba-card .tlogo-wrap{width:46px;height:46px}
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .tlogo-wrap{width:46px;height:46px}
   .tlogo-wrap.lg{width:56px;height:56px}
   .mc-team .tlogo-wrap.lg{width:66px;height:66px}
@@ -630,7 +630,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 }
 /* Community grid: prevent intrinsic content from widening a mobile screen. */
 .board-grid>*{min-width:0}
-@media(max-width:1180px){
+@media(max-width:1180px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .board-grid{grid-template-columns:minmax(0,1fr)}
   .board-grid>*{max-width:100%;min-width:0}
   .composer .row,.composer .row3{grid-template-columns:minmax(0,1fr)}
@@ -639,7 +639,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 
 /* PRESEASON PREMIUM PANEL v20261008 */
 /* Keep the SFANDOM video as the hero, elevate the game rail to a coherent broadcast score panel. */
-@media (min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
   .hero{height:900px;min-height:900px}
   .hero-media,.hero-shade{inset:0 430px 0 0}
   .hero-copy{width:min(820px,calc(100% - 550px));z-index:3}
@@ -656,15 +656,15 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .top-stories .ts.tip .vsline .tlogo{filter:brightness(1.1) contrast(1.09) saturate(1.1) drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .top-stories .ts.tip .vsline i{font-size:14px;line-height:1;color:#b8c0ce;font-family:var(--display);font-weight:700}
 .top-stories .ts.tip .nba-tag{display:block;margin:0;color:#ffac6c;font-size:14px;font-style:normal;font-weight:700;line-height:1.4;letter-spacing:.01em;white-space:normal;overflow-wrap:anywhere;font-family:var(--head)}
-@media(min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
   .hero-mute-toggle{right:450px!important;top:20px!important;bottom:auto!important}
 }
-@media (min-width:1500px){
+@media(min-width:1500px) and (min-height:521px),(min-width:1500px) and (pointer:fine),(min-width:1500px) and (orientation:portrait){
   .hero-media,.hero-shade{inset:0 430px 0 0}
   .top-stories{width:430px;padding:30px 26px}
   .hero-copy{width:min(820px,calc(100% - 660px))}
 }
-@media (max-width:1180px){
+@media(max-width:1180px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(510px,auto) auto;height:auto;min-height:0;overflow:visible;background:#0b0b0f}
   .hero-media,.hero-shade{position:absolute;inset:0 0 auto 0;width:100%;height:510px;overflow:hidden}
   .hero-copy{grid-column:1;grid-row:1;position:relative;inset:auto;align-self:end;margin:90px 32px 32px;width:auto;max-width:730px;z-index:3}
@@ -673,7 +673,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
   .top-stories .ts.tip{min-width:0;min-height:150px;margin:0}
   .hero-mute-toggle{right:20px!important;top:18px!important;bottom:auto!important}
 }
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .hero{grid-template-rows:minmax(500px,auto) auto}
   .hero-media,.hero-shade{height:500px}
   .hero-copy{margin:92px 16px 24px;max-width:none}
@@ -690,7 +690,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 
 /* Hero interaction/layout recovery, 2026-10-08 */
 
-@media(min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
   .hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:920px;height:auto;overflow:visible;align-items:stretch}
   .hero-media,.hero-shade{inset:0 430px 0 0;height:auto;width:auto;pointer-events:none}
   .hero-video{pointer-events:none}
@@ -698,19 +698,19 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
   .top-stories{position:relative;inset:auto;width:430px;min-height:920px;height:auto;grid-column:2;grid-row:1;overflow:visible;padding:30px 26px 42px;display:flex;flex-direction:column;z-index:3}
   .hero-mute-toggle{right:calc(430px + 20px)!important;top:auto!important;bottom:24px!important;z-index:25!important}
 }
-@media(min-width:1500px){.hero-copy{width:auto;max-width:820px}}
-@media(max-width:1180px){
+@media(min-width:1500px) and (min-height:521px),(min-width:1500px) and (pointer:fine),(min-width:1500px) and (orientation:portrait){.hero-copy{width:auto;max-width:820px}}
+@media(max-width:1180px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .hero-mute-toggle{top:calc(510px - 68px)!important;bottom:auto!important;right:18px!important;z-index:25!important}
 }
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .hero-mute-toggle{top:calc(500px - 68px)!important;right:16px!important;bottom:auto!important}
 }
 /* Match-specific destinations on NBA game center. */
 .nba-stage .nba-rail.preseason-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible}
 .preseason-list .nba-card{min-width:0;scroll-margin-top:95px;padding:20px}
 .preseason-list .nba-card:target{outline:2px solid #ff934e;outline-offset:3px;background:rgba(255,147,78,.11)}
-@media(max-width:1050px){.nba-stage .nba-rail.preseason-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){
+@media(max-width:1050px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.nba-stage .nba-rail.preseason-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .nba-stage .nba-rail.preseason-list{display:grid;grid-template-columns:none;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:86%;gap:10px;margin:0 calc(-1 * var(--gut)) 0 0;padding:0 var(--gut) 8px 0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
   .preseason-list .nba-card{width:auto;flex:auto;padding:14px;scroll-snap-align:start}
 }
@@ -735,13 +735,13 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
   outline-offset:3px;
   background:rgba(22,29,43,.96)!important;
 }
-@media(min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
   .hero-mute-toggle{top:136px!important;bottom:auto!important;right:calc(430px + 20px)!important}
 }
-@media(max-width:1180px){
+@media(max-width:1180px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .hero-mute-toggle{top:calc(510px - 74px)!important;bottom:auto!important;right:18px!important}
 }
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .hero-mute-toggle{top:calc(500px - 74px)!important;right:16px!important}
 }
 
@@ -751,7 +751,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .news-lead .thumb img{object-fit:contain;max-height:100%;padding:20px;background:radial-gradient(circle at center,#17396f,#10141e 75%)}
 .thumb img{color:transparent;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;max-width:100%}
 .thumb img[src$=".svg"]{object-fit:contain;object-position:center;padding:16px;background:linear-gradient(180deg,#22222B,#16161C)}
-@media(max-width:700px){.logo img{height:48px;max-width:40vw}.news-lead .thumb img{padding:12px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.logo img{height:48px;max-width:40vw}.news-lead .thumb img{padding:12px}}
 
 /* 2026-10-09 approved repair 2: first-frame and article editorial fallback */
 
@@ -760,7 +760,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .figure.logo.dodgers-feature .feature-fallback{font-family:var(--display);font-size:clamp(19.2px,3.2vw,38.4px);font-weight:800;color:white;letter-spacing:.01em;text-align:center}
 .figure.logo.dodgers-feature figcaption{align-self:stretch;text-align:center;background:rgba(0,0,0,.25);color:#e5eaf2}
 
-@media(max-width:700px){.figure.logo.dodgers-feature{min-height:230px}.figure.logo.dodgers-feature img{height:165px;width:min(270px,80%)}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.figure.logo.dodgers-feature{min-height:230px}.figure.logo.dodgers-feature img{height:165px;width:min(270px,80%)}}
 
 /* 2026-10-09 final acceptance repair */
 
@@ -773,14 +773,14 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .figure.dodgers-feature figcaption{align-self:stretch;color:#e6edf8!important;font-size:14px!important;text-align:center!important}
 .news-list .nl .art-thumb{display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#112643,#282238)!important}
 .news-list .nl .art-thumb .w{font-weight:700;letter-spacing:1px;text-shadow:0 2px 5px #06080e;font-size:clamp(15px,2vw,24px)!important;color:#fff!important;opacity:1!important;font-family:var(--head)}
-@media(max-width:700px){.figure.dodgers-feature{min-height:250px!important}.figure.dodgers-feature img{width:75%!important;height:150px!important}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.figure.dodgers-feature{min-height:250px!important}.figure.dodgers-feature img{width:75%!important;height:150px!important}}
 
 /* SFANDOM 2026-10-09 | logo-only approval
    Official MLB/NBA SVGs; no changes to hero, content, scores, or page layout. */
 
 /* Source HTML renders both home and away logo first; no CSS order inversion. */
 
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .tlogo-wrap:not(.nologo){width:48px;height:48px}
   .tlogo-wrap.lg:not(.nologo){width:60px;height:60px}
   .matchup .row .tlogo-wrap.lg:not(.nologo){width:60px;height:60px}
@@ -803,7 +803,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .nba-card .tlogo-wrap:not(.nologo){width:58px;height:58px}
 .top-stories .ts.tip .vsline .tlogo-wrap:not(.nologo){width:72px;height:72px;min-width:72px;min-height:72px;background:transparent;box-shadow:none;border-radius:0;padding:1px}
 
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .tlogo-wrap:not(.nologo){width:50px;height:50px}
   .tlogo-wrap.lg:not(.nologo){width:62px;height:62px}
   .matchup .row .tlogo-wrap.lg:not(.nologo){width:62px;height:62px}
@@ -834,7 +834,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
   text-shadow:0 2px 7px rgba(0,0,0,.4);
 }
 .nba-card .vsline .match-separator{font-size:26px;min-width:34px}
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .nba-card .vsline .match-separator{font-size:26px}
   .top-stories .ts.tip .vsline .match-separator{font-size:29px;min-width:40px}
 }
@@ -849,7 +849,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
   letter-spacing:.01em;line-height:1;text-shadow:0 2px 3px rgba(0,0,0,.45);
 }
 .gt .vsline .tlogo-wrap:not(.nologo){width:48px;height:48px;flex:0 0 48px}
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .gt .vsline{gap:5px}
   .gt .vsline .thread-vs{font-size:24px;flex-basis:26px;min-width:26px}
   .gt .vsline .tlogo-wrap:not(.nologo){width:46px;height:46px;flex-basis:46px}
@@ -908,7 +908,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 .feed-guide p{margin:0 0 12px;color:var(--text-2);font-size:15px}
 .feed-guide p:last-child{margin-bottom:0}
 .feed-guide-note{font-size:14px!important;color:var(--muted)!important}
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .feed-home-banner{padding:17px;gap:12px;min-height:90px}
   .feed-home-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px;font-size:25px}
   .feed-home-copy strong{font-size:22px;gap:6px;flex-wrap:wrap}
@@ -930,14 +930,14 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 }
 
 /* SFANDOM readability follow-up · 2026-10-13 (desktop only) */
-@media (min-width:761px){
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){
   .news-lead p,.li p{font-size:17px}
   .mag p{font-size:16px}
   .feed-home-copy small{font-size:16px}
 }
 
 /* SFANDOM FULL-WIDTH EDITORIAL + GAME THREAD LEGIBILITY · 2026-10-13 */
-@media (min-width:761px){
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){
   /* Five games should occupy five columns, not seven reserved slots. */
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{
     grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
@@ -997,9 +997,9 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
   #lcs .matchup.ds .ds-log{font-size:16px;line-height:1.65}
   #lcs .matchup.ds .when{font-size:16px}
 }
-@media (min-width:761px) and (max-width:1050px){
+@media(min-width:761px) and (max-width:1050px) and (min-height:521px),(min-width:761px) and (max-width:1050px) and (pointer:fine),(min-width:761px) and (max-width:1050px) and (orientation:portrait){
 }
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{
     grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
   }
@@ -1025,7 +1025,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 }
 
 /* SFANDOM 2026-10-13 readability v4 · visual QA */
-@media(min-width:761px){
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){
   /* Automatically share all available width across real cards, without empty grid columns. */
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{
     display:flex;flex-wrap:wrap;align-items:stretch;gap:16px;padding:28px;
@@ -1091,10 +1091,10 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
   body .sf-identity__value{min-height:110px;gap:20px;padding:22px 26px}
   body .sf-identity__symbol{width:52px;height:52px;font-size:25px}
 }
-@media(min-width:761px) and (max-width:1180px){
+@media(min-width:761px) and (max-width:1180px) and (min-height:521px),(min-width:761px) and (max-width:1180px) and (pointer:fine),(min-width:761px) and (max-width:1180px) and (orientation:portrait){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt{flex-basis:285px}
 }
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{
     display:flex;flex-wrap:wrap;gap:12px;
   }
@@ -1114,7 +1114,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt-in{align-
 section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:20px;flex-direction:row}
 
 /* SFANDOM final responsive game-thread grid: verified 5 actual games, no phantom columns */
-@media(min-width:1360px){
+@media(min-width:1360px) and (min-height:521px),(min-width:1360px) and (pointer:fine),(min-width:1360px) and (orientation:portrait){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{
     display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;
   }
@@ -1125,7 +1125,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{display:
     min-width:0;width:auto;
   }
 }
-@media(min-width:761px) and (max-width:1359px){
+@media(min-width:761px) and (max-width:1359px) and (min-height:521px),(min-width:761px) and (max-width:1359px) and (pointer:fine),(min-width:761px) and (max-width:1359px) and (orientation:portrait){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
   }
@@ -1139,7 +1139,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{display:
     grid-column:1/-1;
   }
 }
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{
     display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
   }
@@ -1149,7 +1149,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{display:
 }
 
 /* SFANDOM hero empty-space balance & premium typography · 2026-10-13 */
-@media(min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
   .hero-copy{
     align-self:center;justify-self:start;
     margin:28px 45px 28px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));
@@ -1172,19 +1172,19 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child>.box{display:
   .top-stories .ts.tip .nba-tag{font-size:15px;line-height:1.5}
   .top-stories .ts.tip{padding:17px 18px}
 }
-@media(min-width:1181px) and (max-width:1500px){
+@media(min-width:1181px) and (max-width:1500px) and (min-height:521px),(min-width:1181px) and (max-width:1500px) and (pointer:fine),(min-width:1181px) and (max-width:1500px) and (orientation:portrait){
   .hero-copy{max-width:min(780px,calc(100% - 95px));margin-left:44px}
   .hero-copy h1{font-size:clamp(53px,4.35vw,65px)}
 }
 
 /* SFANDOM refined hero hierarchy · 2026-10-13 v8 */
-@media(min-width:1501px){
+@media(min-width:1501px) and (min-height:521px),(min-width:1501px) and (pointer:fine),(min-width:1501px) and (orientation:portrait){
   .hero-copy h1{font-size:clamp(81px,4.8vw,92px);line-height:1.17;letter-spacing:-.044em}
 }
-@media(min-width:1181px) and (max-width:1500px){
+@media(min-width:1181px) and (max-width:1500px) and (min-height:521px),(min-width:1181px) and (max-width:1500px) and (pointer:fine),(min-width:1181px) and (max-width:1500px) and (orientation:portrait){
   .hero-copy h1{font-size:clamp(65px,5.15vw,72px);line-height:1.17}
 }
-@media(min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
   .hero-copy p{font-size:22px;line-height:1.75}
   .hero-copy .hero-badge b{font-size:20px;font-weight:700;font-family:var(--head)}
   .hero-copy .pill{font-size:18px;font-weight:700;font-family:var(--head)}
@@ -1199,7 +1199,7 @@ section[aria-labelledby="newsTitle"] .news-grid{gap:24px;align-items:stretch}
 section[aria-labelledby="newsTitle"] .nl .t{min-width:0;gap:10px}
 section[aria-labelledby="newsTitle"] .nl .talk{font-size:15px;flex-shrink:0;color:#ffb7c5}
 section[aria-labelledby="newsTitle"] .news-lead:focus-visible,section[aria-labelledby="newsTitle"] .nl:focus-visible{outline:3px solid #ffb7c5;outline-offset:4px}
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
  section[aria-labelledby="newsTitle"] .news-grid{gap:16px}
  section[aria-labelledby="newsTitle"] .news-lead,section[aria-labelledby="newsTitle"] .news-list{width:100%}
  section[aria-labelledby="newsTitle"] .news-lead .body{padding:24px;gap:16px}
@@ -1231,7 +1231,7 @@ html.sf-vmodal-open{overflow:hidden}
 
 /* SFANDOM NEWS editorial layout and no-photo responsive cards · 2026-10-14 */
 /* Typography and spacing only. No article, photo, API, or video modification. */
-@media(min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
  section[aria-labelledby="newsTitle"] .news-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);align-items:stretch;gap:26px}
  section[aria-labelledby="newsTitle"] .news-lead,section[aria-labelledby="newsTitle"] .news-list{grid-column:auto;min-width:0;width:100%}
 }
@@ -1255,15 +1255,15 @@ section[aria-labelledby="newsTitle"] .nl>.talk{grid-column:-2;justify-self:end;w
 section[aria-labelledby="newsTitle"] .nl strong{font-size:clamp(19px,1.2vw,22px);line-height:1.46;font-weight:700;word-break:keep-all;color:#f3f4f7;letter-spacing:-.015em;font-family:var(--head)}
 section[aria-labelledby="newsTitle"] .nl .tag{font-size:15px;color:#b7c1d2;white-space:normal;line-height:1.4}
 section[aria-labelledby="newsTitle"] .nl:hover{background:linear-gradient(130deg,#262639,#171a26);border-color:#856073}
-@media(min-width:1181px){
+@media(min-width:1181px) and (min-height:521px),(min-width:1181px) and (pointer:fine),(min-width:1181px) and (orientation:portrait){
  section[aria-labelledby="newsTitle"] .news-list .nl{flex:1 1 0}
 }
-@media(min-width:761px) and (max-width:1180px){
+@media(min-width:761px) and (max-width:1180px) and (min-height:521px),(min-width:761px) and (max-width:1180px) and (pointer:fine),(min-width:761px) and (max-width:1180px) and (orientation:portrait){
  section[aria-labelledby="newsTitle"] .news-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
  section[aria-labelledby="newsTitle"] .news-lead,section[aria-labelledby="newsTitle"] .news-list{grid-column:1}
  section[aria-labelledby="newsTitle"] .news-lead .body{min-height:0;padding:38px}
 }
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
  section[aria-labelledby="newsTitle"] .news-lead .body{min-height:0;padding:25px;gap:16px}
  section[aria-labelledby="newsTitle"] .news-lead h3{font-size:28px;line-height:1.44}
  section[aria-labelledby="newsTitle"] .news-lead p{font-size:17px;line-height:1.75}
@@ -1335,7 +1335,7 @@ section[aria-labelledby="taTitle"] .sec-title .kr,#today-analysis .sec-title .kr
 .an-vote small{grid-column:2/-1;font-size:14px;color:var(--text-3)}
 .an-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px}
 .an-read{font-size:15px;font-weight:700;color:var(--red);font-family:var(--head)}
-@media (max-width:900px){
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
 .an-head{display:none}
 .an-row{grid-template-columns:96px minmax(0,1fr);gap:10px 12px;padding:14px}
 .an-time b{font-size:30px}
@@ -1347,7 +1347,7 @@ section[aria-labelledby="taTitle"] .sec-title .kr,#today-analysis .sec-title .kr
 }
 .top-stories .top-stories-more{align-self:flex-end;margin-top:10px;font-weight:700;font-family:var(--head)}
 @media (max-width:560px){#lcs .sec-title{font-size:30px!important;overflow-wrap:anywhere}}
-@media (max-width:700px){.sec-title{font-size:clamp(26px,8vw,38px);line-height:1.1}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.sec-title{font-size:clamp(26px,8vw,38px);line-height:1.1}}
 .art-tab-bar{display:flex;gap:8px;margin:48px 0 0;flex-wrap:wrap}
 .art-tab-bar button{height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--text-2,#cbd1df);font-size:17px;cursor:pointer}
 .art-tab-bar button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
@@ -1356,7 +1356,7 @@ section[aria-labelledby="taTitle"] .sec-title .kr,#today-analysis .sec-title .kr
 .past-games summary{cursor:pointer;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);font-size:16px;color:var(--text-2,#cbd1df);list-style:none}
 .past-games summary::-webkit-details-marker{display:none}
 .past-games[open] summary{margin-bottom:14px}
-@media (max-width:700px){.art-tab-bar{margin-top:32px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.art-tab-bar{margin-top:32px}}
 b,strong{font-family:var(--head);font-weight:700}
 h1,h2,h3,.news-lead h3,.li h2,.li h3,.mag h3,.nba-story h3,.top-stories h2{font-family:var(--display);font-weight:800;letter-spacing:0}
 
@@ -1366,7 +1366,7 @@ h1,h2,h3,.news-lead h3,.li h2,.li h3,.mag h3,.nba-story h3,.top-stories h2{font-
 
 /* Home hero game cards: swipe sideways on phones instead of a long vertical stack. */
 .tip-rail{display:contents}
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .tip-rail{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px 8px;scroll-padding-left:16px}
   .tip-rail::-webkit-scrollbar{display:none}
   .top-stories .tip-rail .ts.tip{flex:0 0 78%;min-width:0;margin:0;scroll-snap-align:start}
@@ -1374,7 +1374,7 @@ h1,h2,h3,.news-lead h3,.li h2,.li h3,.mag h3,.nba-story h3,.top-stories h2{font-
 }
 
 /* SFANDOM mobile game-thread card: centered, card-filling team logos · 2026-10-18 */
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gt>span:first-child{
     width:100%;
   }
@@ -1406,13 +1406,13 @@ a.sc-card:hover{background:rgba(255,255,255,.08);border-color:rgba(255,144,66,.4
 .sc-logo img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain}
 .sc-team b{font-size:14px;font-weight:700;line-height:1.3;color:#eef1f6;word-break:keep-all}
 .sc-hint{margin:6px 0 0;font-size:17px;font-weight:700;line-height:1.55;color:#fff}
-@media (min-width:900px){.sc-rail{margin:0;padding:2px 0 10px;scroll-padding-left:0}.sc-card{flex-basis:280px}}
+@media(min-width:900px) and (min-height:521px),(min-width:900px) and (pointer:fine),(min-width:900px) and (orientation:portrait){.sc-rail{margin:0;padding:2px 0 10px;scroll-padding-left:0}.sc-card{flex-basis:280px}}
 
 /* SFANDOM NBA card logos: one uniform box, centered, same visual size · 2026-10-20 */
 .nba-card .vsline{align-items:center}
 .nba-card .tlogo-wrap:not(.nologo){display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;min-width:56px;padding:2px;box-sizing:border-box;overflow:visible}
 .nba-card .tlogo-wrap:not(.nologo) .tlogo{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:center;margin:0}
-@media (max-width:700px){.nba-card .tlogo-wrap:not(.nologo){width:50px;height:50px;min-width:50px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.nba-card .tlogo-wrap:not(.nologo){width:50px;height:50px;min-width:50px}}
 
 /* SFANDOM typography pass · 2026-10-20
    2026-10-28 가독성 개편: 본문·라벨 = Noto Sans KR, 영문 큰 제목 = Barlow Condensed */
@@ -1438,7 +1438,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 /* 로고 이미지: 과한 대비·그림자 완화 */
 .tlogo{filter:contrast(1.04) saturate(1.06) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 .top-stories .ts.tip .vsline .tlogo{filter:contrast(1.04) saturate(1.06) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
-@media (max-width:700px){
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   body{font-size:16.5px}
   .tag,.chip,.talk,.post-meta,.li-vs,.nba-card small,.nba-card time,.tabs a,.more,.pill,.rules,.footer-in p{font-size:15px}
 }
@@ -1467,7 +1467,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 .tlogo-wrap:not(.nologo) .tlogo[src*="/teams/nba/"]{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:center;margin:0}
 
 /* Keep analysis photos compact, uncropped, and aligned with their summary. */
-@media (min-width:901px){
+@media(min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine),(min-width:901px) and (orientation:portrait){
 .an-board:has(.an-banner) .an-head{grid-template-columns:140px 72px minmax(150px,1.3fr) repeat(3,minmax(0,1fr)) 24px;gap:14px}
 .an-board:has(.an-banner) .an-head::before{content:""}
 .an-item:not([open])>.an-row:has(>.an-media){grid-template-columns:140px 72px minmax(150px,1.3fr) repeat(3,minmax(0,1fr)) 24px;gap:14px}
@@ -1475,7 +1475,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 }
 .an-row .an-banner,.an-row .an-banner.sm{display:block;width:100%;height:160px;max-width:100%;max-height:none;aspect-ratio:auto;margin:0;object-fit:contain;object-position:center;background:#16161C;border-radius:6px}
 .an-open .an-photo,.an-open .an-photo.sm{height:260px;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#16161C;border-radius:8px}
-@media (max-width:900px){
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
 .an-row>.an-media{grid-column:1;grid-row:1 / span 2;width:96px;align-self:start}
 .an-item:not([open])>.an-row:has(>.an-media)>.an-time,.an-item:not([open])>.an-row:has(>.an-media)>.an-match{grid-column:2;padding-right:22px}
 .an-row .an-banner,.an-row .an-banner.sm{height:128px}
@@ -1483,7 +1483,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 }
 
 /* Desktop schedule stays beside the video and fills the same height. */
-@media(min-width:1101px){
+@media(min-width:1101px) and (min-height:521px),(min-width:1101px) and (pointer:fine),(min-width:1101px) and (orientation:portrait){
 .hero{grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:minmax(0,1fr);height:860px;min-height:860px;overflow:hidden}
 .hero-media,.hero-shade{inset:0 440px 0 0;width:auto;height:auto}
 .hero-copy{grid-column:1;grid-row:1;max-width:760px;margin:0 32px 48px max(40px,calc((100vw - 1328px)/2));width:auto}
@@ -1502,7 +1502,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 
 /* Home: verified analysis record band under the hero (links to /analysis/). */
 
-@media(max-width:760px){.sc-hint{font-size:15px}}
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.sc-hint{font-size:15px}}
 
 /* Home fan board: sort tabs (live / today / most commented). */
 .board-tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -1539,7 +1539,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 #today-analysis .ta-item .ta-meta em{font-size:14px}
 #today-analysis .ta-arrow{font-size:26px;color:#ff4d63}
 #today-analysis .sc-hint{margin:14px 2px 0;font-size:15px;font-weight:500;color:#A7B4C7}
-@media(max-width:900px){
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   #today-analysis .ta-wrap{grid-template-columns:1fr}
   #today-analysis .ta-feat{min-height:0;padding:22px 20px}
   #today-analysis .ta-stage .tlogo-wrap,#today-analysis .ta-stage .tchip{width:84px;height:84px}
@@ -1587,7 +1587,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 /* Postseason series cards (division / LCS / World Series): larger shared logo box so round crests and wide wordmarks read at the same size. */
 .matchup.ds .row .tlogo-wrap.lg:not(.nologo){width:88px;height:88px;padding:0;display:flex;align-items:center;justify-content:center}
 .matchup.ds .row .tlogo-wrap.lg .tlogo{display:block;flex:none;object-fit:contain;object-position:center}
-@media (max-width:700px){.matchup.ds .row .tlogo-wrap.lg:not(.nologo){width:68px;height:68px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.matchup.ds .row .tlogo-wrap.lg:not(.nologo){width:68px;height:68px}}
 
 /* Home GAME THREADS (wide): 3 hot games on top (red tag), upcoming / finished split below. */
 .gtw-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -1607,11 +1607,11 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 .gtw-score{font-family:var(--head);font-size:22px;font-weight:800;white-space:nowrap}
 .gtw-score i{font-style:normal;color:var(--muted);margin:0 3px}
 .gtw-empty{color:var(--muted);font-size:14px;margin:8px 0 0}
-@media (max-width:900px){.gtw-hot{grid-template-columns:1fr}.gtw-cols{grid-template-columns:1fr}.gtw-row{grid-template-columns:96px minmax(0,1fr) auto}}
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.gtw-hot{grid-template-columns:1fr}.gtw-cols{grid-template-columns:1fr}.gtw-row{grid-template-columns:96px minmax(0,1fr) auto}}
 .gtw-hothead{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:20px;font-family:var(--head)}
 .gtw-hothead em{font-style:normal;font-weight:800;font-size:14px;color:#fff;background:var(--red);border-radius:6px;padding:3px 9px;letter-spacing:.06em}
 .gtw .gtw-card .vsline .tlogo-wrap:not(.nologo){width:64px;height:64px;flex:0 0 64px}
-@media (max-width:900px){.gtw-row{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.gtw-row small{grid-column:1/-1}.gtw .gtw-row .vsline{min-width:0}.gtw .gtw-row .vsline .tlogo-wrap:not(.nologo){width:44px;height:44px;flex-basis:44px}}
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.gtw-row{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.gtw-row small{grid-column:1/-1}.gtw .gtw-row .vsline{min-width:0}.gtw .gtw-row .vsline .tlogo-wrap:not(.nologo){width:44px;height:44px;flex-basis:44px}}
 /* GAME THREADS (wide): center the matchup inside each card/row instead of leaving it packed to the left. */
 .gtw .gtw-card{align-items:center;text-align:center;gap:10px}
 .gtw .gtw-card .vsline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;width:100%;max-width:340px;gap:14px;margin:4px 0}
@@ -1619,7 +1619,7 @@ h4,h5,.tag,.chip,.pill,.more,.talk,summary,th,.tabs a,.socials,.post-meta,.li-vs
 .gtw .gtw-row .vsline{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;justify-items:center;width:100%;max-width:300px;justify-self:center;gap:10px}
 .gtw .gtw-row .vsline .thread-vs,.gtw .gtw-card .vsline .thread-vs{min-width:0;flex:none;text-align:center}
 .gtw .gtw-row .gt-in,.gtw .gtw-score{justify-self:end}
-@media (max-width:900px){.gtw .gtw-row .vsline{grid-column:1;justify-self:start;max-width:260px}.gtw .gtw-row .gt-in,.gtw .gtw-score{grid-column:2}}
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.gtw .gtw-row .vsline{grid-column:1;justify-self:start;max-width:260px}.gtw .gtw-row .gt-in,.gtw .gtw-score{grid-column:2}}
 section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gtw-card .gt-in{align-self:center;margin:2px auto 0}
 section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{color:#fff}
 /* Analysis cards: equalize the visible ink area of both team logos (keeps --oy optical centering). */
@@ -1628,7 +1628,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 /* Home feature: KBO crest visual balance (2026-10-29) */
 #today-analysis .ta-stage .tlogo-wrap.kbo{width:132px;height:132px;min-width:132px;padding:0;display:flex;align-items:center;justify-content:center;overflow:visible;background:transparent;border:0}
 #today-analysis .ta-stage .tlogo-wrap.kbo .tlogo{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
-@media(max-width:700px){#today-analysis .ta-stage .tlogo-wrap.kbo{width:96px;height:96px;min-width:96px}#today-analysis .ta-stage{gap:18px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){#today-analysis .ta-stage .tlogo-wrap.kbo{width:96px;height:96px;min-width:96px}#today-analysis .ta-stage{gap:18px}}
 
 /* KBO optical logo adjustment: Samsung and KIA (2026-10-29) */
 #today-analysis .ta-stage .tlogo-wrap.kbo .tlogo[alt^="KIA"]{transform:translateY(0) scale(1.10);transform-origin:center}
@@ -1641,7 +1641,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 #today-analysis .ta-side b{font-family:var(--head);font-weight:800;font-size:15px;letter-spacing:.04em;color:#cbd1df;text-align:center}
 #today-analysis .ta-side em{font-style:normal;font-family:var(--head);font-weight:800;font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff;white-space:nowrap}
 #today-analysis .ta-side em.ph{visibility:hidden}
-@media(max-width:900px){#today-analysis .ta-stage{gap:20px}#today-analysis .ta-stage i{margin-top:-22px}#today-analysis .ta-side b{font-size:13px}}
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){#today-analysis .ta-stage{gap:20px}#today-analysis .ta-stage i{margin-top:-22px}#today-analysis .ta-side b{font-size:13px}}
 #today-analysis .ta-stage .tlogo-wrap.kbo{padding:3px}
 
 
@@ -1649,8 +1649,8 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 .mc-stage.in-article .mc-team .tlogo-wrap.lg.sc:not(.nologo){width:120px;height:120px}
 #today-analysis .ta-stage .tlogo-wrap.sc{width:128px;height:128px;border-radius:0}
 #today-analysis .ta-pair .tlogo-wrap.sc{width:92px;height:92px;padding:1px;border-radius:0}
-@media(max-width:900px){#today-analysis .ta-pair .tlogo-wrap.sc{width:76px;height:76px}}
-@media(max-width:700px){
+@media(max-width:900px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){#today-analysis .ta-pair .tlogo-wrap.sc{width:76px;height:76px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .mc-stage.in-article .mc-team .tlogo-wrap.lg.sc:not(.nologo){width:88px;height:88px}
   #today-analysis .ta-stage .tlogo-wrap.sc{width:96px;height:96px}
   #today-analysis .ta-pair .tlogo-wrap.sc{width:68px;height:68px}
@@ -1664,8 +1664,8 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 
 /* 2026-11-07 홈 첫 화면 문구만 귀여운 글꼴(Jua)로 · 다른 구역은 그대로 */
 .hero h1,.hero-badge b,.hero p,.hero .pill{font-family:'Single Day','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;letter-spacing:0}
-@media (min-width:761px){.hero h1{font-size:64px;line-height:1.2}.hero p{font-size:20px;line-height:1.6}.hero .pill{font-size:17px}}
-@media (max-width:760px){.hero h1{font-size:34px;line-height:1.25}}
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.hero h1{font-size:64px;line-height:1.2}.hero p{font-size:20px;line-height:1.6}.hero .pill{font-size:17px}}
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.hero h1{font-size:34px;line-height:1.25}}
 
 /* 2026-11-07 홈 첫 화면 '놀러와 함께 놀아보자' 세 단어 */
 .hero .hero-play{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0;max-width:none}
@@ -1675,11 +1675,11 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 .hero .hero-play span:nth-child(3){background:rgba(11,11,15,.55);color:#fff;border:2px solid #fff;padding:8px 18px 9px;transform:rotate(-1deg)}
 @media (prefers-reduced-motion:no-preference){.hero .hero-play span{animation:heroBob 3.2s ease-in-out infinite}.hero .hero-play span:nth-child(2){animation-delay:.4s}.hero .hero-play span:nth-child(3){animation-delay:.8s}}
 @keyframes heroBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@media (max-width:760px){.hero .hero-play{gap:8px}.hero .hero-play span{font-size:19px;padding:8px 14px 9px}.hero .hero-play span:nth-child(3){padding:6px 12px 7px}}
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.hero .hero-play{gap:8px}.hero .hero-play span{font-size:19px;padding:8px 14px 9px}.hero .hero-play span:nth-child(3){padding:6px 12px 7px}}
 
 
 /* Review page: five stat tiles (incl. rate) on one row on desktop. */
-@media (min-width:761px){.stats.rv5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.stats.rv5{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 /* ── 포스터형 분석 글 (front matter `poster`가 있는 글만) 2026-11-10 ── */
 .poster-hero{position:relative;overflow:hidden;border-radius:12px;margin-bottom:26px;padding:30px 28px 22px;color:#fff;background:linear-gradient(105deg,transparent 49.4%,#F2B705 49.4% 50.6%,transparent 50.6%),linear-gradient(105deg,var(--bl) 0 50%,var(--br) 50% 100%)}
@@ -1746,7 +1746,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 .pb-mv-row p{margin:0;font-size:16px;line-height:1.55}
 .pb-mv-edge{margin:0;padding:14px 16px;background:rgba(242,183,5,.1);font-size:16px;line-height:1.6}
 .pb-mv-edge small{display:block;font-family:var(--display);font-weight:800;letter-spacing:.14em;font-size:13px;color:#F6D777;margin-bottom:4px}
-@media (max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .poster-hero{padding:22px 16px 16px}
   .pt-name{font-size:19px;letter-spacing:0}.pt-big{font-size:84px}.poster-vs{font-size:18px;padding:3px 9px}.poster-kick{font-size:16px}
   .pb-forms,.pb-stakes{grid-template-columns:1fr}
@@ -1763,7 +1763,7 @@ section[aria-labelledby="fanTitle"] .fan-grid>.fan-side:last-child .gtw .gt-in{c
 
 /* 2026-11-15 모바일 가로 넘침 수정: 분석 글의 넓은 표(min-width 560px)가 글 칸을 밀어내 글자가 잘리던 문제. 표는 자기 칸 안에서만 가로 스크롤한다. */
 .article-grid>*{min-width:0}
-@media(max-width:700px){.pt-name{font-size:clamp(10px,3.3vw,19px);overflow-wrap:normal;word-break:keep-all}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.pt-name{font-size:clamp(10px,3.3vw,19px);overflow-wrap:normal;word-break:keep-all}}
 
 /* 분석 방향은 눌러야 보인다 (2026-11-21) */
 .verdict-reveal summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
@@ -1782,14 +1782,14 @@ h1,h2,h3,h4,b,strong{font-weight:400}
 .prose ul li{margin:0 0 .55em;line-height:1.7}
 
 /* Home analysis big card: keep logos, VS, time chip and headline together so the logos do not float apart from the title (2026-11-28). Desktop only; the mobile card already uses min-height:0. */
-@media(min-width:901px){
+@media(min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine),(min-width:901px) and (orientation:portrait){
   #today-analysis .ta-feat{justify-content:center}
   #today-analysis .ta-stage{flex:0 0 auto}
 }
 
 /* Mobile home: short light screen — video, magazine, analysis, talk (2026-12-08). */
 .m-home,.m-foot{display:none}
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
 main:has(>.m-home){background:#f4f4f1;color:#111216;display:block;word-break:keep-all}
 main:has(>.m-home)>:not(.hero):not(.m-mag):not(.m-home){display:none!important}
 main>.hero{display:block!important;position:relative;height:150px!important;min-height:0!important;overflow:hidden}
@@ -1846,7 +1846,7 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
 /* 정리 글: 접는 점수표와 한 화면 순위표 */
 .pb-fold{margin:10px 0}.pb-fold summary{cursor:pointer;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700}
 .pb-fold summary::after{content:' ▾';color:var(--muted)}.pb-fold[open] summary::after{content:' ▴'}.pb-fold[open] summary{margin-bottom:10px}
-@media(max-width:700px){.pb-table.slim table{min-width:0}.pb-table.slim th:nth-child(n+3):nth-child(-n+6),.pb-table.slim td:nth-child(n+3):nth-child(-n+6){display:none}.pb-table.slim td{padding:9px 5px;font-size:14px}.pb-table.slim td.pts{font-size:20px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.pb-table.slim table{min-width:0}.pb-table.slim th:nth-child(n+3):nth-child(-n+6),.pb-table.slim td:nth-child(n+3):nth-child(-n+6){display:none}.pb-table.slim td{padding:9px 5px;font-size:14px}.pb-table.slim td.pts{font-size:20px}}
 
 /* 경기 구간 제목을 로고 대진으로 */
 .prose h2.duel{margin:44px 0 18px;padding:18px 10px;border:1px solid #333a55;border-left:1px solid #333a55;border-radius:14px;background:rgba(255,255,255,.04);scroll-margin-top:96px;letter-spacing:0;text-transform:none}
@@ -1860,13 +1860,13 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
 .duel-mid{display:flex;flex-direction:column;align-items:center;gap:8px}
 .duel-mid em{font-style:normal;font-size:12px;font-weight:800;line-height:1.5;color:#fff;background:#cc102e;border-radius:999px;padding:1px 10px}
 .duel-mid i{font-style:normal;font-size:18px;font-weight:800;color:#cc102e}
-@media (max-width:700px){.prose .duel-team .tlogo-wrap.lg.sc{width:80px;height:80px;min-width:80px}.duel-team b{font-size:14px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.prose .duel-team .tlogo-wrap.lg.sc{width:80px;height:80px;min-width:80px}.duel-team b{font-size:14px}}
 .article-head h1.logo-head{margin:18px 0;max-width:780px;letter-spacing:0;text-transform:none}
 .article-head .duel-team .tlogo-wrap.lg.sc{display:flex;align-items:center;justify-content:center;width:128px;height:128px;min-width:128px;background:none;box-shadow:none}
-@media (max-width:700px){.article-head .duel-team .tlogo-wrap.lg.sc{width:92px;height:92px;min-width:92px}}
+@media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.article-head .duel-team .tlogo-wrap.lg.sc{width:92px;height:92px;min-width:92px}}
 
 /* SFANDOM mobile home · 초록이 · 2026-12-14 */
-@media screen and (max-width:760px){
+@media screen and (max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
  body:has(main>.m-home){--mint-ink:#053c31;--mint-link:#00694e;background:#f6fdfa;color-scheme:light}
  body:has(main>.m-home) .site-header{background:#053c31;color:var(--mint-ink);border-color:#d7eee5}
  body:has(main>.m-home) .header-in{flex-wrap:wrap;height:auto;padding:6px 0 0;gap:5px;width:94%}
@@ -1919,7 +1919,7 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
 /* 뉴스 목록 카드: 사진 옆 두 줄 요약 */
 .li h2.li-brief{font-size:19px;line-height:1.5;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 8px}
 /* 폰 뉴스 페이지 하단: 로고·회사 이름·개인정보처리방침 링크만 */
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
 body:has(#main[data-mint="/news/"]) .site-footer{padding:28px 0 96px}
 body:has(#main[data-mint="/news/"]) .site-footer .footer-in,body:has(#main[data-mint="/news/"]) .site-footer .copy,body:has(#main[data-mint="/news/"]) .m-foot .m-ask,body:has(#main[data-mint="/news/"]) .m-foot p{display:none!important}
 body:has(#main[data-mint="/news/"]) .m-foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
@@ -1929,21 +1929,21 @@ body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5
 .news-tomorrow{margin-top:28px}
 .news-tomorrow .mint-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .news-tomorrow .mint-rail a.tip{flex:0 0 82%;min-width:240px;scroll-snap-align:start}
-@media(min-width:761px){.news-tomorrow .mint-rail a.tip{flex:0 0 320px}}
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.news-tomorrow .mint-rail a.tip{flex:0 0 320px}}
 /* 뉴스 맨 아래: 코비 추모특집(사진 옆으로 넘기기) */
 .news-kobe{margin-top:28px}
 .news-kobe .kb-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .news-kobe .kb-slide{flex:0 0 88%;margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:16/9}
 .news-kobe .kb-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .news-kobe .kb-credit{margin:8px 2px 0;font-size:12px;color:#4c5f58}
-@media(min-width:761px){.news-kobe .kb-slide{flex:0 0 520px}}
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.news-kobe .kb-slide{flex:0 0 520px}}
 .news-kobe .kb-copy{margin:-4px 2px 12px;font-size:20px;font-weight:700;color:#0b6b4a}
 .news-kobe .kb-text{margin:-2px 2px 14px}
 .news-kobe .kb-ko{margin:0 0 10px;font-size:16px;line-height:1.6;font-weight:700;color:#0b3d2e}
 .news-kobe .kb-en{margin:0;font-size:15px;line-height:1.65;color:#2f4a40}
 .news-nadal .kb-slide.nd-slide{flex:0 0 66%;aspect-ratio:4/5}
 .news-nadal .kb-slide.nd-slide img{object-position:center 18%}
-@media(min-width:761px){.news-nadal .kb-slide.nd-slide{flex:0 0 340px}}
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.news-nadal .kb-slide.nd-slide{flex:0 0 340px}}
 .news-ohtani .kb-slide.od-slide{flex:0 0 72%;aspect-ratio:5/6}
 .news-ohtani .kb-slide.od-slide img{object-position:center 30%}
-@media(min-width:761px){.news-ohtani .kb-slide.od-slide{flex:0 0 360px}}
+@media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.news-ohtani .kb-slide.od-slide{flex:0 0 360px}}

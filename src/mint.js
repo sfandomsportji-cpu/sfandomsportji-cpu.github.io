@@ -1,6 +1,6 @@
 // Mobile enhancements use the generated article, schedule and discussion links.
 (() => {
-  const media = matchMedia('(max-width:760px)');
+  const media = matchMedia('(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)');
   const root = document.querySelector('main[data-mint]');
   if (!root) return;
   const path = root.dataset.mint;

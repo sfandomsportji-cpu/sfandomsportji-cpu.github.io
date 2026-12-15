@@ -58,7 +58,7 @@ body:has(.sf-about) .page-head p.lede{margin:18px auto 0;max-width:850px;font-si
 .about-ending p{font-size:20px;color:#cfd3df;line-height:1.8}
 .about-join{display:inline-flex;gap:22px;align-items:center;justify-content:center;margin-top:30px;padding:16px 25px;border-radius:999px;background:#c8102e;border:1px solid #e7647f;font-size:18px;font-weight:700;color:white;font-family:var(--head)}
 .about-join:hover,.about-join:focus-visible{background:#e33f61;color:white}
-@media(max-width:1040px){
+@media(max-width:1040px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .about-mission{padding:72px 28px 35px}
   .about-journey{gap:10px}
   .about-journey>div{padding:20px}
@@ -68,7 +68,7 @@ body:has(.sf-about) .page-head p.lede{margin:18px auto 0;max-width:850px;font-si
   .about-principle{grid-column:span 3}
   .about-principle:last-child{grid-column:1/-1}
 }
-@media(max-width:760px){
+@media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   body:has(.sf-about) .page-head{padding:30px 16px 18px}
   body:has(.sf-about) .page-head h1{font-size:55px}
   body:has(.sf-about) .page-head p.lede{font-size:15.5px;line-height:1.75;margin-top:13px}

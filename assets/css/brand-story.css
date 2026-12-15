@@ -13,10 +13,10 @@
 .sf-identity__symbol{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#2c242d;color:#fe8790;font-size:19px;font-weight:700;flex:none;font-family:var(--head)}
 .sf-identity__value strong{display:block;font-size:15px}
 .sf-identity__value p{margin:5px 0 0;color:#aaaab5;font-size:14px;line-height:1.5}
-@media(max-width:800px){.sf-identity{padding:35px 0}.sf-identity__grid{grid-template-columns:minmax(0,1fr);gap:29px}.sf-identity__intro h2{font-size:27px}.sf-identity__intro p{font-size:14px}.sf-identity__value{min-height:72px;padding:14px 16px}}
+@media(max-width:800px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.sf-identity{padding:35px 0}.sf-identity__grid{grid-template-columns:minmax(0,1fr);gap:29px}.sf-identity__intro h2{font-size:27px}.sf-identity__intro p{font-size:14px}.sf-identity__value{min-height:72px;padding:14px 16px}}
 
 /* SFANDOM brand promise readability · 2026-10-13 */
-@media (min-width:801px){
+@media(min-width:801px) and (min-height:521px),(min-width:801px) and (pointer:fine),(min-width:801px) and (orientation:portrait){
   .sf-identity__eyebrow{font-size:14px}
   .sf-identity__intro h2{font-size:clamp(38px,2.6vw,44px)}
   .sf-identity__intro p{font-size:17px;line-height:1.8;max-width:680px}
@@ -28,7 +28,7 @@
 
 
 /* SFANDOM brand identity editorial polish · 2026-10-13 */
-@media (min-width:801px) {
+@media(min-width:801px) and (min-height:521px),(min-width:801px) and (pointer:fine),(min-width:801px) and (orientation:portrait){
   .sf-identity{position:relative;isolation:isolate;overflow:hidden;padding:70px 0 76px;border-top:2px solid #a83a50;background:radial-gradient(ellipse at 8% 25%,rgba(171,35,69,.17),transparent 43%),radial-gradient(ellipse at 90% 80%,rgba(73,63,109,.14),transparent 45%),#0d0e14}
   .sf-identity::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(112deg,transparent 0 110px,rgba(255,255,255,.013) 110px 111px)}
   .sf-identity__grid{gap:clamp(38px,4vw,85px);align-items:center}
@@ -44,7 +44,7 @@
   body .sf-identity__value strong{font-size:22px;letter-spacing:.01em;color:#f7f7fa}
   body .sf-identity__value p{font-size:17px;line-height:1.6;color:#cfd2df;max-width:500px;margin-top:7px}
 }
-@media (max-width:800px){
+@media(max-width:800px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .sf-identity{padding:42px 0 48px}
   body .sf-identity__intro h2{font-size:clamp(29px,7vw,39px);line-height:1.35}
   body .sf-identity__intro p{font-size:16px;line-height:1.75}

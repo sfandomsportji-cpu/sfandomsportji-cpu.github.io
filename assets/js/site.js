@@ -138,7 +138,7 @@
     heroVideo.addEventListener('stalled', dim);
     heroVideo.addEventListener('playing', undim);
 
-    const mobileHero = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+    const mobileHero = window.matchMedia && window.matchMedia('(max-width: 760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)').matches;
     if (!heroVideo.getAttribute('src')) heroVideo.src = mobileHero ? '/assets/main-background-m.mp4?v=20261215' : heroVideo.dataset.src;
     heroVideo.preload = 'auto';
     heroVideo.volume = 0.65;
