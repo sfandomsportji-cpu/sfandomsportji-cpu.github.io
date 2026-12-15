@@ -2333,7 +2333,13 @@ def news_kobe() -> str:
         f'width="1280" height="{720 if n != "kobe-point" else 696}" loading="lazy" decoding="async"></figure>'
         for n, a in pics)
     return ('<section class="news-kobe"><h2 class="mint-title">KOBE BRYANT TRIBUTE</h2>'
-            '<p class="kb-copy">A Legend We Miss</p>'
+            '<div class="kb-text"><p class="kb-ko">다섯 번의 우승, 20시즌, 평생 한 팀의 전설이에요.<br>'
+            '81점과 60점, 영원히 걸린 8번과 24번을 기억해요.</p>'
+            '<p class="kb-en">Five championships. Twenty seasons. One franchise.<br>'
+            '81 points in 2006, still second-most in NBA history.<br>'
+            'Sixty in his final game, and it felt like a beginning.<br>'
+            'Two numbers, 8 and 24, hang forever in the rafters.<br>'
+            'Gone too soon, never forgotten. Mamba forever.</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
             '<p class="kb-credit">PHOTO · SFANDOM 제공</p></section>')
 
