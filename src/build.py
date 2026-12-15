@@ -2030,7 +2030,7 @@ def build_lists():
     news_tabs = tabs([('전체 뉴스', '/news/'), ('모닝 에디션', '/news/morning/')], '/news/')
     write('/news/', layout('NEWS · 스포츠 뉴스', page_head('NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span>',
           '공식 기록으로 확인한 경기 소식. 모든 뉴스는 팬 보드 토론으로 이어집니다.', [('NEWS', '')], news_tabs)
-          + two_col(item_list(news, empty_note=True)),
+          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba()),
           path='/news/', description='NBA 새 시즌과 MLB 포스트시즌 소식을 공식 기록을 바탕으로 정리했어요.', active='/news/',
           ld=[breadcrumb_ld([('NEWS', '/news/')])]))
 
@@ -2320,6 +2320,25 @@ def nba_cards(games: list, preseason_anchors: bool = False) -> str:
                 f'<b class="vsline">{badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba")}<i class="match-separator">VS</i>{badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba")}</b>'
                 f'<time>{esc(g["kst"])}</time>{tag}</div>')
     return out
+
+
+def news_tomorrow_nba() -> str:
+    """뉴스 페이지: 한국시간 내일 NBA 경기를 옆으로 넘겨 보는 카드로 보여 줍니다(경기가 없으면 구간을 숨깁니다)."""
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+    day = (now + dt.timedelta(days=1)).date()
+    abbr = {"NY": "NYK", "GS": "GSW", "NO": "NOP", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
+    games = sorted((x for x in game_snapshot().get("leagues", {}).get("NBA", {}).get("games", [])
+                    if game_clock(x.get("start_kst", "")) and game_clock(x["start_kst"]).astimezone(now.tzinfo).date() == day
+                    and x.get("status") in ("scheduled", "live")), key=lambda x: x["start_kst"])
+    cards = []
+    for x in games:
+        when = game_clock(x["start_kst"]).astimezone(now.tzinfo)
+        cards.append(nba_home_story({"away": abbr.get(x["away"], x["away"]), "home": abbr.get(x["home"], x["home"]),
+                                     "day": "REGULAR SEASON", "kst": when.strftime("%m.%d") + f' ({"월화수목금토일"[when.weekday()]}) ' + when.strftime("%H:%M"),
+                                     "result": "", "tag": "", "tv": "", "source_live_snapshot": True}))
+    if not cards:
+        return ''
+    return f'<section class="news-tomorrow"><h2 class="mint-title">TOMORROW\'S NBA GAMES</h2><div class="mint-rail">{"".join(cards)}</div></section>'
 
 
 def nba_home_story(g: dict) -> str:

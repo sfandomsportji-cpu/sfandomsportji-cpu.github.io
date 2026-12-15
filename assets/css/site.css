@@ -1925,3 +1925,8 @@ body:has(#main[data-mint="/news/"]) .site-footer .footer-in,body:has(#main[data-
 body:has(#main[data-mint="/news/"]) .m-foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5f58}
 }
+/* 뉴스: 내일 NBA 경기 카드는 옆으로 넘겨 보기 */
+.news-tomorrow{margin-top:28px}
+.news-tomorrow .mint-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.news-tomorrow .mint-rail a.tip{flex:0 0 82%;min-width:240px;scroll-snap-align:start}
+@media(min-width:761px){.news-tomorrow .mint-rail a.tip{flex:0 0 320px}}
