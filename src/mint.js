@@ -77,7 +77,7 @@
     list.before(label,msg);
     const groups=['전체','농구','야구','축구','배드민턴','배구'];
     const match=[/./,/농구|NBA|KBL/i,/야구|KBO|MLB|NPB/i,/축구|SOCCER|EPL|UEFA/i,/배드민턴|BWF/i,/배구|KOVO/i];
-    if(path==='/news/'){msg.classList.add('mint-hide');return}
+    if(path==='/news/'){msg.classList.add('mint-hide');cards[0]?.classList.add('mint-top');return}
     filter(list.parentElement,groups,i=>{
       let count=0;
       cards.forEach(a=>{

@@ -153,3 +153,10 @@ body .search-bar{color:var(--text);background:white}
  #main .mag2 .m2-hero :is(h1,.m2-top,.m2-top span){color:#fff!important;text-shadow:0 2px 6px #000}
  #main .mag2 .m2-hero h1 em{color:#fff!important;background:#92132a!important}
 }
+#main .li.mint-top{display:block;padding:0 0 18px;overflow:hidden;border-radius:20px}
+#main .li.mint-top .thumb{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:0}
+#main .li.mint-top .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+#main .li.mint-top>div:last-child{padding:16px 18px 0}
+#main .li.mint-top .tag{font-size:13px;letter-spacing:.08em}
+#main .li.mint-top h2.li-brief{font:800 27px/1.25 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;margin:10px 0 12px;word-break:keep-all;color:var(--text)}
+#main .li.mint-top .foot{font-size:14px}
