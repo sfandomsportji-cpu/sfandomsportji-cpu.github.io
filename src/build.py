@@ -2030,7 +2030,7 @@ def build_lists():
     news_tabs = tabs([('전체 뉴스', '/news/'), ('모닝 에디션', '/news/morning/')], '/news/')
     write('/news/', layout('NEWS · 스포츠 뉴스', page_head('NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span>',
           '공식 기록으로 확인한 경기 소식. 모든 뉴스는 팬 보드 토론으로 이어집니다.', [('NEWS', '')], news_tabs)
-          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba() + news_kobe() + news_nadal() + news_ohtani()),
+          + two_col(item_list(news, empty_note=True) + news_tomorrow_nba() + news_kobe() + news_nadal() + news_ohtani() + news_cricket()),
           path='/news/', description='NBA 새 시즌과 MLB 포스트시즌 소식을 공식 기록을 바탕으로 정리했어요.', active='/news/',
           ld=[breadcrumb_ld([('NEWS', '/news/')])]))
 
@@ -2379,6 +2379,34 @@ def news_ohtani() -> str:
             '<p class="kb-en">They said you had to choose. Shohei chose both. '
             'He steps onto the mound and into the batter\'s box with the same quiet smile, '
             'and somehow the impossible starts to look ordinary. Keep going, Shohei.</p></div>'
+            f'<div class="mint-rail kb-rail">{slides}</div>'
+            '</section>')
+
+
+def news_cricket() -> str:
+    """뉴스 맨 아래 크리켓 월드컵 2027 특집: 각국 스타 사진을 옆으로 넘겨 보는 띠."""
+    from PIL import Image as _Im
+    pics = [("kohli", "비라트 코흘리", "인도", "타자", "35% 20%"),
+            ("mitchell", "대릴 미첼", "뉴질랜드", "타자", "30% 30%"),
+            ("rashid", "라시드 칸", "아프가니스탄", "스핀 투수", "50% 25%"),
+            ("archer", "조프라 아처", "잉글랜드", "빠른 공 투수", "55% 30%"),
+            ("maharaj", "케샤브 마하라지", "남아공", "왼손 스핀 투수", "50% 25%"),
+            ("raza", "시칸데르 라자", "짐바브웨", "올라운더", "44% 25%"),
+            ("asalanka", "샤리스 아사랑카", "스리랑카", "타자 · 주장", "25% 30%"),
+            ("shaheen", "샤힌 아프리디", "파키스탄", "왼손 빠른 공 투수 · 주장", "50% 30%"),
+            ("miraz", "메히디 하산 미라즈", "방글라데시", "올라운더", "50% 15%")]
+    slides = ""
+    for n, name, nation, role, pos in pics:
+        w, h = _Im.open(ROOT / "assets" / "editorial" / f"cricket-{n}.jpg").size
+        slides += (f'<figure class="kb-slide ck-slide"><img src="/assets/editorial/cricket-{n}.jpg?v=20261216" '
+                   f'alt="{name}({nation})" width="{w}" height="{h}" style="object-position:{pos}" '
+                   f'loading="lazy" decoding="async"><figcaption><b>{name}</b><span>{nation} · {role}</span></figcaption></figure>')
+    return ('<section class="news-kobe news-cricket"><h2 class="mint-title">ODI WORLD CUP 2027</h2>'
+            '<div class="kb-text"><p class="kb-ko">2003년 이후 아프리카에 열리는 크리켓 월드컵<br>'
+            '당신이 응원하는 스타는 누구인가요?</p>'
+            '<p class="kb-en">The Cricket World Cup returns to Africa for the first time since 2003. '
+            'Fourteen teams, three host nations, one trophy. It opens on October 2 and ends with the final on November 21. '
+            'Before the first ball is bowled, who will you be cheering for?</p></div>'
             f'<div class="mint-rail kb-rail">{slides}</div>'
             '</section>')
 
