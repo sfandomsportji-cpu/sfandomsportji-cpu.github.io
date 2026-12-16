@@ -123,7 +123,7 @@
         if(v&&t)t.textContent=t.textContent.replace('MAGAZINE','VOL.'+v.padStart(2,'0'));
       });
     }
-    if(path==='/news/'||path==='/news/morning/'){hide(head);news(list);if(path==='/news/')q('.news-ohtani')?.after(feature())}
+    if(path==='/news/'||path==='/news/morning/'){hide(head);news(list)}
     else if(path.startsWith('/news/'))saveArticle();
     if(path==='/nba/') {
       const wrap=q('section#preseason')?.parentElement;
