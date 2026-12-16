@@ -1953,3 +1953,5 @@ body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5
 .news-cricket .ck-slide figcaption b{font-size:17px;line-height:1.25;font-weight:800}
 .news-cricket .ck-slide figcaption span{font-size:13px;line-height:1.35;opacity:.9}
 @media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.news-cricket .kb-slide.ck-slide{flex:0 0 340px}}
+
+.hero-video.lp-off{display:none!important}

@@ -1734,7 +1734,7 @@ def build_home():
         media = '<div class="hero-art" aria-hidden="true"></div>' + (f'<video class="hero-video" muted autoplay loop playsinline preload="auto"{poster} aria-label="{esc(v.get("label", ""))}"'
                        f' data-src="{esc(v.get("src", ""))}"></video>'
                        '<script>(function(){var v=document.currentScript.previousElementSibling;'
-                       'if(!v||v.getAttribute("src")||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;'
+                       'if(!v||v.getAttribute("src")||matchMedia("screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;'
                        'v.src=matchMedia("(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches?"/assets/main-background-m.mp4?v=20261215":v.dataset.src;})();</script>')
     else:
         media = art

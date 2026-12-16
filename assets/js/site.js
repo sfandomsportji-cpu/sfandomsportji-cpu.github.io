@@ -118,6 +118,29 @@
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = navigator.connection && navigator.connection.saveData;
 
+  /* 폰을 가로로 돌리면 일부 브라우저가 재생 중인 영상을 전체화면(검정 화면)으로 키운다.
+     가로 폰에서는 배경 영상을 멈추고 숨겨 이를 막는다. 세로로 돌아오면 다시 재생한다. */
+  const landscapePhone = window.matchMedia('screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)');
+  if (heroVideo) {
+    heroVideo.setAttribute('controlslist', 'nofullscreen noremoteplayback nodownload');
+    heroVideo.disablePictureInPicture = true;
+    const syncLandscape = () => {
+      if (landscapePhone.matches) {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        heroVideo.pause();
+        heroVideo.classList.add('lp-off');
+      } else {
+        heroVideo.classList.remove('lp-off');
+        if (heroVideo.getAttribute('src')) heroVideo.play().catch(() => {});
+        else if (heroVideo.dataset.src) {
+          heroVideo.src = window.matchMedia('(max-width: 760px)').matches ? '/assets/main-background-m.mp4?v=20261215' : heroVideo.dataset.src;
+        }
+      }
+    };
+    (landscapePhone.addEventListener ? landscapePhone.addEventListener('change', syncLandscape) : landscapePhone.addListener(syncLandscape));
+    if (landscapePhone.matches) syncLandscape();
+  }
+
   if (heroVideo && heroVideo.dataset.src && !reduce && !saveData) {
     heroVideo.addEventListener('playing', () => {
       heroVideo.classList.add('on');
@@ -139,7 +162,7 @@
     heroVideo.addEventListener('playing', undim);
 
     const mobileHero = window.matchMedia && window.matchMedia('(max-width: 760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)').matches;
-    if (!heroVideo.getAttribute('src')) heroVideo.src = mobileHero ? '/assets/main-background-m.mp4?v=20261215' : heroVideo.dataset.src;
+    if (!heroVideo.getAttribute('src') && !landscapePhone.matches) heroVideo.src = mobileHero ? '/assets/main-background-m.mp4?v=20261215' : heroVideo.dataset.src;
     heroVideo.preload = 'auto';
     heroVideo.volume = 0.65;
 
