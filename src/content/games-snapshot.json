@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-18T02:20+09:00",
+  "updated_at": "2026-12-18T05:33+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-18T02:20+09:00",
+      "checked_at": "2026-12-18T05:33+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-18T02:20+09:00",
+      "checked_at": "2026-12-18T05:33+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -432,7 +432,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-18T02:20+09:00",
+      "checked_at": "2026-12-18T05:33+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -478,7 +478,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-18T02:20+09:00",
+      "checked_at": "2026-12-18T05:33+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -858,6 +858,19 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892969/sharks-canucks"
+        },
+        {
+          "id": "NHL-401891811",
+          "league": "NHL",
+          "start_kst": "2026-12-20T22:00+09:00",
+          "away": "CHI",
+          "home": "OTT",
+          "away_name": "Chicago Blackhawks",
+          "home_name": "Ottawa Senators",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401891811/blackhawks-senators"
         }
       ]
     }
