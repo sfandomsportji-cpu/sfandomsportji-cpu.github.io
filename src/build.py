@@ -1769,6 +1769,13 @@ def build_home():
     lead_label = 'LEAD'
 
     nl = ''.join(f'<a class="nl" href="{a.url}">{home_news_thumb(a)}<span class="t"><span class="tag">{esc(a.league)} · {a.date_dot}</span><strong>{esc(a.headline)}</strong></span><span class="talk">{talk_icon()}토론</span></a>' for a in rest)
+    # 오늘 뉴스가 모자라 오른쪽 목록이 비면(2026-12-18 사용자 지적) 오늘 이후 경기 분석 글로 채운다. 뉴스가 4건 이상 있으면 쓰이지 않는다.
+    if lead and len(rest) < 4:
+        _used = {a.file for a in rest} | {lead.file}
+        _ana = sorted([a for a in ARTICLES if a.kind == 'analysis' and getattr(a, 'away', '') and getattr(a, 'home', '')
+                       and a.date >= today_kst and not getattr(a, 'hide_home', False) and a.file not in _used],
+                      key=lambda a: (a.date, getattr(a, 'priority', 0)), reverse=True)[:4 - len(rest)]
+        nl += ''.join(f'<a class="nl" href="{a.url}"><span class="t"><span class="tag">ANALYSIS · {esc(a.league)} · {esc(getattr(a, "kst", "") or a.date_dot)}{" KST" if getattr(a, "kst", "") else ""}</span><strong>{esc(a.headline)}</strong></span><span class="talk">{talk_icon()}토론</span></a>' for a in _ana)
     lcs_cards = ''.join(lcs_card(d) for d in PS.get('lcs', []))
     lcs_html = f'''<section class="wrap sec" id="lcs" aria-labelledby="dsTitle">
   <div class="sec-head"><h2 class="sec-title" id="dsTitle">MLB <span class="outline">POSTSEASON</span> <span class="kr">챔피언십시리즈</span></h2><a class="more" href="/special/postseason-2026/">대진표 · 전체 일정 →</a></div>
