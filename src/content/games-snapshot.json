@@ -1,44 +1,18 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-17T18:45+09:00",
+  "updated_at": "2026-12-18T01:04+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-17T18:45+09:00",
+      "checked_at": "2026-12-18T01:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-17T18:45+09:00",
+      "checked_at": "2026-12-18T01:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NBA-401910115",
-          "league": "NBA",
-          "start_kst": "2026-12-16T10:00+09:00",
-          "away": "SA",
-          "home": "CLE",
-          "away_name": "San Antonio Spurs",
-          "home_name": "Cleveland Cavaliers",
-          "status": "final",
-          "away_score": 117,
-          "home_score": 113,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers"
-        },
-        {
-          "id": "NBA-401910116",
-          "league": "NBA",
-          "start_kst": "2026-12-16T13:00+09:00",
-          "away": "DEN",
-          "home": "POR",
-          "away_name": "Denver Nuggets",
-          "home_name": "Portland Trail Blazers",
-          "status": "final",
-          "away_score": 120,
-          "home_score": 111,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910116/nuggets-trail-blazers"
-        },
         {
           "id": "NBA-401910117",
           "league": "NBA",
@@ -458,7 +432,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-17T18:45+09:00",
+      "checked_at": "2026-12-18T01:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -504,153 +478,10 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-17T18:45+09:00",
+      "checked_at": "2026-12-18T01:04+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NHL-401892931",
-          "league": "NHL",
-          "start_kst": "2026-12-16T09:00+09:00",
-          "away": "FLA",
-          "home": "BOS",
-          "away_name": "Florida Panthers",
-          "home_name": "Boston Bruins",
-          "status": "final",
-          "away_score": 3,
-          "home_score": 4,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892931/panthers-bruins"
-        },
-        {
-          "id": "NHL-401892932",
-          "league": "NHL",
-          "start_kst": "2026-12-16T09:00+09:00",
-          "away": "CGY",
-          "home": "BUF",
-          "away_name": "Calgary Flames",
-          "home_name": "Buffalo Sabres",
-          "status": "final",
-          "away_score": 3,
-          "home_score": 4,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892932/flames-sabres"
-        },
-        {
-          "id": "NHL-401892934",
-          "league": "NHL",
-          "start_kst": "2026-12-16T09:00+09:00",
-          "away": "NYR",
-          "home": "NJ",
-          "away_name": "New York Rangers",
-          "home_name": "New Jersey Devils",
-          "status": "final",
-          "away_score": 3,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892934/rangers-devils"
-        },
-        {
-          "id": "NHL-401892935",
-          "league": "NHL",
-          "start_kst": "2026-12-16T09:00+09:00",
-          "away": "TB",
-          "home": "PIT",
-          "away_name": "Tampa Bay Lightning",
-          "home_name": "Pittsburgh Penguins",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 6,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892935/lightning-penguins"
-        },
-        {
-          "id": "NHL-401892936",
-          "league": "NHL",
-          "start_kst": "2026-12-16T09:00+09:00",
-          "away": "CAR",
-          "home": "CBJ",
-          "away_name": "Carolina Hurricanes",
-          "home_name": "Columbus Blue Jackets",
-          "status": "final",
-          "away_score": 8,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892936/hurricanes-blue-jackets"
-        },
-        {
-          "id": "NHL-401892933",
-          "league": "NHL",
-          "start_kst": "2026-12-16T09:30+09:00",
-          "away": "LA",
-          "home": "DET",
-          "away_name": "Los Angeles Kings",
-          "home_name": "Detroit Red Wings",
-          "status": "final",
-          "away_score": 0,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892933/kings-red-wings"
-        },
-        {
-          "id": "NHL-401892937",
-          "league": "NHL",
-          "start_kst": "2026-12-16T10:00+09:00",
-          "away": "WPG",
-          "home": "STL",
-          "away_name": "Winnipeg Jets",
-          "home_name": "St. Louis Blues",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 1,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892937/jets-blues"
-        },
-        {
-          "id": "NHL-401892938",
-          "league": "NHL",
-          "start_kst": "2026-12-16T10:00+09:00",
-          "away": "SEA",
-          "home": "NSH",
-          "away_name": "Seattle Kraken",
-          "home_name": "Nashville Predators",
-          "status": "final",
-          "away_score": 8,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892938/kraken-predators"
-        },
-        {
-          "id": "NHL-401892939",
-          "league": "NHL",
-          "start_kst": "2026-12-16T10:00+09:00",
-          "away": "TOR",
-          "home": "MIN",
-          "away_name": "Toronto Maple Leafs",
-          "home_name": "Minnesota Wild",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892939/maple-leafs-wild"
-        },
-        {
-          "id": "NHL-401892940",
-          "league": "NHL",
-          "start_kst": "2026-12-16T11:00+09:00",
-          "away": "NYI",
-          "home": "UTA",
-          "away_name": "New York Islanders",
-          "home_name": "Utah Mammoth",
-          "status": "final",
-          "away_score": 3,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892940/islanders-mammoth"
-        },
-        {
-          "id": "NHL-401892941",
-          "league": "NHL",
-          "start_kst": "2026-12-16T11:30+09:00",
-          "away": "WSH",
-          "home": "DAL",
-          "away_name": "Washington Capitals",
-          "home_name": "Dallas Stars",
-          "status": "final",
-          "away_score": 3,
-          "home_score": 1,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892941/capitals-stars"
-        },
         {
           "id": "NHL-401892942",
           "league": "NHL",
