@@ -2,7 +2,7 @@
 kind: "analysis"
 date: "2026-12-18"
 priority: 900
-title: "4연패에 빠진 포틀랜드, 홈에서 평균 117.0점을 내는 인디애나를 만나요"
+title: "4연패에 빠진 포틀랜드, 최근 10경기 평균 117.0점을 낸 인디애나를 홈에서 만나요"
 subtitle: "포틀랜드는 최근 10경기 5승 5패, 인디애나는 6승 4패예요. 올 시즌 첫 맞대결이에요."
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
 meta: "2026.12.18 09:00 KST · PORTLAND TRAIL BLAZERS vs INDIANA PACERS · 경기 전 프리뷰"
