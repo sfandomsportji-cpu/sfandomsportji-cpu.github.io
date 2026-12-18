@@ -167,5 +167,5 @@ body .search-bar{color:var(--text);background:white}
 /* NEWS 배너: 크리켓 월드컵 · 초록 그라데이션(곰 그림 없음) 2026-12-19 */
 #main[data-mint="/news/"] .mint-banner.cricket{background:linear-gradient(135deg,#e3fbef 0%,#b8f6d7 55%,#86e0b9 100%)}#main[data-mint="/news/"] .mint-banner.cricket::after{content:none;animation:none}#main[data-mint="/news/"] .mint-banner.cricket small{font:bold 12px Arial;letter-spacing:1.5px;color:#06573c}#main[data-mint="/news/"] .mint-banner.cricket strong{font-size:clamp(22px,6.4vw,34px);color:#053c31}
 
-/* NBA 배너: 물범 대신 우리 마스코트(곰·농구) 2026-12-19 */
-#main[data-mint="/nba/"] .mint-banner{background:#c8e9fe;position:relative;overflow:hidden}#main[data-mint="/nba/"] .mint-banner>*{position:relative;z-index:1}#main[data-mint="/nba/"] .mint-banner::after{content:"";position:absolute;z-index:0;right:4%;bottom:0;width:46%;height:94%;pointer-events:none;background:url(/assets/mascot/bear-news-basketball.png) right bottom/contain no-repeat}
+/* NBA 배너: 물범 대신 우리 마스코트 랄리(확정본 농구) 2026-12-19 */
+#main[data-mint="/nba/"] .mint-banner{background:#c8e9fe;position:relative;overflow:hidden}#main[data-mint="/nba/"] .mint-banner>*{position:relative;z-index:1}#main[data-mint="/nba/"] .mint-banner::after{content:"";position:absolute;z-index:0;right:14px;top:14px;bottom:14px;aspect-ratio:1/1;border-radius:18px;pointer-events:none;background:url(/assets/mascot/bear-nba-basketball.jpg) center/cover no-repeat}
