@@ -142,6 +142,9 @@ body .search-bar{color:var(--text);background:white}
 #main .mag2 .m2-watch>b{flex:0 0 52px;white-space:nowrap;line-height:1.1}
 #main .mag2 .m2-next a{background:white;border-color:#cfeade;color:#053c31}
 #main .mag2 .m2-next a small{color:#c8102e}
+#main .mag2 .m2-data{color:#e9ecf2}
+#main .mag2 .m2-body .m2-data p{color:#9aa3b5}
+#main .mag2 .m2-data :is(.m2-note,.m2-sub,.m2-g .l,.m2-tl small){color:#9aa3b5}
 .site-footer .m-foot p{color:#3f5f56}
 .site-footer .m-foot .m-privacy{color:#5a756c}
 .site-footer .f-pc{display:none}
