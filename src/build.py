@@ -1329,7 +1329,7 @@ def meta_clip(text: str, limit: int = 150) -> str:
 def mint_sections(path: str) -> str:
     # The existing schedule, article selection and community links remain authoritative.
     banner = {
-        '/news/': ('NEWS', '오늘, 무슨 일이 있었을까?', 'yellow'),
+        '/news/': ('ODI WORLD CUP 2027', '당신이 응원하는<br>스타는 누구인가요?', 'cricket'),
         '/news/morning/': ('MORNING', '아침에 읽는 경기 소식', ''),
         '/nba/': ('REGULAR SEASON', '다음 경기,<br>어디 볼까?', ''),
         '/community/': ('QUICK TALK', '오늘 경기,<br>어땠어?', 'pink')
@@ -1342,6 +1342,8 @@ def mint_sections(path: str) -> str:
             action = '<a href="#write">한 줄 쓰기 ＋</a>'
         elif path == '/nba/':
             action = '<a href="/games/">경기 전체 →</a>'
+        elif path == '/news/':
+            action = '<a href="#cricket">크리켓 스타 보기 ↓</a>'
         parts.append(f'<div class="mint-banner {color}"><small>{title}</small><strong>{line}</strong>{action}</div>')
     if path == '/nba/':
         games = ''.join(nba_home_story(g) for g in nba_home_games()[:5])
@@ -2408,7 +2410,7 @@ def news_cricket() -> str:
         slides += (f'<figure class="kb-slide ck-slide"><img src="/assets/editorial/cricket-{n}.jpg?v=20261216" '
                    f'alt="{name}({nation})" width="{w}" height="{h}" style="object-position:{pos}" '
                    f'loading="lazy" decoding="async"><figcaption><b>{name}</b><span>{nation} · {role}</span></figcaption></figure>')
-    return ('<section class="news-kobe news-cricket"><h2 class="mint-title">ODI WORLD CUP 2027</h2>'
+    return ('<section id="cricket" class="news-kobe news-cricket"><h2 class="mint-title">ODI WORLD CUP 2027</h2>'
             '<div class="kb-text"><p class="kb-ko">2003년 이후 아프리카에 열리는 크리켓 월드컵<br>'
             '당신이 응원하는 스타는 누구인가요?</p>'
             '<p class="kb-en">The Cricket World Cup returns to Africa for the first time since 2003. '
