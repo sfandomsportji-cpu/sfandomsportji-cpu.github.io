@@ -1,0 +1,64 @@
+{
+ "series": "FEATURED PLAYER",
+ "players": [
+  {
+   "vol": 1,
+   "slug": "tatum-vol1",
+   "name": "JAYSON TATUM",
+   "team": "BOSTON CELTICS",
+   "headline": "Tatum, Back on Top of the East",
+   "line": "From a No. 3 draft selection to NBA Cup MVP — the story so far.",
+   "asof": "Stats through Dec. 16, 2026",
+   "cover": "/assets/editorial/featured-tatum-vol1-2.jpg",
+   "alt": "Jayson Tatum of the Boston Celtics holding the ball in a green jersey",
+   "blocks": [
+    {
+     "p": "Jayson Tatum was drafted third overall by Boston in 2017, and he has spent his whole NBA career with the Celtics. He is 28 now, a six-time All-Star and a five-time All-NBA selection. He also has one NBA championship."
+    },
+    {
+     "img": "/assets/editorial/featured-tatum-vol1-1.jpg",
+     "alt": "Jayson Tatum standing with his hands on his hips, seen from behind in a green number 0 jersey",
+     "cap": "Tatum wears No. 0 for Boston."
+    },
+    {
+     "p": "The hardest stretch came with his Achilles injury. He worked his way back during the 2025-26 season, and this year he looks like himself again."
+    },
+    {
+     "p": "Through Dec. 16, he is averaging 26.7 points, 7.2 rebounds and 6.9 assists per game. Boston sits atop the Eastern Conference."
+    },
+    {
+     "img": "/assets/editorial/featured-tatum-vol1-3.jpg",
+     "alt": "Jayson Tatum clenching his fist and shouting in a Boston jersey",
+     "cap": "Tatum celebrates after a big play."
+    },
+    {
+     "p": "One of his best nights came on Dec. 13 against the Nets. He scored 20 points in the third quarter alone and finished with 36 points, six rebounds and 11 assists. Boston won its fifth straight."
+    },
+    {
+     "p": "Then came the NBA Cup. The Celtics beat the Spurs in the final for their first in-season tournament title, and Tatum was named Cup MVP."
+    },
+    {
+     "p": "He's not just back. He's leading the East again."
+    }
+   ],
+   "sources": [
+    {
+     "label": "NBC Sports Boston",
+     "url": "https://www.nbcsportsboston.com/nba/boston-celtics/ranking-jayson-tatum-top-10-moments-with-boston-celtics-so-far/820250/"
+    },
+    {
+     "label": "Boston.com",
+     "url": "https://www.boston.com/sports/boston-celtics/2026/12/13/jayson-tatums-huge-second-half-leads-celtics-in-win-over-nets-8-takeaways/"
+    },
+    {
+     "label": "StatMuse",
+     "url": "https://www.statmuse.com/nba/ask/jason-tatum"
+    },
+    {
+     "label": "ESPN",
+     "url": "https://www.espn.com/nba/player/stats/_/id/4065648/jayson-tatu"
+    }
+   ]
+  }
+ ]
+}

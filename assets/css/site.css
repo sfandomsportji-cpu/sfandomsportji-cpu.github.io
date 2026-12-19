@@ -403,6 +403,7 @@ main{display:block}
   .card-grid{align-items:start}
   .card-grid>*{scroll-snap-align:start}
   .card-grid .mag .art-thumb,.card-grid .mag .thumb{display:none}
+  .art-tabs .card-grid .mag .thumb:not(.art-thumb){display:block;height:170px}
   .card-grid{align-items:stretch}
   .card-grid .mag .body{padding:16px;gap:6px}
   .card-grid .mag h3{font-size:19px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1352,10 +1353,6 @@ section[aria-labelledby="taTitle"] .sec-title .kr,#today-analysis .sec-title .kr
 .art-tab-bar button{height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--text-2,#cbd1df);font-size:17px;cursor:pointer}
 .art-tab-bar button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .art-tabs .sec{padding-top:24px}
-.past-games{margin-top:14px}
-.past-games summary{cursor:pointer;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);font-size:16px;color:var(--text-2,#cbd1df);list-style:none}
-.past-games summary::-webkit-details-marker{display:none}
-.past-games[open] summary{margin-bottom:14px}
 @media(max-width:700px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.art-tab-bar{margin-top:32px}}
 b,strong{font-family:var(--head);font-weight:700}
 h1,h2,h3,.news-lead h3,.li h2,.li h3,.mag h3,.nba-story h3,.top-stories h2{font-family:var(--display);font-weight:800;letter-spacing:0}
@@ -1955,3 +1952,16 @@ body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5
 @media(min-width:761px) and (min-height:521px),(min-width:761px) and (pointer:fine),(min-width:761px) and (orientation:portrait){.news-cricket .kb-slide.ck-slide{flex:0 0 340px}}
 
 .hero-video.lp-off{display:none!important}
+
+/* Featured player cards (NBA hub) */
+.fp-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.fp-card{flex:0 0 min(78%,320px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--panel);border-radius:12px;overflow:hidden;color:var(--text);text-decoration:none}
+.fp-img{display:block;aspect-ratio:4/5;overflow:hidden;background:#0B0B0F}
+.fp-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.fp-body{display:flex;flex-direction:column;gap:4px;padding:16px 18px 20px}
+.fp-vol{font-size:13px;letter-spacing:.12em;color:var(--red)}
+.fp-team{font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.fp-name{font-size:24px;line-height:1.2;font-weight:700}
+.fp-line{font-size:14.5px;line-height:1.55;color:var(--text-3)}
+.fp-more{margin-top:6px;font-size:13px;letter-spacing:.1em;color:var(--red)}
+.fp-src{font-size:13px;line-height:1.7;color:var(--muted)}.fp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px}

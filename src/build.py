@@ -138,6 +138,7 @@ ARTICLES = load_articles()
 ARTICLE_URLS = {a.url for a in ARTICLES}  # 기사 바로 밑 토론(댓글·답글)이 붙는 페이지
 EDITIONS = json.loads((CONTENT / 'editions.json').read_text(encoding='utf-8'))
 SPECIALS = json.loads((CONTENT / 'specials.json').read_text(encoding='utf-8'))
+FEATURED = json.loads((CONTENT / 'featured.json').read_text(encoding='utf-8'))
 SOCCER_LOGOS = json.loads((CONTENT / 'soccer_logos.json').read_text(encoding='utf-8'))
 PS = json.loads((CONTENT / 'postseason-2026.json').read_text(encoding='utf-8'))
 NBA = json.loads((CONTENT / 'nba-2026.json').read_text(encoding='utf-8'))
@@ -1352,7 +1353,7 @@ def mint_sections(path: str) -> str:
                       key=lambda g: g.get('start_kst', ''), reverse=True)[:6]
         checked = league.get('checked_at', '')
         cards = ''.join(game_card(g, checked_at=checked) for g in done)
-        parts.append('<div class="mint-links"><a href="#mint-games">경기</a><a href="#results">시즌 기록</a><a href="/analysis/nba/">분석</a><a href="#magazine">매거진</a></div>')
+        parts.append('<div class="mint-links"><a href="#mint-games">경기</a><a href="/analysis/nba/">분석</a><a href="#magazine">매거진</a></div>')
         parts.append(f'<div id="mint-games"><h2>경기 일정 · KST</h2><div class="mint-rail">{games}</div></div>')
         if cards:
             parts.append(f'<h2>최근 종료 경기</h2><div class="mint-results">{cards}</div>')
@@ -2014,6 +2015,35 @@ def item_list(items: list[Article], empty_note: bool = False) -> str:
     return '<div class="list">' + ''.join(list_item(a) for a in items) + '</div>'
 
 
+def featured_section() -> str:
+    """NBA 허브의 특집 선수 구간 — 옆으로 넘기는 카드. 데이터는 src/content/featured.json (vol 순서대로)."""
+    cards = ''.join(
+        f'<a class="fp-card lift" href="/nba/featured/{esc(p["slug"])}/"><span class="fp-img"><img src="{esc(p["cover"])}" alt="{esc(p["alt"])}" loading="lazy" decoding="async"></span>'
+        f'<span class="fp-body"><b class="fp-vol">VOL.{p["vol"]}</b><span class="fp-team">{esc(p["team"])}</span><span class="fp-name">{esc(p["name"])}</span>'
+        f'<span class="fp-line">{esc(p["line"])}</span><span class="fp-more">READ →</span></span></a>'
+        for p in FEATURED['players'])
+    return (f'<section class="sec" id="featured"><div class="sec-head"><h2 class="sec-title">FEATURED <span class="outline">PLAYER</span></h2></div>'
+            f'<div class="fp-rail">{cards}</div></section>')
+
+
+def featured_pages():
+    for p in FEATURED['players']:
+        body = ''
+        for blk in p['blocks']:
+            if 'p' in blk:
+                body += f'<p>{esc(blk["p"])}</p>'
+            else:
+                body += (f'<figure class="figure inline-photo"><img src="{esc(blk["img"])}" alt="{esc(blk["alt"])}" loading="lazy" decoding="async">'
+                         f'<figcaption>{esc(blk["cap"])} <span class="ph-credit">PHOTO · SFANDOM 제공</span></figcaption></figure>')
+        src = ' · '.join(f'<a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["label"])}</a>' for s in p['sources'])
+        url = f'/nba/featured/{p["slug"]}/'
+        page = (page_head(f'{esc(p["name"])}<span class="accent">.</span> <span class="kr">VOL.{p["vol"]}</span>', p['line'],
+                          [('NBA', '/nba/'), (f'FEATURED PLAYER VOL.{p["vol"]}', '')])
+                + f'<div class="wrap sec" style="padding-top:36px;max-width:960px;margin-left:0"><div class="prose"><h2>{esc(p["headline"])}</h2>{body}'
+                  f'<p class="fp-src">{esc(p["asof"])}. Sources: {src}</p></div></div>')
+        write(url, layout(f'{p["name"]} — Featured Player VOL.{p["vol"]}', page, path=url, description=p['line'], image=p['cover']))
+
+
 def page_head(title_html: str, lede: str, trail: list[tuple[str, str]], tabs: str = '') -> str:
     return f'<div class="wrap page-head">{crumbs(trail)}<h1>{title_html}</h1>{f"<p class=lede>{esc(lede)}</p>" if lede else ""}{tabs}</div>'
 
@@ -2152,12 +2182,10 @@ def build_hubs():
           + two_col(main, '<div class="aside-box" style="margin-top:24px"><h2>POSTSEASON</h2><a href="/special/postseason-2026/">2026 포스트시즌 대진표 · 일정 →</a><a href="/community/">경기 얘기는 팬 보드에서 →</a></div>'),
           path='/mlb/', description='MLB 뉴스·경기 분석·매거진', active='/mlb/'))
     # NBA 허브
+    featured_pages()
     story = ''.join(f'<div class="nba-story"><b>{x["k"]}</b><h3>{esc(x["t"])}</h3><p>{esc(x["x"])}</p></div>' for x in NBA['storylines'])
-    kd = ''.join(f'<div class="round"><span class="display">{esc(d)}</span><span>{esc(t)}</span></div>' for d, t in NBA['key_dates'])
+    featured_block = featured_section()
     nba_arts = [a for a in ARTICLES if a.league == 'NBA']
-    season = NBA.get('season_results') or {}
-    season_block = (f'<section class="sec" id="results"><div class="sec-head"><h2 class="sec-title">REGULAR SEASON <span class="outline">RESULTS</span></h2><span class="muted">{esc(season["note"])}</span></div>'
-                    f'<div class="nba-stage solo"><details class="past-games"><summary>정규시즌 종료 경기 {len(season["games"])}개 보기</summary><div class="nba-rail preseason-list">{nba_cards(season["games"])}</div></details></div></section>') if season.get('games') else ''
     nsec = lambda kind, title, kr, anchor: (f'<section id="{anchor}" class="sec"><div class="sec-head"><h2 class="sec-title">{title} <span class="kr">{kr}</span></h2></div>'
                                             + '<div class="card-grid">' + ''.join(mag_card(a) for a in nba_arts if a.kind == kind) + '</div></section>') if any(a.kind == kind for a in nba_arts) else ''
     _arts = [(k, t, nsec(k, t, kr, k)) for k, t, kr in (('news', 'NEWS', 'NBA 뉴스'), ('analysis', 'ANALYSIS', '경기 프리뷰'), ('magazine', 'MAGAZINE', '기획 · 스포트라이트'))]
@@ -2165,16 +2193,15 @@ def build_hubs():
     art_tabs = ('<div class="art-tabs" data-art-tabs><div class="art-tab-bar" role="tablist">'
                 + ''.join(f'<button type="button" role="tab" data-panel="{k}" aria-selected="{"true" if i == 0 else "false"}">{ {"news": "뉴스", "analysis": "분석", "magazine": "매거진"}[k] }</button>' for i, (k, t, h) in enumerate(_arts))
                 + '</div>' + ''.join(h for k, t, h in _arts) + '</div>') if _arts else ''
-    nba_tabs = tabs(([('정규시즌 결과', '#results')] if season.get('games') else []) + [('뉴스', '#news'), ('분석', '#analysis'), ('매거진', '#magazine'), ('크리스마스', '#christmas'), ('주요 날짜', '#dates')], '')
+    nba_tabs = tabs([('뉴스', '#news'), ('분석', '#analysis'), ('매거진', '#magazine'), ('크리스마스', '#christmas'), ('특집 선수', '#featured')], '')
     opening_started = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))) >= dt.datetime.fromisoformat(NBA["opening_kst"])
     nba_description = ('2026-27 정규시즌이 한창이에요. 최신 경기 일정과 결과, 개막 주간 기록, 시즌 분석을 한국시간으로 볼 수 있어요.'
                        if opening_started else '새 시즌 개막까지 ' + nba_dday() + '. 개막 주간 일정과 프리뷰를 한국시간으로 미리 볼 수 있어요.')
     nba_body = (page_head('NBA <span class="accent">2026-27</span>', nba_description, [('NBA', '')], nba_tabs)
                 + f'''<div class="wrap">
-{season_block}
 {art_tabs}
 <section class="sec" id="christmas"><div class="sec-head"><h2 class="sec-title">CHRISTMAS <span class="outline">DAY</span></h2><span class="muted">현지 12.25 · 한국시간 12.26</span></div><div class="nba-stage solo"><div class="nba-rail five">{nba_cards(NBA["christmas"])}</div></div></section>
-<section class="sec" id="dates"><div class="bracket"><div class="bracket-head"><h2>KEY DATES</h2><span class="muted">{esc(NBA["note"])}</span></div><div class="rounds">{kd}</div></div></section>
+{featured_block}
 <section class="discuss"><div><h2>NBA 얘기는 팬 보드에서</h2><p>오늘 경기, 우승 후보, 기대되는 팀까지 편하게 얘기해 봐요.</p></div><a class="pill" href="/community/?topic={quote("[NBA] ")}#write">{talk_icon()}글쓰기</a></section>
 </div>''')
     nba_seo_title = ('NBA 2026-27 정규시즌 일정·결과·경기 분석 (한국시간)' if opening_started else 'NBA 프리시즌 최종 결과·다음 경기 일정 (한국시간)')

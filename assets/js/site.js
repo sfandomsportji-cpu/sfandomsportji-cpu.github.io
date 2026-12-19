@@ -682,9 +682,8 @@
     }).catch(() => { if (count) count.textContent = '검색을 불러오지 못했습니다.'; });
   }
 
-  /* NBA 허브: 기사 탭(뉴스·분석·매거진)과 접힌 지난 경기 — 해시로 들어오면 해당 부분을 펼친다 */
+  /* NBA 허브: 기사 탭(뉴스·분석·매거진)과 — 해시로 들어오면 해당 부분을 펼친다 */
   const artTabs = $('[data-art-tabs]');
-  const pastGames = $('.past-games');
   const showPanel = (id, focus) => {
     if (!artTabs) return false;
     const panel = $$('section[id]', artTabs).find(s => s.id === id);
@@ -702,12 +701,7 @@
   const openFromHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return;
-    if (showPanel(id, true)) return;
-    const target = document.getElementById(id);
-    if (pastGames && target && pastGames.contains(target)) {
-      pastGames.open = true;
-      target.scrollIntoView({ block: 'center' });
-    }
+    showPanel(id, true);
   };
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
