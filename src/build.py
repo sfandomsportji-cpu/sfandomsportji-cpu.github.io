@@ -1269,6 +1269,45 @@ def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': lst}
 
 
+_KO_NAMES: dict = {}
+
+
+def ko_team(league: str, name: str) -> str:
+    """팀 영문 이름(또는 약자) → 한국어 짧은 이름(team-names-ko.json). 모르면 빈 문자열."""
+    if not _KO_NAMES:
+        try:
+            _KO_NAMES.update(json.loads((CONTENT / 'team-names-ko.json').read_text(encoding='utf-8')))
+        except (OSError, ValueError):
+            _KO_NAMES['_'] = {}
+    names = _KO_NAMES.get(league, {}) or {}
+    key = (name or '').strip()
+    if league == 'NBA':
+        key = nba_abbr(key) or key.upper()
+    return names.get(key.upper(), '')
+
+
+def seo_title(a) -> str:
+    """검색 결과용 <title>. 보이는 제목(H1)은 그대로 두고, 부제를 붙여 길어지던 제목 대신
+    '제목 | 홈 대 원정 경기 분석' 꼴로 줄인다(홈팀이 앞). 팀 이름을 모르면 제목만 쓴다."""
+    base = a.title.rstrip(',. ')
+    if a.kind != 'analysis':
+        return a.headline
+    home, away = ko_team(a.league, getattr(a, 'home', '')), ko_team(a.league, getattr(a, 'away', ''))
+    if home and away:
+        return f'{base} | {home} 대 {away} {a.league} 경기 분석'
+    return base
+
+
+def game_event_ld(a) -> dict:
+    """분석 글이 다루는 경기(SportsEvent). 머리말에 있는 확인된 값(팀 이름·한국시간 시작 시각)만 쓴다."""
+    home, away = getattr(a, 'home', ''), getattr(a, 'away', '')
+    start = art_start(a)
+    if not (home and away and start):
+        return {}
+    return {'@type': 'SportsEvent', 'name': f'{home} vs {away}', 'sport': {'NBA': 'Basketball', 'MLB': 'Baseball', 'SOCCER': 'Soccer'}.get(a.league, a.league),
+            'startDate': start.isoformat(), 'homeTeam': {'@type': 'SportsTeam', 'name': home}, 'awayTeam': {'@type': 'SportsTeam', 'name': away}}
+
+
 NAV = [('NEWS', '/news/'), ('NBA', '/nba/'), ('MLB', '/mlb/'), ('ANALYSIS', '/analysis/'),
        ('MAGAZINE', '/magazine/'), ('FAN BOARD', '/community/')]
 CUR = ' aria-current="page"'
@@ -1428,7 +1467,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/sfandom-mark-512.png">
 <link rel="apple-touch-icon" href="/assets/brand/sfandom-mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Single+Day&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Single+Day&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Single+Day&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/css/site.css?v={av("/assets/css/site.css")}">
 {('<link rel="stylesheet" href="/assets/css/brand-story.css?v=20261013-identity-polish-v2">' if path == '/' else '')}
 {('<link rel="stylesheet" href="/assets/css/about-page.css?v=20261013-purpose-v1">' if path == '/about/' else '')}
@@ -1738,7 +1777,7 @@ def build_home():
                        f' data-src="{esc(v.get("src", ""))}"></video>'
                        '<script>(function(){var v=document.currentScript.previousElementSibling;'
                        'if(!v||v.getAttribute("src")||matchMedia("screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;'
-                       'v.src=matchMedia("(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches?"/assets/main-background-m.mp4?v=20261215":v.dataset.src;})();</script>')
+                       'v.src=matchMedia("(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches?"/assets/main-background-m.mp4?v=20261221":v.dataset.src;})();</script>')
     else:
         media = art
     credit = f'<span class="hero-credit">{esc(hero["credit"])}</span>' if hero.get('credit') else ''
@@ -2002,7 +2041,10 @@ def build_article(a: Article):
         share = card if (ROOT / card.lstrip('/')).exists() else ''
     if share:
         ld['image'] = [share if share.startswith('http') else f'{BASE}{share}']
-    write(a.url, layout(a.headline, body, path=a.url, description=a.excerpt, image=share, og_type='article',
+    event = game_event_ld(a) if a.kind == 'analysis' else {}
+    if event:
+        ld['about'] = event
+    write(a.url, layout(seo_title(a), body, path=a.url, description=a.excerpt, image=share, og_type='article',
                         ld=[ld, breadcrumb_ld(trail)], active=section_url), lastmod=a.date,
           search={'u': a.url, 't': a.headline, 's': a.subtitle, 'k': a.section, 'd': a.date_dot, 'x': a.excerpt})
 
@@ -2113,8 +2155,8 @@ def build_lists():
         '시점과 관점이 다른 글은 하나로 합치지 않고, 이어서 읽을 수 있게 연결해 뒀어요.',
         [('ANALYSIS', '/analysis/'), ('연결 읽기', '')])
         + editorial_index(EDITORIAL_PATHS, BY_KEY, esc))
-    write('/analysis/reading-paths/', layout('경기 기사 연결 읽기 | SFANDOM', reading_body,
-          path='/analysis/reading-paths/', description='경기 전 프리뷰, 경기 후 복기와 독립 심층 기사 연결',
+    write('/analysis/reading-paths/', layout('경기 기사 연결 읽기', reading_body,
+          path='/analysis/reading-paths/', description='경기 전 프리뷰와 경기 후 복기, 따로 쓴 심층 기사를 경기별로 이어서 읽을 수 있게 모았어요.',
           active='/analysis/'))
 
     # 분석
@@ -2130,11 +2172,11 @@ def build_lists():
     write('/analysis/mlb/', layout('MLB 분석', page_head('MLB <span class="accent">ANALYSIS</span>', '선발 매치업과 순위 경쟁을 중심으로 본 MLB 경기 프리뷰.', [('ANALYSIS', '/analysis/'), ('MLB', '')],
           tabs([('전체', '/analysis/'), ('NBA', '/analysis/nba/'), ('MLB', '/analysis/mlb/'), ('복기 리포트', '/analysis/review/')], '/analysis/mlb/'))
           + two_col(item_list([a for a in an if a.league == 'MLB']), latest_box('analysis')),
-          path='/analysis/mlb/', description='MLB 경기 프리뷰와 분석', active='/analysis/'))
-    write('/analysis/nba/', layout('NBA 분석', page_head('NBA <span class="accent">ANALYSIS</span>', '새 시즌 주요 경기를 경기 전 구도 중심으로 정리한 NBA 프리뷰.', [('ANALYSIS', '/analysis/'), ('NBA', '')],
+          path='/analysis/mlb/', description='MLB 경기 프리뷰와 분석을 한국시간 기준으로 모았어요. 선발 매치업, 최근 흐름, 순위 경쟁을 경기마다 정리해요.', active='/analysis/'))
+    write('/analysis/nba/', layout('NBA 경기 분석·프리뷰 (한국시간)', page_head('NBA <span class="accent">ANALYSIS</span>', '새 시즌 주요 경기를 경기 전 구도 중심으로 정리한 NBA 프리뷰.', [('ANALYSIS', '/analysis/'), ('NBA', '')],
           tabs([('전체', '/analysis/'), ('NBA', '/analysis/nba/'), ('MLB', '/analysis/mlb/'), ('복기 리포트', '/analysis/review/')], '/analysis/nba/'))
           + two_col(item_list([a for a in an if a.league == 'NBA']), latest_box('analysis')),
-          path='/analysis/nba/', description='NBA 경기 프리뷰와 분석', active='/analysis/'))
+          path='/analysis/nba/', description='NBA 2026-27 정규시즌 경기 프리뷰와 분석을 한국시간 기준으로 모았어요. 두 팀 성적, 상대 전적, 최근 경기력, 동기부여를 경기마다 정리해요.', active='/analysis/'))
     # 자동 복기: 경기 전에 pick을 남긴 분석 중 끝난 경기를 결과와 대조해 덧붙인다(손으로 쓴 기록은 그대로 유지).
     auto_recs = []
     _af = (SITE.get('analysis_record_base') or {}).get('auto_from', '')
@@ -2180,7 +2222,7 @@ def build_hubs():
     main = live_mlb + sec('news', 'NEWS', 'MLB 뉴스', 'news') + sec('analysis', 'ANALYSIS', '경기 프리뷰', 'analysis') + sec('magazine', 'MAGAZINE', '기획 · 스포트라이트', 'magazine')
     write('/mlb/', layout('MLB · 메이저리그', page_head('MLB<span class="accent">.</span> <span class="kr">메이저리그</span>', '포스트시즌, 모닝 에디션, 선발 매치업까지 — MLB 이야기는 여기서 시작해요.', [('MLB', '')], t)
           + two_col(main, '<div class="aside-box" style="margin-top:24px"><h2>POSTSEASON</h2><a href="/special/postseason-2026/">2026 포스트시즌 대진표 · 일정 →</a><a href="/community/">경기 얘기는 팬 보드에서 →</a></div>'),
-          path='/mlb/', description='MLB 뉴스·경기 분석·매거진', active='/mlb/'))
+          path='/mlb/', description='MLB 뉴스와 경기 분석, 매거진을 한국시간 기준으로 모았어요. 메이저리그 이야기를 한곳에서 볼 수 있어요.', active='/mlb/'))
     # NBA 허브
     featured_pages()
     story = ''.join(f'<div class="nba-story"><b>{x["k"]}</b><h3>{esc(x["t"])}</h3><p>{esc(x["x"])}</p></div>' for x in NBA['storylines'])
@@ -3125,11 +3167,38 @@ def game_preview() -> str:
             f'<div class="sf-scores__scroll" tabindex="0" aria-label="종목별 경기 목록 스크롤">{sections}</div></section>')
 
 
+def games_ld(snapshot: dict) -> list:
+    """경기 일정 페이지의 구조화 데이터: 페이지(CollectionPage)와 화면에 보이는 경기 목록(SportsEvent).
+    기록 제공처가 준 팀 이름·시작 시각만 쓰고, 점수는 넣지 않는다(화면의 확정 점수만 사실로 둔다)."""
+    sport = {'MLB': 'Baseball', 'NBA': 'Basketball', 'NFL': 'American football', 'NHL': 'Ice hockey', 'NPB': 'Baseball'}
+    items = []
+    for league, _icon in SCORE_LEAGUES:
+        games = [g for g in (snapshot.get('leagues', {}).get(league) or {}).get('games', []) if game_clock(g.get('start_kst', ''))]
+        games.sort(key=lambda g: (g.get('start_kst', ''), g.get('id', '')))
+        for g in games[-50:]:
+            home, away = g.get('home_name') or g.get('home'), g.get('away_name') or g.get('away')
+            if not (home and away):
+                continue
+            items.append({'@type': 'SportsEvent', 'name': f'{home} vs {away}', 'sport': sport.get(league, league),
+                          'startDate': game_clock(g['start_kst']).isoformat(),
+                          'homeTeam': {'@type': 'SportsTeam', 'name': home}, 'awayTeam': {'@type': 'SportsTeam', 'name': away}})
+    page = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': '어제 경기 결과·오늘 경기 일정 (한국시간)',
+            'alternateName': "Yesterday's scores and today's games (KST)", 'url': f'{BASE}/games/', 'inLanguage': 'ko-KR',
+            'isPartOf': {'@id': f'{BASE}/#website'}}
+    if items:
+        page['mainEntity'] = {'@type': 'ItemList', 'numberOfItems': len(items),
+                              'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': e} for i, e in enumerate(items, 1)]}
+    return [page, breadcrumb_ld([('GAME CENTER', '/games/')])]
+
+
 def build_games() -> None:
     snapshot = game_snapshot()
     updated, _stale = game_age(snapshot.get('updated_at', ''))
+    shown = [lg for lg, _i in SCORE_LEAGUES if (snapshot.get('leagues', {}).get(lg) or {}).get('games')] or ['NBA']
     intro = page_head('GAME <span class="accent">CENTER.</span>',
-        'MLB·NBA·NFL·NHL 경기 일정과 결과를 한국시간으로 볼 수 있어요. 실시간 중계가 아니라, 외부 기록 제공처가 마지막으로 확인한 시각을 기준으로 해요.',
+        f'어제 끝난 경기의 최종 점수와 오늘 열리는 {"·".join(shown)} 경기 일정을 한국시간으로 볼 수 있어요. '
+        '실시간 중계가 아니라, 외부 기록 제공처가 마지막으로 확인한 시각을 기준으로 해요. '
+        "Yesterday's final scores and today's games, in Korea time (KST).",
         [('GAME CENTER', '')])
     body = (intro + f'<div class="wrap sf-scores sf-scores--page">'
             f'<div class="sf-scores__heading"><div><span class="sf-scores__eyebrow">SCORES & FIXTURES · KST</span>'
@@ -3139,8 +3208,9 @@ def build_games() -> None:
             f'<p class="sf-scores__foot">※ 예정 시간이 지났다고 끝난 경기로 치지 않아요. '
             f'기록 제공처가 확정한 점수만 FINAL로 보여 드리고, 자료가 늦어지면 마지막으로 확인한 시각을 같이 적어요. '
             f'NPB는 npb.jp 첫 화면 속보 기준이라 오늘 경기 위주로 갱신돼요. KBO는 공식 사이트가 자동 수집을 허용하지 않아 이 페이지에서는 빠져 있어요.</p></div>')
-    write('/games/', layout('경기 일정·결과 | SFANDOM', body, path='/games/',
-         description='MLB NBA NFL NHL 경기 일정과 결과, KST 시간 및 마지막 확인 시각.'),
+    write('/games/', layout(f'어제 경기 결과·오늘 경기 일정 (한국시간) · {" ".join(shown)} Scores', body, path='/games/',
+         description=f'어제 끝난 {"·".join(shown)} 경기의 최종 점수와 오늘 열리는 경기 일정을 한국시간으로 정리했어요. '
+                     "Yesterday's final scores and today's games in Korea time.", ld=games_ld(snapshot)),
          search={'u': '/games/', 't': '경기 일정·결과', 's': 'MLB NBA NFL NHL', 'k': 'GAME CENTER',
                  'd': TODAY.replace('-', '.'), 'x': '경기 스코어 및 일정 KST'})
 
