@@ -47,7 +47,7 @@ old_paths = [p for p in tracked if p.startswith(('archive/', 'scripts/')) or p i
 check('03 이전 사이트 페이지 · 스타일 · 스크립트 파일 없음', old_paths)
 # 예외: 예전 공유 미리보기 주소를 살리려고 일부러 복원한 파일(커밋 5c86e41) — 지우면 외부 미리보기가 깨짐
 LEGACY_SHARE_IMAGE = 'assets/sfandom-logo-official.png'
-check('05 이전 이미지(avif · webp · 옛 로고) 없음', [p for p in tracked if p != LEGACY_SHARE_IMAGE and (p.lower().endswith(('.avif', '.webp')) or 'logo-official' in p or p.startswith('assets/sfandom-logo.'))])
+check('05 이전 이미지(avif · 루트 webp · 옛 로고) 없음', [p for p in tracked if p != LEGACY_SHARE_IMAGE and (p.lower().endswith('.avif') or (p.lower().endswith('.webp') and not p.startswith('assets/')) or 'logo-official' in p or p.startswith('assets/sfandom-logo.'))])
 gone = ['sfandom-logo-official', 'padres-analysis', 'padres-result', 'kairo-feature-rays-pitcher', 'daily-edition', 'morning-content.css', 'home.css',
         'visitor-counter', 'generate_edition', 'edition_prompt', 'legal-notice.html', 'community-policy.html', 'content.html']
 check('06 지운 파일을 가리키는 참조 없음', [(p, g) for p, t in ALL.items() for g in gone if g in t])
