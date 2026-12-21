@@ -1455,13 +1455,16 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
     # 네이버 서치어드바이저 소유 확인. 홈(/)에만 넣고 다른 페이지는 그대로 둔다.
     naver_verify = ('<meta name="naver-site-verification" content="58c92f724b234d1f9d10f9176c42f91ecd53ee18" />\n'
                     if path == '/' else '')
+    # Google Search Console 소유 확인. 홈(/)에만 넣고 다른 페이지는 그대로 둔다.
+    google_verify = ('<meta name="google-site-verification" content="Iv2aeIsCOG_jo94agA6EJj4sx_E8UvK_UjfvsneGkYQ" />\n'
+                     if path == '/' else '')
     return f'''<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-{naver_verify}<meta name="referrer" content="strict-origin-when-cross-origin">
+{naver_verify}{google_verify}<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
