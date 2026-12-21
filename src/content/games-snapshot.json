@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-22T03:57+09:00",
+  "updated_at": "2026-12-22T06:03+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-22T03:57+09:00",
+      "checked_at": "2026-12-22T06:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-22T03:57+09:00",
+      "checked_at": "2026-12-22T06:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -510,7 +510,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-22T03:57+09:00",
+      "checked_at": "2026-12-22T06:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -686,7 +686,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-22T03:57+09:00",
+      "checked_at": "2026-12-22T06:03+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -815,10 +815,10 @@
           "home": "TOR",
           "away_name": "Washington Capitals",
           "home_name": "Toronto Maple Leafs",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892978/capitals-maple-leafs"
+          "status": "live",
+          "away_score": 2,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892978"
         },
         {
           "id": "NHL-401892979",
