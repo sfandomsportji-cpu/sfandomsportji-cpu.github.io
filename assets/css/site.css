@@ -2032,3 +2032,8 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
   .wrap.sec.board-grid>aside>:nth-child(3){order:7}
   .wrap.sec.board-grid [data-admin-mode]{order:8}
 }
+
+/* NBA page: fan board entry as an icon button (replaces the text "write" pill). */
+.fb-icon{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:84px;padding:14px 16px 10px;border-radius:18px;background:var(--green,#066b4f);color:#fff;text-decoration:none;font-size:13px;line-height:1}
+.fb-icon svg{display:block}
+.fb-icon:active{transform:scale(.97)}

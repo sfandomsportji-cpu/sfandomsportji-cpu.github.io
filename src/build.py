@@ -1242,8 +1242,8 @@ def today_analysis() -> str:
             f'<span class="muted" style="font-size:14px">결과와 우리 분석을 솔직하게 맞춰 봤어요</span></a>'
             f'{edition_card}</div></section>')
 
-def talk_icon() -> str:
-    return ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+def talk_icon(size: int = 15) -> str:
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>')
 
 
@@ -2362,7 +2362,7 @@ def build_hubs():
 {art_tabs}
 <section class="sec" id="christmas"><div class="sec-head"><h2 class="sec-title">CHRISTMAS <span class="outline">DAY</span></h2><span class="muted">현지 12.25 · 한국시간 12.26</span></div><div class="nba-stage solo"><div class="nba-rail five">{nba_cards(NBA["christmas"])}</div></div></section>
 {featured_block}
-<section class="discuss"><div><h2>NBA 얘기는 팬 보드에서</h2><p>오늘 경기, 우승 후보, 기대되는 팀까지 편하게 얘기해 봐요.</p></div><a class="pill" href="/community/?topic={quote("[NBA] ")}#write">{talk_icon()}글쓰기</a></section>
+<section class="discuss"><div><h2>NBA 얘기는 팬 보드에서</h2><p>오늘 경기, 우승 후보, 기대되는 팀까지 편하게 얘기해 봐요.</p></div><a class="fb-icon" href="/community/" aria-label="팬 보드 들어가기">{talk_icon(30)}<span>팬 보드</span></a></section>
 </div>''')
     nba_seo_title = ('NBA 2026-27 정규시즌 일정·결과·경기 분석 (한국시간)' if opening_started else 'NBA 프리시즌 최종 결과·다음 경기 일정 (한국시간)')
     nba_seo_desc = ('NBA 2026-27 정규시즌 최신 경기 결과와 다음 일정, 경기 프리뷰와 분석을 한국시간으로 정리했어요.' if opening_started
