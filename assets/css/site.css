@@ -2017,3 +2017,18 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
 @media (max-width:760px){
   .card-grid:has(>:only-child){grid-auto-columns:100%;margin-right:0;padding-right:0}
 }
+
+/* Fan board (phones): list first, then quick talk, composer, threads, rules. Order only; nothing hidden. */
+@media (max-width:760px){
+  .wrap.sec.board-grid{display:flex;flex-direction:column;gap:20px}
+  .wrap.sec.board-grid>[data-board]{display:contents}
+  .wrap.sec.board-grid>aside{display:contents!important}
+  .wrap.sec.board-grid [data-thread-head]{order:1}
+  .wrap.sec.board-grid [data-board-list]{order:2}
+  .wrap.sec.board-grid .pager{order:3}
+  .wrap.sec.board-grid>aside>:nth-child(1){order:4}
+  .wrap.sec.board-grid .composer{order:5;margin-top:0!important}
+  .wrap.sec.board-grid>aside>:nth-child(2){order:6}
+  .wrap.sec.board-grid>aside>:nth-child(3){order:7}
+  .wrap.sec.board-grid [data-admin-mode]{order:8}
+}
