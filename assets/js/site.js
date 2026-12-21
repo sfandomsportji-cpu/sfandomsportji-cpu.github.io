@@ -133,6 +133,7 @@
         heroVideo.classList.remove('lp-off');
         if (heroVideo.getAttribute('src')) heroVideo.play().catch(() => {});
         else if (heroVideo.dataset.src) {
+          heroVideo.preload = 'metadata';
           heroVideo.src = window.matchMedia('(max-width: 760px)').matches ? '/assets/main-background-m.mp4?v=20261221' : heroVideo.dataset.src;
         }
       }
@@ -162,8 +163,25 @@
     heroVideo.addEventListener('playing', undim);
 
     const mobileHero = window.matchMedia && window.matchMedia('(max-width: 760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)').matches;
-    if (!heroVideo.getAttribute('src') && !landscapePhone.matches) heroVideo.src = mobileHero ? '/assets/main-background-m.mp4?v=20261221' : heroVideo.dataset.src;
-    heroVideo.preload = 'auto';
+    const startHeroVideo = () => {
+      if (!heroVideo.getAttribute('src') && !landscapePhone.matches) {
+        heroVideo.preload = 'metadata';
+        heroVideo.src = mobileHero ? '/assets/main-background-m.mp4?v=20261221' : heroVideo.dataset.src;
+      }
+      heroVideo.play().catch(() => {});
+    };
+    if (heroVideo.getAttribute('src')) {
+      heroVideo.preload = 'metadata';
+    } else {
+      const posterUrl = heroVideo.getAttribute('poster');
+      if (posterUrl) {
+        const posterImg = new Image();
+        posterImg.onload = posterImg.onerror = () => requestAnimationFrame(() => requestAnimationFrame(startHeroVideo));
+        posterImg.src = posterUrl;
+      } else {
+        requestAnimationFrame(startHeroVideo);
+      }
+    }
     heroVideo.volume = 0.65;
 
     const muteToggle = document.createElement('button');

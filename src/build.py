@@ -528,6 +528,18 @@ def thumb(a: Article, cls: str = '') -> str:
             f'loading="lazy" decoding="async"{fallback_attr}></div>')
 
 
+def home_thumb(a: Article) -> str:
+    """Homepage magazine cards use a display-sized WebP when one is stored beside the original cover."""
+    if not a.image:
+        return thumb(a)
+    card = re.sub(r'\.(jpe?g|png)$', '-card.webp', a.image, flags=re.I)
+    if card == a.image or not (ROOT / card.lstrip('/')).is_file():
+        return thumb(a)
+    return (f'<div class="thumb"><picture><source type="image/webp" srcset="{esc(card)}">'
+            f'<img src="{esc(a.image)}" alt="{esc(a.image_alt)}" loading="lazy" decoding="async" '
+            f'width="232" height="236"></picture></div>')
+
+
 
 
 def home_news_thumb(a: Article, lead: bool = False) -> str:
@@ -1235,10 +1247,10 @@ def talk_icon() -> str:
             'stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>')
 
 
-def list_item(a: Article, h: str = 'h2') -> str:
+def list_item(a: Article, h: str = 'h2', home: bool = False) -> str:
     # 사진이 없는 글은 사진칸(자리표시 타일)을 아예 두지 않고, 대진이 있으면 글자로 'A VS B'만 적는다.
     if a.image:
-        media, cls, vs = thumb(a), 'li', ''
+        media, cls, vs = (home_thumb(a) if home else thumb(a)), 'li', ''
     else:
         media, cls = '', 'li no-thumb'
         away, home = team_pair(a)
@@ -1475,11 +1487,12 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 <link rel="apple-touch-icon" href="/assets/brand/sfandom-mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Single+Day&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Single+Day&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
+{('<link rel="preload" as="image" href="' + esc((SITE.get('hero') or {}).get('video', {}).get('poster', '')) + '" type="image/webp" fetchpriority="high">' if path == '/' and (SITE.get('hero') or {}).get('video', {}).get('poster') else '')}
 <link rel="stylesheet" href="/assets/css/site.css?v={av("/assets/css/site.css")}">
-{('<link rel="stylesheet" href="/assets/css/brand-story.css?v=20261013-identity-polish-v2">' if path == '/' else '')}
+{('<link rel="stylesheet" href="/assets/css/brand-story.css?v=20261013-identity-polish-v2" media="screen and (min-width:761px) and (min-height:521px),screen and (min-width:761px) and (pointer:fine),screen and (min-width:761px) and (orientation:portrait)">' if path == '/' else '')}
 {('<link rel="stylesheet" href="/assets/css/about-page.css?v=20261013-purpose-v1">' if path == '/about/' else '')}
 {''}
-{('<link rel="stylesheet" href="/assets/css/game-center.css?v=20261119-logo-xl2">' if path in ('/', '/games/') else '')}
+{('<link rel="stylesheet" href="/assets/css/game-center.css?v=20261119-logo-xl2"' + (' media="screen and (min-width:761px) and (min-height:521px),screen and (min-width:761px) and (pointer:fine),screen and (min-width:761px) and (orientation:portrait)"' if path == '/' else '') + '>' if path in ('/', '/games/') else '')}
 {(f'<link rel="stylesheet" href="/assets/css/analysis-cycle.css?v={av("/assets/css/analysis-cycle.css")}">' if path in ('/analysis/', '/analysis/review/') else '')}
 {(f'<link rel="stylesheet" href="/assets/css/editorial-links.css?v={av("/assets/css/editorial-links.css")}">' if path.startswith(('/analysis/', '/news/', '/magazine/')) else '')}
 {thread_css}{news_comments_css}
@@ -1741,7 +1754,7 @@ def message_box() -> str:
 def build_home():
     _mags = [a for a in ARTICLES if a.kind == 'magazine'][:3]
     home_magazine = ('<section class="wrap sec m-mag" aria-labelledby="magTitle">\n  <div class="sec-head"><h2 class="sec-title" id="magTitle">MAGAZINE<span class="accent">.</span></h2>'
-                     '<a class="more" href="/magazine/">매거진 전체 →</a></div>\n  ' + item_list(_mags) + '\n</section>') if _mags else ''
+                     '<a class="more" href="/magazine/">매거진 전체 →</a></div>\n  ' + home_item_list(_mags) + '\n</section>') if _mags else ''
     news = [a for a in ARTICLES if a.kind == 'news' and not (HOME_HIDE_MLB and a.league == 'MLB') and 'preseason' not in a.slug]  # 홈에서 프리시즌 기사 제외(글·목록은 유지)
     analysis = [a for a in ARTICLES if a.kind == 'analysis']
     hero = SITE['hero']
@@ -1780,11 +1793,15 @@ def build_home():
         media = f'<img src="{esc(hero["image"])}" alt="{esc(hero["alt"])}" fetchpriority="high">'
     elif v:
         poster = f' poster="{esc(v["poster"])}"' if v.get('poster') else ''
-        media = '<div class="hero-art" aria-hidden="true"></div>' + (f'<video class="hero-video" muted autoplay loop playsinline preload="auto"{poster} aria-label="{esc(v.get("label", ""))}"'
+        media = '<div class="hero-art" aria-hidden="true"></div>' + (f'<video class="hero-video" muted autoplay loop playsinline preload="metadata"{poster} aria-label="{esc(v.get("label", ""))}"'
                        f' data-src="{esc(v.get("src", ""))}"></video>'
                        '<script>(function(){var v=document.currentScript.previousElementSibling;'
                        'if(!v||v.getAttribute("src")||matchMedia("screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;'
-                       'v.src=matchMedia("(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches?"/assets/main-background-m.mp4?v=20261221":v.dataset.src;})();</script>')
+                       'var go=function(){if(v.getAttribute("src"))return;v.preload="metadata";'
+                       'v.src=matchMedia("(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches?"/assets/main-background-m.mp4?v=20261221":v.dataset.src;'
+                       'v.play().catch(function(){});};'
+                       'var p=v.getAttribute("poster");if(!p){requestAnimationFrame(go);return;}'
+                       'var i=new Image();i.onload=i.onerror=function(){requestAnimationFrame(function(){requestAnimationFrame(go);});};i.src=p;})();</script>')
     else:
         media = art
     credit = f'<span class="hero-credit">{esc(hero["credit"])}</span>' if hero.get('credit') else ''
@@ -2062,6 +2079,10 @@ def item_list(items: list[Article], empty_note: bool = False) -> str:
         return ('<div class="list"><p class="muted" style="font-size:15px;line-height:1.7">오늘의 뉴스는 아직 준비 중이에요. '
                 '그동안은 <a href="/analysis/">분석</a>과 <a href="/magazine/">매거진</a>에서 새 글을 먼저 만나 보세요.</p></div>')
     return '<div class="list">' + ''.join(list_item(a) for a in items) + '</div>'
+
+
+def home_item_list(items: list[Article]) -> str:
+    return '<div class="list">' + ''.join(list_item(a, home=True) for a in items) + '</div>'
 
 
 def featured_section() -> str:
