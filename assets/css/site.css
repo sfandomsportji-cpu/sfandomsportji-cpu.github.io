@@ -1971,3 +1971,8 @@ body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5
 .news-list .nl .nl-logos .tlogo-wrap{width:64px;height:64px;min-width:64px}
 .news-list .nl .nl-logos i{font-style:normal;font-size:12px;font-weight:800;color:#8f95a3;letter-spacing:.06em}
 @media(max-width:760px){.news-list .nl .nl-logos{width:120px;gap:5px}.news-list .nl .nl-logos .tlogo-wrap{width:44px;height:44px;min-width:44px}}
+
+/* Home lead news: photo on top, short warm text. */
+.news-lead .thumb.photo{height:320px;background:#0b0d14}
+.news-lead .thumb.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;padding:0;background:none}
+@media(max-width:760px){.news-lead .thumb.photo{height:220px}}
