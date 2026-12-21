@@ -544,6 +544,10 @@ def home_thumb(a: Article) -> str:
 
 def home_news_thumb(a: Article, lead: bool = False) -> str:
     """Use existing local photographs only; never hotlink or substitute team logos."""
+    hi = getattr(a, 'home_image', '')
+    if lead and hi and (ROOT / hi.lstrip('/')).is_file():
+        return (f'<div class="thumb photo"><img src="{esc(hi)}" alt="{esc(a.image_alt)}" '
+                f'decoding="async"></div>')
     if not a.image or not a.image.startswith('/assets/photos/'):
         return ''
     if not (ROOT / a.image.lstrip('/')).is_file():
@@ -1824,7 +1828,7 @@ def build_home():
     home_feed = ((_today_feed + _fill)[:5]) or home_feed
     lead = home_feed[0] if home_feed else None  # 뉴스 글이 하나도 없으면 홈 NEWS 구역을 통째로 뺀다
     rest = home_feed[1:5]
-    lead_summary = lead.excerpt if lead else ''
+    lead_summary = (lead.subtitle or lead.excerpt) if lead else ''
     lead_label = 'LEAD'
 
     nl = ''.join(f'<a class="nl" href="{a.url}">{home_news_thumb(a)}<span class="t"><span class="tag">{esc(a.league)} · {a.date_dot}</span><strong>{esc(a.headline)}</strong></span><span class="talk">{talk_icon()}토론</span></a>' for a in rest)
@@ -1845,7 +1849,7 @@ def build_home():
     news_section = (f'''<section class="wrap sec" aria-labelledby="newsTitle">
   <div class="sec-head"><h2 class="sec-title" id="newsTitle">NEWS<span class="accent">.</span> <span class="kr">오늘의 이야기, 함께 읽고 토론</span></h2><a class="more" href="/news/">뉴스 전체 →</a></div>
   <div class="news-grid">
-    <a class="news-lead lift" href="{lead.url}">{home_news_thumb(lead, lead=True)}<div class="body"><span class="tag red">{esc(lead_label)} · {esc(lead.league)} · {lead.date_dot}</span><h3>{esc(lead.headline)}</h3><p>{esc(lead_summary)}</p><span class="talk">{talk_icon()}읽고 함께 이야기하기 →</span></div></a>
+    <a class="news-lead lift" href="{lead.url}">{home_news_thumb(lead, lead=True)}<div class="body"><span class="tag red">{esc(lead_label)} · {esc(lead.league)} · {lead.date_dot}</span><h3>{esc(lead.title)}</h3><p>{esc(lead_summary)}</p><span class="talk">{talk_icon()}읽고 함께 이야기하기 →</span></div></a>
     <div class="news-list">{nl}</div>
   </div>
 </section>''') if lead else ''
