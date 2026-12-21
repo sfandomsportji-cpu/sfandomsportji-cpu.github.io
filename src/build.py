@@ -1440,13 +1440,16 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
                  + (f'<script src="/assets/js/community-admin.js?v={VER}-v1" defer></script>' if on_board else '') if (on_board or on_article) else '')
     news_comments_js = (f'<script src="/assets/js/news-comments.js?v={VER}-v3" defer></script>' if on_article else '')
     vote_js = (f'<script src="/assets/js/game-vote.js?v={av("/assets/js/game-vote.js")}" defer></script><script src="/assets/js/my-team.js?v={av("/assets/js/my-team.js")}" defer></script>' if path == '/' else '')
+    # 네이버 서치어드바이저 소유 확인. 홈(/)에만 넣고 다른 페이지는 그대로 둔다.
+    naver_verify = ('<meta name="naver-site-verification" content="58c92f724b234d1f9d10f9176c42f91ecd53ee18" />\n'
+                    if path == '/' else '')
     return f'''<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+{naver_verify}<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
