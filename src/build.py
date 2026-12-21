@@ -2328,9 +2328,12 @@ def build_lists():
 # ───────────────────────── 허브 · 특집 ─────────────────────────
 def build_hubs():
     mlb = [a for a in ARTICLES if a.league == 'MLB']
-    sec = lambda kind, title, kr, anchor: (f'<section id="{anchor}" class="sec" style="padding-top:40px"><div class="sec-head"><h2 class="sec-title" style="font-size:52px">{title} <span class="kr">{kr}</span></h2></div>'
-                                           + item_list([a for a in mlb if a.kind == kind][:8]) + '</section>')
-    t = tabs([('뉴스', '#news'), ('분석', '#analysis'), ('매거진', '#magazine'), ('포스트시즌', '/special/postseason-2026/')], '')
+    # 글이 없는 구간(NEWS·ANALYSIS·MAGAZINE)은 제목만 남지 않게 아예 만들지 않는다.
+    sec = lambda kind, title, kr, anchor: ((f'<section id="{anchor}" class="sec" style="padding-top:40px"><div class="sec-head"><h2 class="sec-title" style="font-size:52px">{title} <span class="kr">{kr}</span></h2></div>'
+                                            + item_list([a for a in mlb if a.kind == kind][:8]) + '</section>') if any(a.kind == kind for a in mlb) else '')
+    t = tabs([x for x in (('뉴스', '#news', 'news'), ('분석', '#analysis', 'analysis'), ('매거진', '#magazine', 'magazine')) if any(a.kind == x[2] for a in mlb)] and
+             [(x[0], x[1]) for x in (('뉴스', '#news', 'news'), ('분석', '#analysis', 'analysis'), ('매거진', '#magazine', 'magazine')) if any(a.kind == x[2] for a in mlb)]
+             + [('포스트시즌', '/special/postseason-2026/')] or [('포스트시즌', '/special/postseason-2026/')], '')
     ws = world_series()
     ws_html = ('<section id="worldseries" class="sec" style="padding-top:40px"><div class="sec-head"><h2 class="sec-title" style="font-size:42px">WORLD SERIES <span class="kr">최신 전적 · 다음 경기</span></h2></div><div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">'
                + lcs_card(ws) + '</div></section>') if ws else ''
@@ -2690,7 +2693,7 @@ def build_sitemap():
          [k('NBA 경기 일정', '/games/'), k('NBA 뉴스', '/nba/#news'), k('NBA 분석', '/analysis/nba/'), k('NBA 매거진', '/nba/#magazine'), k('크리스마스 경기', '/nba/#christmas'), k('주요 날짜', '/nba/#dates')]),
         ('MLB', '/mlb/', '포스트시즌 · 뉴스 · 분석 · 매거진',
          [k('포스트시즌 대진표', '/special/postseason-2026/'), k('디비전시리즈', '/special/postseason-2026/#division'), k('와일드카드 결과', '/special/postseason-2026/#wildcard'),
-          k('MLB 뉴스', '/mlb/#news'), k('MLB 분석', '/mlb/#analysis'), k('MLB 매거진', '/mlb/#magazine')]),
+          *[k(lbl, '/mlb/#' + kd) for lbl, kd in (('MLB 뉴스', 'news'), ('MLB 분석', 'analysis'), ('MLB 매거진', 'magazine')) if any(a.league == 'MLB' and a.kind == kd for a in ARTICLES)]]),
         ('ANALYSIS', '/analysis/', '경기 프리뷰 + 복기',
          [k('분석 전체', '/analysis/'), k('NBA 분석', '/analysis/nba/'), k('축구 분석', '/analysis/soccer/'), k('KBL 분석', '/analysis/kbl/'), k('WKBL 분석', '/analysis/wkbl/'), k('V리그 남자 분석', '/analysis/kovo_m/'), k('V리그 여자 분석', '/analysis/kovo_w/'), k('MLB 분석', '/analysis/mlb/'), k('분석 원칙', '/analysis/#method'), k('복기 리포트', '/analysis/review/', True)]
          + [k(f['kr'], f'/special/{f["id"]}/') for f in SPECIALS.get('features', []) if special_picks(f)[1]]),
