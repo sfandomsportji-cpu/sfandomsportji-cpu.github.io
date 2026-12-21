@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-21T16:55+09:00",
+  "updated_at": "2026-12-21T17:59+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-21T16:55+09:00",
+      "checked_at": "2026-12-21T17:59+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-21T16:55+09:00",
+      "checked_at": "2026-12-21T17:59+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -506,11 +506,24 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401910182/thunder-pelicans"
+        },
+        {
+          "id": "NBA-401910183",
+          "league": "NBA",
+          "start_kst": "2026-12-24T11:00+09:00",
+          "away": "IND",
+          "home": "PHX",
+          "away_name": "Indiana Pacers",
+          "home_name": "Phoenix Suns",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910183/pacers-suns"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-21T16:55+09:00",
+      "checked_at": "2026-12-21T17:59+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -712,23 +725,10 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-21T16:55+09:00",
+      "checked_at": "2026-12-21T17:59+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NHL-401892963",
-          "league": "NHL",
-          "start_kst": "2026-12-20T05:30+09:00",
-          "away": "UTA",
-          "home": "EDM",
-          "away_name": "Utah Mammoth",
-          "home_name": "Edmonton Oilers",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401892963/mammoth-oilers"
-        },
         {
           "id": "NHL-401892964",
           "league": "NHL",
