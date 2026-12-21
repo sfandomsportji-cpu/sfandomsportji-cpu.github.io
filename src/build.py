@@ -2394,7 +2394,7 @@ def build_hubs():
 <section class="sec" id="bracket"><div class="bracket"><div class="bracket-head"><h2>SEEDS<span class="accent">.</span></h2><span class="muted">정규시즌 최종 성적 · {PS["updated"].replace("-", ".")} 확인</span></div><div class="seeds">{seeds}</div><div class="rounds">{rounds}</div>
 <div class="sources" style="border:0;padding-bottom:0"><strong>출처</strong>{srcs}</div></div></section>
 <section class="sec"><div class="sec-head"><h2 class="sec-title">ROAD TO <span class="accent">OCTOBER</span> <span class="kr">가을로 가는 길</span></h2><a class="more" href="/news/morning/">모닝 에디션 전체 →</a></div><div class="card-grid">{"".join(mag_card(a) for a in rel)}</div></section>
-<section class="discuss"><div><h2>경기 얘기는 팬 보드에서</h2><p>예상도, 복기도, 한 줄 평도 편하게 남겨 주세요.</p></div><a class="pill" href="/community/?topic={quote("[챔피언십시리즈] ")}#write">{talk_icon()}글쓰기</a></section>
+<section class="discuss"><div><h2>경기 얘기는 팬 보드에서</h2><p>예상도, 복기도, 한 줄 평도 편하게 남겨 주세요.</p></div><a class="fb-icon" href="/community/" aria-label="팬 보드 들어가기">{talk_icon(30)}<span>팬 보드</span></a></section>
 </div>''')
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': '2026 MLB 포스트시즌 대진표·일정', 'url': BASE + '/special/postseason-2026/', 'inLanguage': 'ko-KR'}
     write('/special/postseason-2026/', layout('2026 MLB 포스트시즌 · 챔피언십시리즈 최신 일정 (한국시간)', body, path='/special/postseason-2026/',
@@ -3390,7 +3390,7 @@ def build_specials():
                 + f'<div class="wrap"><section class="sec" id="board" style="padding-top:40px"><div class="sec-head"><h2 class="sec-title">{day.replace("-", ".")} '
                   f'<span class="kr">{len(picks)}경기 · 한국시간</span></h2><a class="more" href="/analysis/">분석 전체 →</a></div>{board}</section>'
                   f'<section class="discuss"><div><h2>오늘 밤 경기 얘기는 팬 보드에서</h2><p>응원하는 팀, 기대되는 경기, 한 줄 평까지 편하게 남겨 주세요.</p></div>'
-                  f'<a class="pill" href="/community/?topic={quote("[축구] ")}#write">{talk_icon()}글쓰기</a></section></div>')
+                  f'<a class="fb-icon" href="/community/" aria-label="팬 보드 들어가기">{talk_icon(30)}<span>팬 보드</span></a></section></div>')
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'{f["title_a"]} {f["title_b"]} · {f["kr"]}', 'url': BASE + url, 'inLanguage': 'ko-KR'}
         write(url, layout(f'{f["title_a"]} {f["title_b"]} · {f["kr"]} ({day.replace("-", ".")})', body, path=url, description=f['lede'],
               ld=[ld, breadcrumb_ld([('SPECIAL', ''), (f['title_b'], url)])], active='/analysis/'),
