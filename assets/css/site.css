@@ -2011,3 +2011,9 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
   main:has(>.m-home) .seo-home-line{font-size:13px;color:var(--mint-ink,#053c31)}
   main:has(>.m-home) .seo-home-links a{color:var(--mint-link,#00694e);font-size:13px}
 }
+
+/* Single-card rails fill the full width on phones (no empty strip on the right). */
+.fp-rail>.fp-card:only-child{flex:0 0 100%}
+@media (max-width:760px){
+  .card-grid:has(>:only-child){grid-auto-columns:100%;margin-right:0;padding-right:0}
+}
