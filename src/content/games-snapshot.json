@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-21T09:11+09:00",
+  "updated_at": "2026-12-21T09:14+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-21T09:11+09:00",
+      "checked_at": "2026-12-21T09:14+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-21T09:11+09:00",
+      "checked_at": "2026-12-21T09:14+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -139,8 +139,8 @@
           "away_name": "Oklahoma City Thunder",
           "home_name": "Atlanta Hawks",
           "status": "live",
-          "away_score": 0,
-          "home_score": 0,
+          "away_score": 3,
+          "home_score": 2,
           "source_url": "https://www.espn.com/nba/game?gameId=401910154"
         },
         {
@@ -151,10 +151,10 @@
           "home": "NO",
           "away_name": "San Antonio Spurs",
           "home_name": "New Orleans Pelicans",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": ""
+          "status": "live",
+          "away_score": 7,
+          "home_score": 4,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910155"
         },
         {
           "id": "NBA-401910156",
@@ -367,7 +367,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-21T09:11+09:00",
+      "checked_at": "2026-12-21T09:14+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -509,10 +509,10 @@
           "home": "ARI",
           "away_name": "New York Jets",
           "home_name": "Arizona Cardinals",
-          "status": "live",
+          "status": "final",
           "away_score": 35,
           "home_score": 14,
-          "source_url": "https://www.espn.com/nfl/game?gameId=401873135"
+          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873135/jets-cardinals"
         },
         {
           "id": "NFL-401873136",
@@ -569,7 +569,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-21T09:11+09:00",
+      "checked_at": "2026-12-21T09:14+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -738,7 +738,7 @@
           "away_name": "Dallas Stars",
           "home_name": "Winnipeg Jets",
           "status": "live",
-          "away_score": 3,
+          "away_score": 4,
           "home_score": 1,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401892973"
         },
