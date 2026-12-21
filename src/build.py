@@ -1285,33 +1285,21 @@ def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': lst}
 
 
-_KO_NAMES: dict = {}
-
-
-def ko_team(league: str, name: str) -> str:
-    """팀 영문 이름(또는 약자) → 한국어 짧은 이름(team-names-ko.json). 모르면 빈 문자열."""
-    if not _KO_NAMES:
-        try:
-            _KO_NAMES.update(json.loads((CONTENT / 'team-names-ko.json').read_text(encoding='utf-8')))
-        except (OSError, ValueError):
-            _KO_NAMES['_'] = {}
-    names = _KO_NAMES.get(league, {}) or {}
-    key = (name or '').strip()
-    if league == 'NBA':
-        key = nba_abbr(key) or key.upper()
-    return names.get(key.upper(), '')
+def collection_ld(name: str, path: str, description: str = '') -> dict:
+    """목록 페이지용 CollectionPage. 확인된 이름·주소·설명만 넣는다."""
+    data = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name,
+            'url': BASE + path, 'inLanguage': 'ko-KR', 'isPartOf': {'@id': f'{BASE}/#website'}}
+    if description:
+        data['description'] = description
+    return data
 
 
 def seo_title(a) -> str:
-    """검색 결과용 <title>. 보이는 제목(H1)은 그대로 두고, 부제를 붙여 길어지던 제목 대신
-    '제목 | 홈 대 원정 경기 분석' 꼴로 줄인다(홈팀이 앞). 팀 이름을 모르면 제목만 쓴다."""
-    base = a.title.rstrip(',. ')
+    """검색 결과용 <title>. 보이는 제목(H1)은 그대로 두고, 분석 글은 헤드라인만 쓴다.
+    layout()이 ' | SFANDOM'을 붙이므로 맞대결을 다시 넣지 않는다."""
     if a.kind != 'analysis':
         return a.headline
-    home, away = ko_team(a.league, getattr(a, 'home', '')), ko_team(a.league, getattr(a, 'away', ''))
-    if home and away:
-        return f'{base} | {home} 대 {away} {a.league} 경기 분석'
-    return base
+    return a.title.rstrip(',. ')
 
 
 def game_event_ld(a) -> dict:
@@ -1925,7 +1913,9 @@ def build_home():
 
 {message_box()}
 '''
-    write('/', layout('SFANDOM | Play First. Analysis Next. — 스포츠 팬 커뮤니티', body, path='/', ld=[org_ld()], active='/'))
+    write('/', layout('SFANDOM 스팬덤 | 스포츠 fandom 커뮤니티', body, path='/',
+                      description='SFANDOM(스팬덤) 스포츠 fandom 커뮤니티. KBO·MLB·NBA·축구의 경기 기록과 프리뷰·인사이트, 팬 토론을 연결합니다.',
+                      ld=[org_ld()], active='/'))
 
 
 # ───────────────────────── 글 상세 ─────────────────────────
@@ -2199,15 +2189,19 @@ def build_lists():
                     + f'<section id="method" class="sec"><h2 class="sec-title" style="font-size:56px">METHOD <span class="kr">분석은 이렇게 만듭니다</span></h2><div class="prose">{method}</div></section>',
                     '<div class="aside-box" style="margin-top:24px"><h2>REVIEW</h2><a href="/analysis/review/">경기 전 전망과 실제 결과 기록 보기 →</a></div>'
                     + (f'<div class="aside-box" style="margin-top:24px"><h2>SPECIAL</h2>{special_links()}</div>' if special_links() else '')),
-          path='/analysis/', description=lede, active='/analysis/'))
+          path='/analysis/', description=lede, active='/analysis/',
+          ld=[collection_ld('ANALYSIS · 경기 분석', '/analysis/', lede), breadcrumb_ld([('ANALYSIS', '/analysis/')])]))
     write('/analysis/mlb/', layout('MLB 분석', page_head('MLB <span class="accent">ANALYSIS</span>', '선발 매치업과 순위 경쟁을 중심으로 본 MLB 경기 프리뷰.', [('ANALYSIS', '/analysis/'), ('MLB', '')],
           tabs([('전체', '/analysis/'), ('NBA', '/analysis/nba/'), ('MLB', '/analysis/mlb/'), ('복기 리포트', '/analysis/review/')], '/analysis/mlb/'))
           + two_col(item_list([a for a in an if a.league == 'MLB']), latest_box('analysis')),
           path='/analysis/mlb/', description='MLB 경기 프리뷰와 분석을 한국시간 기준으로 모았어요. 선발 매치업, 최근 흐름, 순위 경쟁을 경기마다 정리해요.', active='/analysis/'))
+    nba_an_desc = 'NBA 2026-27 정규시즌 경기 프리뷰와 분석을 한국시간 기준으로 모았어요. 두 팀 성적, 상대 전적, 최근 경기력, 동기부여를 경기마다 정리해요.'
     write('/analysis/nba/', layout('NBA 경기 분석·프리뷰 (한국시간)', page_head('NBA <span class="accent">ANALYSIS</span>', '새 시즌 주요 경기를 경기 전 구도 중심으로 정리한 NBA 프리뷰.', [('ANALYSIS', '/analysis/'), ('NBA', '')],
           tabs([('전체', '/analysis/'), ('NBA', '/analysis/nba/'), ('MLB', '/analysis/mlb/'), ('복기 리포트', '/analysis/review/')], '/analysis/nba/'))
           + two_col(item_list([a for a in an if a.league == 'NBA']), latest_box('analysis')),
-          path='/analysis/nba/', description='NBA 2026-27 정규시즌 경기 프리뷰와 분석을 한국시간 기준으로 모았어요. 두 팀 성적, 상대 전적, 최근 경기력, 동기부여를 경기마다 정리해요.', active='/analysis/'))
+          path='/analysis/nba/', description=nba_an_desc, active='/analysis/',
+          ld=[collection_ld('NBA 경기 분석·프리뷰 (한국시간)', '/analysis/nba/', nba_an_desc),
+              breadcrumb_ld([('ANALYSIS', '/analysis/'), ('NBA', '/analysis/nba/')])]))
     # 자동 복기: 경기 전에 pick을 남긴 분석 중 끝난 경기를 결과와 대조해 덧붙인다(손으로 쓴 기록은 그대로 유지).
     auto_recs = []
     _af = (SITE.get('analysis_record_base') or {}).get('auto_from', '')
@@ -2775,11 +2769,21 @@ def build_static():
 
 # ───────────────────────── 옛 주소 연결 ─────────────────────────
 # ───────────────────────── sitemap · robots · search ─────────────────────────
+def write_indexnow_key():
+    """IndexNow 소유 확인 파일을 사이트 루트에 둔다. 내용은 키 한 줄뿐이다."""
+    cfg = json.loads((CONTENT / 'indexnow.json').read_text(encoding='utf-8'))
+    key = str(cfg.get('key', '')).strip()
+    if not re.fullmatch(r'[0-9a-f]{32}', key):
+        raise SystemExit('indexnow.json key must be 32 lowercase hex characters')
+    (ROOT / f'{key}.txt').write_text(key, encoding='utf-8')
+
+
 def build_meta_files():
     urls = ''.join(f'  <url><loc>{BASE}{p["url"]}</loc><lastmod>{p["lastmod"]}</lastmod></url>\n' for p in sorted(PAGES, key=lambda p: p['url']))
     (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /search/\nDisallow: /README.md\nDisallow: /CLAUDE.md\nDisallow: /AGENTS.md\nDisallow: /.github/\n\nSitemap: {BASE}/sitemap.xml\n', encoding='utf-8')
     (ROOT / 'search-index.json').write_text(json.dumps(sorted(SEARCH, key=lambda s: s['d'], reverse=True), ensure_ascii=False), encoding='utf-8')
+    write_indexnow_key()
 
 
 WEEKLY_DIR = CONTENT / 'weekly'
