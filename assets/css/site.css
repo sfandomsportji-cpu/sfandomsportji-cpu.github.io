@@ -1789,7 +1789,7 @@ h1,h2,h3,h4,b,strong{font-weight:400}
 .m-home,.m-foot{display:none}
 @media(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
 main:has(>.m-home){background:#f4f4f1;color:#111216;display:block;word-break:keep-all}
-main:has(>.m-home)>:not(.hero):not(.m-mag):not(.m-home){display:none!important}
+main:has(>.m-home)>:not(.hero):not(.m-mag):not(.m-home):not(.seo-home){display:none!important}
 main>.hero{display:block!important;position:relative;height:150px!important;min-height:0!important;overflow:hidden}
 main>.hero>.top-stories,main>.hero .hero-badge,main>.hero .hero-play,main>.hero .hero-copy>p,main>.hero .hero-copy>div,main>.hero .hero-credit{display:none!important}
 main>.hero>.hero-media{position:absolute!important;inset:0!important;height:100%!important}
@@ -1997,3 +1997,17 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
  section[aria-labelledby="newsTitle"] .news-list .nl:has(>.nl-logos)>.t{grid-column:1}
 }
 .news-lead .thumb.photo{flex:0 0 auto}
+
+/* Homepage SEO intro line and analysis hub intro. Keep the existing H1 hierarchy. */
+.seo-home{padding-top:18px;padding-bottom:6px}
+.seo-home-line{margin:0;font-size:15px;letter-spacing:.02em;color:var(--text-3)}
+.seo-home-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:8px}
+.seo-home-links a{color:var(--text);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.seo-intro{padding-top:18px}
+.seo-intro p{margin:0;max-width:760px;font-size:16px;line-height:1.7;color:var(--text-3)}
+.seo-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media screen and (max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  main:has(>.m-home)>.seo-home{display:block!important;order:1;width:100%;margin:12px 0 8px;padding-top:0;padding-bottom:0}
+  main:has(>.m-home) .seo-home-line{font-size:13px;color:var(--mint-ink,#053c31)}
+  main:has(>.m-home) .seo-home-links a{color:var(--mint-link,#00694e);font-size:13px}
+}
