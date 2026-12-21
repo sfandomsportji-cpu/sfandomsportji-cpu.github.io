@@ -1965,3 +1965,9 @@ body:has(#main[data-mint="/news/"]) .m-foot .m-privacy{font-size:13px;color:#4c5
 .fp-line{font-size:14.5px;line-height:1.55;color:var(--text-3)}
 .fp-more{margin-top:6px;font-size:13px;letter-spacing:.1em;color:var(--red)}
 .fp-src{font-size:13px;line-height:1.7;color:var(--muted)}.fp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Home news list: team logos on analysis fill-in items. */
+.news-list .nl .nl-logos{display:flex;align-items:center;gap:8px;flex-shrink:0;width:176px;justify-content:center}
+.news-list .nl .nl-logos .tlogo-wrap{width:64px;height:64px;min-width:64px}
+.news-list .nl .nl-logos i{font-style:normal;font-size:12px;font-weight:800;color:#8f95a3;letter-spacing:.06em}
+@media(max-width:760px){.news-list .nl .nl-logos{width:120px;gap:5px}.news-list .nl .nl-logos .tlogo-wrap{width:44px;height:44px;min-width:44px}}
