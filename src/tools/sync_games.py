@@ -101,6 +101,7 @@ def parse_event(league: str, event: dict) -> dict | None:
             "away": away_code,
             "home": home_code,
             "away_name": str(away["team"].get("displayName", away_code))[:90],
+            "venue_name": str((competition.get("venue") or {}).get("fullName") or "")[:150] if isinstance(competition.get("venue"), dict) else "",
             "home_name": str(home["team"].get("displayName", home_code))[:90],
             "status": status,
             "away_score": away_score,

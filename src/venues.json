@@ -1,0 +1,766 @@
+{
+  "venues": {
+    "잠실학생체육관": {
+      "streetAddress": "올림픽로 25",
+      "addressLocality": "서울특별시 송파구",
+      "addressCountry": "KR"
+    },
+    "안양 정관장 아레나": {
+      "streetAddress": "평촌대로 389",
+      "addressLocality": "안양시 동안구",
+      "addressCountry": "KR"
+    },
+    "수원 KT 소닉붐 아레나": {
+      "streetAddress": "서수원로577번길 171",
+      "addressLocality": "수원시 권선구",
+      "addressCountry": "KR"
+    },
+    "수원체육관": {
+      "streetAddress": "경수대로 893",
+      "addressLocality": "수원시 장안구",
+      "addressCountry": "KR"
+    },
+    "대전충무체육관": {
+      "streetAddress": "대종로 373",
+      "addressLocality": "대전광역시 중구",
+      "addressCountry": "KR"
+    },
+    "이충문화체육관": {
+      "streetAddress": "장안웃길 149",
+      "addressLocality": "평택시",
+      "addressCountry": "KR"
+    },
+    "유관순체육관": {
+      "streetAddress": "번영로 208",
+      "addressLocality": "천안시 서북구",
+      "addressCountry": "KR"
+    },
+    "광주 SOOP 스타디움": {
+      "streetAddress": "금화로 278",
+      "addressLocality": "전남광주통합특별시 서구",
+      "addressCountry": "KR"
+    },
+    "삼산월드체육관": {
+      "streetAddress": "체육관로 60",
+      "addressLocality": "인천광역시 부평구",
+      "addressCountry": "KR"
+    },
+    "김천실내체육관": {
+      "streetAddress": "운동장길 1",
+      "addressLocality": "김천시",
+      "addressCountry": "KR"
+    },
+    "인천도원체육관": {
+      "streetAddress": "샛골로41번길 10",
+      "addressLocality": "인천광역시 중구",
+      "addressCountry": "KR"
+    },
+    "부천체육관": {
+      "streetAddress": "석천로 293",
+      "addressLocality": "부천시 원미구",
+      "addressCountry": "KR"
+    },
+    "Frost Bank Center": {
+      "streetAddress": "1 Frost Bank Center Drive",
+      "addressLocality": "San Antonio",
+      "addressCountry": "US",
+      "addressRegion": "TX",
+      "postalCode": "78219"
+    },
+    "Scotiabank Arena": {
+      "streetAddress": "40 Bay Street",
+      "addressLocality": "Toronto",
+      "addressCountry": "CA",
+      "addressRegion": "ON",
+      "postalCode": "M5J 2X2"
+    },
+    "Target Center": {
+      "streetAddress": "600 First Avenue North",
+      "addressLocality": "Minneapolis",
+      "addressCountry": "US",
+      "addressRegion": "MN",
+      "postalCode": "55403"
+    },
+    "Madison Square Garden": {
+      "streetAddress": "4 Pennsylvania Plaza",
+      "addressLocality": "New York",
+      "addressCountry": "US",
+      "addressRegion": "NY",
+      "postalCode": "10001"
+    },
+    "Xfinity Mobile Arena": {
+      "streetAddress": "3601 South Broad Street",
+      "addressLocality": "Philadelphia",
+      "addressCountry": "US",
+      "addressRegion": "PA",
+      "postalCode": "19148"
+    },
+    "Paycom Center": {
+      "streetAddress": "100 West Reno Avenue",
+      "addressLocality": "Oklahoma City",
+      "addressCountry": "US",
+      "addressRegion": "OK",
+      "postalCode": "73102"
+    },
+    "Toyota Center": {
+      "streetAddress": "1510 Polk Street",
+      "addressLocality": "Houston",
+      "addressCountry": "US",
+      "addressRegion": "TX",
+      "postalCode": "77002"
+    },
+    "Moda Center": {
+      "streetAddress": "1 North Center Court Street",
+      "addressLocality": "Portland",
+      "addressCountry": "US",
+      "addressRegion": "OR",
+      "postalCode": "97227"
+    },
+    "Mortgage Matchup Center": {
+      "streetAddress": "201 East Jefferson Street",
+      "addressLocality": "Phoenix",
+      "addressCountry": "US",
+      "addressRegion": "AZ",
+      "postalCode": "85004"
+    },
+    "United Center": {
+      "streetAddress": "1901 West Madison Street",
+      "addressLocality": "Chicago",
+      "addressCountry": "US",
+      "addressRegion": "IL",
+      "postalCode": "60612"
+    },
+    "Kaseya Center": {
+      "streetAddress": "601 Biscayne Boulevard",
+      "addressLocality": "Miami",
+      "addressCountry": "US",
+      "addressRegion": "FL",
+      "postalCode": "33132"
+    },
+    "Ball Arena": {
+      "streetAddress": "1000 Chopper Circle",
+      "addressLocality": "Denver",
+      "addressCountry": "US",
+      "addressRegion": "CO",
+      "postalCode": "80204"
+    },
+    "Smoothie King Center": {
+      "streetAddress": "1501 Dave Dixon Drive",
+      "addressLocality": "New Orleans",
+      "addressCountry": "US",
+      "addressRegion": "LA",
+      "postalCode": "70113"
+    },
+    "Barclays Center": {
+      "streetAddress": "620 Atlantic Avenue",
+      "addressLocality": "Brooklyn",
+      "addressCountry": "US",
+      "addressRegion": "NY",
+      "postalCode": "11217"
+    },
+    "Spectrum Center": {
+      "streetAddress": "333 East Trade Street",
+      "addressLocality": "Charlotte",
+      "addressCountry": "US",
+      "addressRegion": "NC",
+      "postalCode": "28202"
+    },
+    "Kia Center": {
+      "streetAddress": "400 West Church Street",
+      "addressLocality": "Orlando",
+      "addressCountry": "US",
+      "addressRegion": "FL",
+      "postalCode": "32801"
+    },
+    "American Airlines Center": {
+      "streetAddress": "2500 Victory Avenue",
+      "addressLocality": "Dallas",
+      "addressCountry": "US",
+      "addressRegion": "TX",
+      "postalCode": "75219"
+    },
+    "Chase Center": {
+      "streetAddress": "1 Warriors Way",
+      "addressLocality": "San Francisco",
+      "addressCountry": "US",
+      "addressRegion": "CA",
+      "postalCode": "94158"
+    },
+    "Intuit Dome": {
+      "streetAddress": "3930 West Century Boulevard",
+      "addressLocality": "Inglewood",
+      "addressCountry": "US",
+      "addressRegion": "CA",
+      "postalCode": "90303"
+    },
+    "Capital One Arena": {
+      "streetAddress": "601 F Street NW",
+      "addressLocality": "Washington",
+      "addressCountry": "US",
+      "addressRegion": "DC",
+      "postalCode": "20004"
+    },
+    "Crypto.com Arena": {
+      "streetAddress": "1111 South Figueroa Street",
+      "addressLocality": "Los Angeles",
+      "addressCountry": "US",
+      "addressRegion": "CA",
+      "postalCode": "90015"
+    },
+    "Fiserv Forum": {
+      "streetAddress": "1111 Vel R Phillips Avenue",
+      "addressLocality": "Milwaukee",
+      "addressCountry": "US",
+      "addressRegion": "WI",
+      "postalCode": "53203"
+    },
+    "Golden 1 Center": {
+      "streetAddress": "500 David J Stern Walk",
+      "addressLocality": "Sacramento",
+      "addressCountry": "US",
+      "addressRegion": "CA",
+      "postalCode": "95814"
+    },
+    "Hinkle Fieldhouse": {
+      "streetAddress": "510 West 49th Street",
+      "addressLocality": "Indianapolis",
+      "addressCountry": "US",
+      "addressRegion": "IN",
+      "postalCode": "46208"
+    },
+    "Gainbridge Fieldhouse": {
+      "streetAddress": "125 South Pennsylvania Street",
+      "addressLocality": "Indianapolis",
+      "addressCountry": "US",
+      "addressRegion": "IN",
+      "postalCode": "46204"
+    },
+    "TD Garden": {
+      "streetAddress": "100 Legends Way",
+      "addressLocality": "Boston",
+      "addressCountry": "US",
+      "addressRegion": "MA",
+      "postalCode": "02114"
+    },
+    "Little Caesars Arena": {
+      "streetAddress": "2645 Woodward Avenue",
+      "addressLocality": "Detroit",
+      "addressCountry": "US",
+      "addressRegion": "MI",
+      "postalCode": "48201"
+    },
+    "FedExForum": {
+      "streetAddress": "191 Beale Street",
+      "addressLocality": "Memphis",
+      "addressCountry": "US",
+      "addressRegion": "TN",
+      "postalCode": "38103"
+    },
+    "State Farm Arena": {
+      "streetAddress": "1 State Farm Drive",
+      "addressLocality": "Atlanta",
+      "addressCountry": "US",
+      "addressRegion": "GA",
+      "postalCode": "30303"
+    },
+    "Rocket Arena": {
+      "streetAddress": "1 Center Court",
+      "addressLocality": "Cleveland",
+      "addressCountry": "US",
+      "addressRegion": "OH",
+      "postalCode": "44115"
+    },
+    "Estadio Abanca Balaídos": {
+      "streetAddress": "Avenida de Balaídos s/n",
+      "addressLocality": "Vigo",
+      "addressCountry": "ES"
+    },
+    "Allianz Stadium": {
+      "streetAddress": "Corso Gaetano Scirea 50",
+      "addressLocality": "Torino",
+      "addressCountry": "IT"
+    },
+    "Georgios Karaiskakis Stadium": {
+      "streetAddress": "Karaoli ke Dimitriou",
+      "addressLocality": "Piraeus",
+      "addressCountry": "GR"
+    },
+    "Doosan Arena": {
+      "streetAddress": "Štruncovy sady 3",
+      "addressLocality": "Plzeň",
+      "addressCountry": "CZ"
+    },
+    "Weserstadion": {
+      "streetAddress": "Franz-Böhmert-Straße 1",
+      "addressLocality": "Bremen",
+      "addressCountry": "DE"
+    },
+    "Stade Francis-Le Blé": {
+      "streetAddress": "26 Route de Quimper",
+      "addressLocality": "Brest",
+      "addressCountry": "FR"
+    },
+    "Estadi Ciutat de València": {
+      "streetAddress": "Carrer de Sant Vicent de Paül 44",
+      "addressLocality": "València",
+      "addressCountry": "ES"
+    },
+    "The City Ground": {
+      "streetAddress": "Pavilion Road",
+      "addressLocality": "West Bridgford",
+      "addressCountry": "GB"
+    },
+    "Stadio Pier Luigi Penzo": {
+      "streetAddress": "Fondamenta Sant'Elena 5",
+      "addressLocality": "Venezia",
+      "addressCountry": "IT"
+    },
+    "Estadio Martínez Valero": {
+      "streetAddress": "Avenida Manuel Martínez Valero 3",
+      "addressLocality": "Elche",
+      "addressCountry": "ES"
+    },
+    "Stadio Giuseppe Meazza": {
+      "streetAddress": "Piazzale Angelo Moratti",
+      "addressLocality": "Milano",
+      "addressCountry": "IT"
+    },
+    "Parc des Princes": {
+      "streetAddress": "24 Rue du Commandant Guilbaud",
+      "addressLocality": "Paris",
+      "addressCountry": "FR"
+    },
+    "Estadio Santiago Bernabéu": {
+      "streetAddress": "Avenida de Concha Espina 1",
+      "addressLocality": "Madrid",
+      "addressCountry": "ES"
+    },
+    "Emirates Stadium": {
+      "streetAddress": "Hornsey Road",
+      "addressLocality": "London",
+      "addressCountry": "GB"
+    },
+    "Stadio Giuseppe Sinigaglia": {
+      "streetAddress": "Viale Giuseppe Sinigaglia 2",
+      "addressLocality": "Como",
+      "addressCountry": "IT"
+    },
+    "Estadio Abanca Riazor": {
+      "streetAddress": "Rúa Manuel Murguía s/n",
+      "addressLocality": "A Coruña",
+      "addressCountry": "ES"
+    },
+    "Hill Dickinson Stadium": {
+      "streetAddress": "Bramley-Moore Dock, Regent Road",
+      "addressLocality": "Liverpool",
+      "addressCountry": "GB"
+    },
+    "Craven Cottage": {
+      "streetAddress": "Stevenage Road",
+      "addressLocality": "London",
+      "addressCountry": "GB"
+    },
+    "Stadium of Light": {
+      "streetAddress": "Stadium Way",
+      "addressLocality": "Sunderland",
+      "addressCountry": "GB"
+    },
+    "Estádio do Dragão": {
+      "streetAddress": "Via Futebol Clube do Porto",
+      "addressLocality": "Porto",
+      "addressCountry": "PT"
+    },
+    "BayArena": {
+      "streetAddress": "Bismarckstraße 122-124",
+      "addressLocality": "Leverkusen",
+      "addressCountry": "DE"
+    },
+    "Stadio Brianteo": {
+      "streetAddress": "Via Franco Tognini 4",
+      "addressLocality": "Monza",
+      "addressCountry": "IT"
+    },
+    "Villa Park": {
+      "streetAddress": "Trinity Road",
+      "addressLocality": "Birmingham",
+      "addressCountry": "GB"
+    },
+    "Spotify Camp Nou": {
+      "streetAddress": "Carrer d'Arístides Maillol 12",
+      "addressLocality": "Barcelona",
+      "addressCountry": "ES"
+    },
+    "Vitality Stadium": {
+      "streetAddress": "Kings Park",
+      "addressLocality": "Bournemouth",
+      "addressCountry": "GB"
+    },
+    "Elland Road": {
+      "streetAddress": "Elland Road",
+      "addressLocality": "Leeds",
+      "addressCountry": "GB"
+    },
+    "BC Place": {
+      "streetAddress": "777 Pacific Boulevard",
+      "addressLocality": "Vancouver",
+      "addressCountry": "CA",
+      "addressRegion": "BC",
+      "postalCode": "V6B 4Y8"
+    },
+    "AEK Arena": {
+      "streetAddress": "Fokon 11",
+      "addressLocality": "Nea Filadelfeia",
+      "addressCountry": "GR"
+    },
+    "Allianz Arena": {
+      "streetAddress": "Werner-Heisenberg-Allee 25",
+      "addressLocality": "München",
+      "addressCountry": "DE"
+    },
+    "Old Trafford": {
+      "streetAddress": "Sir Matt Busby Way",
+      "addressLocality": "Manchester",
+      "addressCountry": "GB"
+    },
+    "Stadio Diego Armando Maradona": {
+      "streetAddress": "Piazzale Vincenzo Tecchio",
+      "addressLocality": "Napoli",
+      "addressCountry": "IT"
+    },
+    "Stadio Olimpico": {
+      "streetAddress": "Viale dei Gladiatori",
+      "addressLocality": "Roma",
+      "addressCountry": "IT"
+    },
+    "Viking Stadion": {
+      "streetAddress": "Jåttåvågeveien 11A",
+      "addressLocality": "Stavanger",
+      "addressCountry": "NO"
+    },
+    "Estadio de la Cerámica": {
+      "streetAddress": "Carrer de Blasco Ibáñez 2",
+      "addressLocality": "Vila-real",
+      "addressCountry": "ES"
+    },
+    "Estadio La Cartuja de Sevilla": {
+      "streetAddress": "Isla de la Cartuja, Sector Norte",
+      "addressLocality": "Sevilla",
+      "addressCountry": "ES"
+    },
+    "Signal Iduna Park": {
+      "streetAddress": "Strobelallee 50",
+      "addressLocality": "Dortmund",
+      "addressCountry": "DE"
+    },
+    "Oberösterreich Arena": {
+      "streetAddress": "Ziegeleistraße 76a",
+      "addressLocality": "Linz",
+      "addressCountry": "AT"
+    },
+    "Stade Bollaert-Delelis": {
+      "streetAddress": "Avenue Alfred Maës",
+      "addressLocality": "Lens",
+      "addressCountry": "FR"
+    },
+    "Anfield": {
+      "streetAddress": "Anfield Road",
+      "addressLocality": "Liverpool",
+      "addressCountry": "GB"
+    },
+    "Philips Stadion": {
+      "streetAddress": "Frederiklaan 10A",
+      "addressLocality": "Eindhoven",
+      "addressCountry": "NL"
+    },
+    "Národný futbalový štadión": {
+      "streetAddress": "Viktora Tegelhoffa 4",
+      "addressLocality": "Bratislava",
+      "addressCountry": "SK"
+    },
+    "MHP Arena": {
+      "streetAddress": "Mercedesstraße 87",
+      "addressLocality": "Stuttgart",
+      "addressCountry": "DE"
+    },
+    "GEHA Field at Arrowhead Stadium": {
+      "streetAddress": "1 Arrowhead Drive",
+      "addressLocality": "Kansas City",
+      "addressCountry": "US",
+      "addressRegion": "MO",
+      "postalCode": "64129"
+    },
+    "Lincoln Financial Field": {
+      "streetAddress": "1 Lincoln Financial Field Way",
+      "addressLocality": "Philadelphia",
+      "addressCountry": "US",
+      "addressRegion": "PA",
+      "postalCode": "19148"
+    },
+    "Soldier Field": {
+      "streetAddress": "1410 Special Olympics Drive",
+      "addressLocality": "Chicago",
+      "addressCountry": "US",
+      "addressRegion": "IL",
+      "postalCode": "60605"
+    },
+    "Empower Field at Mile High": {
+      "streetAddress": "1701 Bryant Street",
+      "addressLocality": "Denver",
+      "addressCountry": "US",
+      "addressRegion": "CO",
+      "postalCode": "80204"
+    },
+    "Lumen Field": {
+      "streetAddress": "800 Occidental Avenue South",
+      "addressLocality": "Seattle",
+      "addressCountry": "US",
+      "addressRegion": "WA",
+      "postalCode": "98134"
+    },
+    "Amerant Bank Arena": {
+      "streetAddress": "1 Panther Parkway",
+      "addressLocality": "Sunrise",
+      "addressCountry": "US",
+      "addressRegion": "FL",
+      "postalCode": "33323"
+    },
+    "Rogers Arena": {
+      "streetAddress": "800 Griffiths Way",
+      "addressLocality": "Vancouver",
+      "addressCountry": "CA",
+      "addressRegion": "BC",
+      "postalCode": "V6B 0N8"
+    },
+    "T-Mobile Arena": {
+      "streetAddress": "3780 South Las Vegas Boulevard",
+      "addressLocality": "Las Vegas",
+      "addressCountry": "US",
+      "addressRegion": "NV",
+      "postalCode": "89109"
+    },
+    "Benchmark International Arena": {
+      "streetAddress": "401 Channelside Drive",
+      "addressLocality": "Tampa",
+      "addressCountry": "US",
+      "addressRegion": "FL",
+      "postalCode": "33602"
+    },
+    "UBS Arena": {
+      "streetAddress": "2400 Hempstead Turnpike",
+      "addressLocality": "Elmont",
+      "addressCountry": "US",
+      "addressRegion": "NY",
+      "postalCode": "11003"
+    },
+    "PPG Paints Arena": {
+      "streetAddress": "1001 Fifth Avenue",
+      "addressLocality": "Pittsburgh",
+      "addressCountry": "US",
+      "addressRegion": "PA",
+      "postalCode": "15219"
+    },
+    "Nationwide Arena": {
+      "streetAddress": "200 West Nationwide Boulevard",
+      "addressLocality": "Columbus",
+      "addressCountry": "US",
+      "addressRegion": "OH",
+      "postalCode": "43215"
+    },
+    "Bridgestone Arena": {
+      "streetAddress": "501 Broadway",
+      "addressLocality": "Nashville",
+      "addressCountry": "US",
+      "addressRegion": "TN",
+      "postalCode": "37203"
+    },
+    "Grand Casino Arena": {
+      "streetAddress": "199 West Kellogg Boulevard",
+      "addressLocality": "Saint Paul",
+      "addressCountry": "US",
+      "addressRegion": "MN",
+      "postalCode": "55102"
+    },
+    "Honda Center": {
+      "streetAddress": "2695 East Katella Avenue",
+      "addressLocality": "Anaheim",
+      "addressCountry": "US",
+      "addressRegion": "CA",
+      "postalCode": "92806"
+    },
+    "Climate Pledge Arena": {
+      "streetAddress": "334 1st Avenue North",
+      "addressLocality": "Seattle",
+      "addressCountry": "US",
+      "addressRegion": "WA",
+      "postalCode": "98109"
+    }
+  },
+  "fixtures": {
+    "2026-11-18 삼성 vs LG": "잠실학생체육관",
+    "2026-11-19 정관장 vs KCC": "안양 정관장 아레나",
+    "2026-11-19 KT vs SK": "수원 KT 소닉붐 아레나",
+    "2026-11-17 한국전력 vs OK저축은행": "수원체육관",
+    "2026-11-18 삼성화재 vs 우리카드": "대전충무체육관",
+    "2026-11-19 KB손해보험 vs 대한항공": "이충문화체육관",
+    "2026-11-20 현대캐피탈 vs 한국전력": "유관순체육관",
+    "2026-11-18 SOOP vs 현대건설": "광주 SOOP 스타디움",
+    "2026-11-19 흥국생명 vs GS칼텍스": "삼산월드체육관",
+    "2026-11-20 한국도로공사 vs IBK기업은행": "김천실내체육관",
+    "2026-11-18 San Antonio Spurs vs Detroit Pistons": "Frost Bank Center",
+    "2026-11-18 Toronto Raptors vs New York Knicks": "Scotiabank Arena",
+    "2026-11-18 Minnesota Timberwolves vs Portland Trail Blazers": "Target Center",
+    "2026-11-26 New York Knicks vs Cleveland Cavaliers": "Madison Square Garden",
+    "2026-11-26 Philadelphia 76ers vs Miami Heat": "Xfinity Mobile Arena",
+    "2026-11-26 Oklahoma City Thunder vs Minnesota Timberwolves": "Paycom Center",
+    "2026-11-26 Houston Rockets vs Phoenix Suns": "Toyota Center",
+    "2026-11-26 Portland Trail Blazers vs San Antonio Spurs": "Moda Center",
+    "2026-12-02 Phoenix Suns vs LA Clippers": "Mortgage Matchup Center",
+    "2026-12-02 Philadelphia 76ers vs Memphis Grizzlies": "Xfinity Mobile Arena",
+    "2026-12-02 Portland Trail Blazers vs Minnesota Timberwolves": "Moda Center",
+    "2026-12-02 Chicago Bulls vs New York Knicks": "United Center",
+    "2026-12-04 Chicago Bulls vs Cleveland Cavaliers": "United Center",
+    "2026-12-04 Portland Trail Blazers vs Utah Jazz": "Moda Center",
+    "2026-12-04 Miami Heat vs Washington Wizards": "Kaseya Center",
+    "2026-12-07 Minnesota Timberwolves vs LA Clippers": "Target Center",
+    "2026-12-07 Oklahoma City Thunder vs Los Angeles Lakers": "Paycom Center",
+    "2026-12-07 Denver Nuggets vs Sacramento Kings": "Ball Arena",
+    "2026-12-08 Chicago Bulls vs Brooklyn Nets": "United Center",
+    "2026-12-08 New Orleans Pelicans vs Golden State Warriors": "Smoothie King Center",
+    "2026-12-11 Brooklyn Nets vs New Orleans Pelicans": "Barclays Center",
+    "2026-12-11 Charlotte Hornets vs New York Knicks": "Spectrum Center",
+    "2026-12-11 Orlando Magic vs Chicago Bulls": "Kia Center",
+    "2026-12-11 Miami Heat vs Cleveland Cavaliers": "Kaseya Center",
+    "2026-12-11 Dallas Mavericks vs Portland Trail Blazers": "American Airlines Center",
+    "2026-12-11 Golden State Warriors vs Denver Nuggets": "Chase Center",
+    "2026-12-11 Philadelphia 76ers vs Detroit Pistons": "Xfinity Mobile Arena",
+    "2026-12-11 LA Clippers vs Houston Rockets": "Intuit Dome",
+    "2026-12-11 Washington Wizards vs Indiana Pacers": "Capital One Arena",
+    "2026-12-11 Los Angeles Lakers vs Utah Jazz": "Crypto.com Arena",
+    "2026-12-11 Milwaukee Bucks vs Toronto Raptors": "Fiserv Forum",
+    "2026-12-11 Sacramento Kings vs Minnesota Timberwolves": "Golden 1 Center",
+    "2026-12-11 Phoenix Suns vs Oklahoma City Thunder": "Mortgage Matchup Center",
+    "2026-12-12 Boston Celtics vs San Antonio Spurs": "Hinkle Fieldhouse",
+    "2026-12-14 Brooklyn Nets vs Boston Celtics": "Barclays Center",
+    "2026-12-14 Indiana Pacers vs Detroit Pistons": "Gainbridge Fieldhouse",
+    "2026-12-14 Sacramento Kings vs New Orleans Pelicans": "Golden 1 Center",
+    "2026-12-18 Denver Nuggets vs Atlanta Hawks": "Ball Arena",
+    "2026-12-18 Philadelphia 76ers vs Dallas Mavericks": "Xfinity Mobile Arena",
+    "2026-12-18 Indiana Pacers vs Portland Trail Blazers": "Gainbridge Fieldhouse",
+    "2026-12-19 Brooklyn Nets vs Orlando Magic": "Barclays Center",
+    "2026-12-19 Boston Celtics vs Utah Jazz": "TD Garden",
+    "2026-12-19 Charlotte Hornets vs Oklahoma City Thunder": "Spectrum Center",
+    "2026-12-19 Detroit Pistons vs Cleveland Cavaliers": "Little Caesars Arena",
+    "2026-12-19 Memphis Grizzlies vs Houston Rockets": "FedExForum",
+    "2026-12-19 Miami Heat vs LA Clippers": "Kaseya Center",
+    "2026-12-19 Milwaukee Bucks vs Phoenix Suns": "Fiserv Forum",
+    "2026-12-19 Minnesota Timberwolves vs Los Angeles Lakers": "Target Center",
+    "2026-12-19 New Orleans Pelicans vs Sacramento Kings": "Smoothie King Center",
+    "2026-12-19 San Antonio Spurs vs Chicago Bulls": "Frost Bank Center",
+    "2026-12-19 Toronto Raptors vs Golden State Warriors": "Scotiabank Arena",
+    "2026-12-19 Washington Wizards vs New York Knicks": "Capital One Arena",
+    "2026-12-21 Atlanta Hawks vs Oklahoma City Thunder": "State Farm Arena",
+    "2026-12-21 Boston Celtics vs Detroit Pistons": "TD Garden",
+    "2026-12-21 LA Clippers vs Indiana Pacers": "Intuit Dome",
+    "2026-12-21 Milwaukee Bucks vs Golden State Warriors": "Fiserv Forum",
+    "2026-12-21 New Orleans Pelicans vs San Antonio Spurs": "Smoothie King Center",
+    "2026-12-22 Miami Heat vs Chicago Bulls": "Kaseya Center",
+    "2026-12-22 LA Clippers vs Denver Nuggets": "Intuit Dome",
+    "2026-12-22 Los Angeles Lakers vs Indiana Pacers": "Crypto.com Arena",
+    "2026-12-22 New Orleans Pelicans vs Memphis Grizzlies": "Smoothie King Center",
+    "2026-12-22 San Antonio Spurs vs Milwaukee Bucks": "Frost Bank Center",
+    "2026-12-22 Cleveland Cavaliers vs New York Knicks": "Rocket Arena",
+    "2026-12-22 Charlotte Hornets vs Philadelphia 76ers": "Spectrum Center",
+    "2026-12-22 Minnesota Timberwolves vs Phoenix Suns": "Target Center",
+    "2026-12-22 Brooklyn Nets vs Portland Trail Blazers": "Barclays Center",
+    "2026-12-22 Orlando Magic vs Sacramento Kings": "Kia Center",
+    "2026-11-27 셀타 비고 vs 본머스": "Estadio Abanca Balaídos",
+    "2026-11-27 유벤투스 vs 오모니아": "Allianz Stadium",
+    "2026-11-27 올림피아코스 vs AC 밀란": "Georgios Karaiskakis Stadium",
+    "2026-11-27 빅토리아 플젠 vs 벤피카": "Doosan Arena",
+    "2026-11-28 베르더 브레멘 vs 묀헨글라트바흐": "Weserstadion",
+    "2026-11-28 브레스트 vs 파리FC": "Stade Francis-Le Blé",
+    "2026-11-28 레반테 vs 라싱 산탄데르": "Estadi Ciutat de València",
+    "2026-11-28 노팅엄 포레스트 vs 첼시": "The City Ground",
+    "2026-11-28 베네치아 vs 볼로냐": "Stadio Pier Luigi Penzo",
+    "2026-11-29 엘체 vs 아틀레티코 마드리드": "Estadio Martínez Valero",
+    "2026-11-29 인테르 vs 제노아": "Stadio Giuseppe Meazza",
+    "2026-11-29 파리 생제르맹 vs 로리앙": "Parc des Princes",
+    "2026-11-29 레알 마드리드 vs 알라베스": "Estadio Santiago Bernabéu",
+    "2026-11-30 아스널 vs 맨시티": "Emirates Stadium",
+    "2026-11-30 코모 vs 유벤투스": "Stadio Giuseppe Sinigaglia",
+    "2026-11-30 데포르티보 vs 바르셀로나": "Estadio Abanca Riazor",
+    "2026-11-29 에버턴 vs 리버풀": "Hill Dickinson Stadium",
+    "2026-11-29 풀럼 vs 본머스": "Craven Cottage",
+    "2026-11-29 선덜랜드 vs 토트넘": "Stadium of Light",
+    "2026-11-30 포르투 vs 스포르팅": "Estádio do Dragão",
+    "2026-12-05 레버쿠젠 vs 묀헨글라트바흐": "BayArena",
+    "2026-12-05 몬차 vs 코모": "Stadio Brianteo",
+    "2026-12-06 애스턴 빌라 vs 크리스털 팰리스": "Villa Park",
+    "2026-12-06 바르셀로나 vs 셀타 비고": "Spotify Camp Nou",
+    "2026-12-06 본머스 vs 헐 시티": "Vitality Stadium",
+    "2026-12-06 리즈 vs 입스위치": "Elland Road",
+    "2026-12-07 밴쿠버 vs 산호세": "BC Place",
+    "2026-12-09 AEK 아테네 vs 갈라타사라이": "AEK Arena",
+    "2026-12-09 애스턴 빌라 vs PSG": "Villa Park",
+    "2026-12-09 바르셀로나 vs 맨시티": "Spotify Camp Nou",
+    "2026-12-09 바이에른 뮌헨 vs 슬라비아": "Allianz Arena",
+    "2026-12-09 맨유 vs 라이프치히": "Old Trafford",
+    "2026-12-09 나폴리 vs 브뤼허": "Stadio Diego Armando Maradona",
+    "2026-12-09 AS 로마 vs 스포르팅": "Stadio Olimpico",
+    "2026-12-09 비킹 vs 페예노르트": "Viking Stadion",
+    "2026-12-09 비야레알 vs 사바흐": "Estadio de la Cerámica",
+    "2026-12-10 아스널 vs 레알 마드리드": "Emirates Stadium",
+    "2026-12-10 베티스 vs 코모": "Estadio La Cartuja de Sevilla",
+    "2026-12-10 도르트문트 vs 인테르": "Signal Iduna Park",
+    "2026-12-10 LASK vs 페네르바체": "Oberösterreich Arena",
+    "2026-12-10 랑스 vs 보되/글림트": "Stade Bollaert-Delelis",
+    "2026-12-10 리버풀 vs 포르투": "Anfield",
+    "2026-12-10 PSV vs AT마드리드": "Philips Stadion",
+    "2026-12-10 슬로반 vs 샤흐타르": "Národný futbalový štadión",
+    "2026-12-10 슈투트가르트 vs 릴": "MHP Arena",
+    "2026-11-18 신한은행 vs KB스타즈": "인천도원체육관",
+    "2026-11-20 하나은행 vs 삼성생명": "부천체육관",
+    "2026-12-23 Washington Wizards vs Toronto Raptors": "Capital One Arena",
+    "2026-12-23 Oklahoma City Thunder vs Detroit Pistons": "Paycom Center",
+    "2026-12-23 Golden State Warriors vs Dallas Mavericks": "Chase Center",
+    "2026-12-24 Atlanta Hawks vs Detroit Pistons": "State Farm Arena",
+    "2026-12-24 Orlando Magic vs Charlotte Hornets": "Kia Center",
+    "2026-12-24 Washington Wizards vs Cleveland Cavaliers": "Capital One Arena",
+    "2026-12-24 Boston Celtics vs Portland Trail Blazers": "TD Garden",
+    "2026-12-24 Brooklyn Nets vs San Antonio Spurs": "Barclays Center",
+    "2026-12-24 Miami Heat vs Chicago Bulls": "Kaseya Center",
+    "2026-12-24 New York Knicks vs Utah Jazz": "Madison Square Garden",
+    "2026-12-24 Philadelphia 76ers vs Houston Rockets": "Xfinity Mobile Arena",
+    "2026-12-24 Memphis Grizzlies vs Toronto Raptors": "FedExForum",
+    "2026-12-24 Milwaukee Bucks vs Minnesota Timberwolves": "Fiserv Forum",
+    "2026-12-24 New Orleans Pelicans vs Oklahoma City Thunder": "Smoothie King Center",
+    "2026-12-24 Phoenix Suns vs Indiana Pacers": "Mortgage Matchup Center",
+    "2026-12-24 Los Angeles Lakers vs Denver Nuggets": "Crypto.com Arena",
+    "2026-12-24 Sacramento Kings vs Dallas Mavericks": "Golden 1 Center",
+    "2026-12-24 LA Clippers vs Golden State Warriors": "Intuit Dome",
+    "2026-12-26 New York Knicks vs San Antonio Spurs": "Madison Square Garden",
+    "2026-12-26 Boston Celtics vs Miami Heat": "TD Garden",
+    "2026-12-26 Los Angeles Lakers vs Philadelphia 76ers": "Crypto.com Arena",
+    "2026-12-26 Minnesota Timberwolves vs Oklahoma City Thunder": "Target Center",
+    "2026-12-22 Kansas City Chiefs vs New England Patriots": "GEHA Field at Arrowhead Stadium",
+    "2026-12-25 Philadelphia Eagles vs Houston Texans": "Lincoln Financial Field",
+    "2026-12-26 Chicago Bears vs Green Bay Packers": "Soldier Field",
+    "2026-12-26 Denver Broncos vs Buffalo Bills": "Empower Field at Mile High",
+    "2026-12-26 Seattle Seahawks vs Los Angeles Rams": "Lumen Field",
+    "2026-12-22 Florida Panthers vs St. Louis Blues": "Amerant Bank Arena",
+    "2026-12-22 Philadelphia Flyers vs Columbus Blue Jackets": "Xfinity Mobile Arena",
+    "2026-12-22 Vancouver Canucks vs Utah Mammoth": "Rogers Arena",
+    "2026-12-22 Vegas Golden Knights vs Carolina Hurricanes": "T-Mobile Arena",
+    "2026-12-23 Tampa Bay Lightning vs St. Louis Blues": "Benchmark International Arena",
+    "2026-12-23 New York Islanders vs Boston Bruins": "UBS Arena",
+    "2026-12-23 New York Rangers vs New Jersey Devils": "Madison Square Garden",
+    "2026-12-23 Pittsburgh Penguins vs Buffalo Sabres": "PPG Paints Arena",
+    "2026-12-23 Columbus Blue Jackets vs Montreal Canadiens": "Nationwide Arena",
+    "2026-12-23 Detroit Red Wings vs Toronto Maple Leafs": "Little Caesars Arena",
+    "2026-12-23 Nashville Predators vs Winnipeg Jets": "Bridgestone Arena",
+    "2026-12-23 Dallas Stars vs Calgary Flames": "American Airlines Center",
+    "2026-12-23 Minnesota Wild vs Los Angeles Kings": "Grand Casino Arena",
+    "2026-12-23 Anaheim Ducks vs Vegas Golden Knights": "Honda Center",
+    "2026-12-23 Seattle Kraken vs San Jose Sharks": "Climate Pledge Arena"
+  }
+}

@@ -1302,13 +1302,39 @@ def seo_title(a) -> str:
     return a.title.rstrip(',. ')
 
 
+VENUE_DATA = json.loads((SRC / 'venues.json').read_text(encoding='utf-8'))
+
+
+def event_place(start, home, away, venue_name=''):
+    """KST 경기별 장소를 우선한다. 중립 경기 때문에 홈팀만으로 추정하지 않는다."""
+    key = f'{start.date()} {home} vs {away}'
+    name = VENUE_DATA['fixtures'].get(key) or venue_name
+    address = VENUE_DATA['venues'].get(name) if isinstance(name, str) else None
+    if not address or not all(address.get(k) for k in ('streetAddress', 'addressLocality', 'addressCountry')):
+        print(f'경기장 확인 필요: {key}', file=sys.stderr)
+        return None
+    return {'@type': 'Place', 'name': name, 'address': {'@type': 'PostalAddress', **address}}
+
+
+def venue_line(event):
+    if not event:
+        return ''
+    place = event['location']
+    address = place['address']
+    detail = ' · '.join(address[k] for k in ('addressLocality', 'streetAddress'))
+    return f'<p class="sub">경기장 · {esc(place["name"])} · {esc(detail)}</p>\n    '
+
+
 def game_event_ld(a) -> dict:
-    """분석 글이 다루는 경기(SportsEvent). 머리말에 있는 확인된 값(팀 이름·한국시간 시작 시각)만 쓴다."""
+    """분석 글이 다루는 경기(SportsEvent). 경기장이 확인된 경우에만 표시한다."""
     home, away = getattr(a, 'home', ''), getattr(a, 'away', '')
     start = art_start(a)
     if not (home and away and start):
         return {}
-    return {'@type': 'SportsEvent', 'name': f'{home} vs {away}', 'sport': {'NBA': 'Basketball', 'MLB': 'Baseball', 'SOCCER': 'Soccer'}.get(a.league, a.league),
+    place = event_place(start, home, away, getattr(a, 'venue_name', ''))
+    if not place:
+        return {}
+    return {'@type': 'SportsEvent', 'location': place, 'name': f'{home} vs {away}', 'sport': {'NBA': 'Basketball', 'MLB': 'Baseball', 'SOCCER': 'Soccer'}.get(a.league, a.league),
             'startDate': start.isoformat(), 'homeTeam': {'@type': 'SportsTeam', 'name': home}, 'awayTeam': {'@type': 'SportsTeam', 'name': away}}
 
 
@@ -2102,6 +2128,7 @@ def build_article(a: Article):
           <div class="nc-actions"><a class="more" href="/community/" data-news-comment-link hidden>전체 이야기에서 보기 →</a></div>
           <p class="nc-status" data-news-comment-status role="status"></p>
         </section>'''
+    event = game_event_ld(a) if a.kind == 'analysis' else {}
     body = f'''
 <div class="wrap">
   <header class="article-head">
@@ -2109,7 +2136,7 @@ def build_article(a: Article):
     <div class="kick"><span class="chip">{esc(a.section)} · {esc(a.league)}</span><span class="tag">{esc(a.kicker)}</span></div>
     {article_h1(a)}
     {f'<p class="sub">{esc(a.subtitle)}</p>' if a.subtitle and not getattr(a, 'headline_logos', None) else ''}
-    <div class="byline"><span>글 <b>SFANDOM</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
+    {venue_line(event)}<div class="byline"><span>글 <b>SFANDOM</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
   </header>
   <div class="article-grid">
     <article>
@@ -2140,7 +2167,6 @@ def build_article(a: Article):
         share = card if (ROOT / card.lstrip('/')).exists() else ''
     if share:
         ld['image'] = [share if share.startswith('http') else f'{BASE}{share}']
-    event = game_event_ld(a) if a.kind == 'analysis' else {}
     if event:
         ld['about'] = event
     write(a.url, layout(seo_title(a), body, path=a.url, description=a.excerpt, image=share, og_type='article',
@@ -3313,7 +3339,10 @@ def games_ld(snapshot: dict) -> list:
             home, away = g.get('home_name') or g.get('home'), g.get('away_name') or g.get('away')
             if not (home and away):
                 continue
-            items.append({'@type': 'SportsEvent', 'name': f'{home} vs {away}', 'sport': sport.get(league, league),
+            place = event_place(game_clock(g['start_kst']), home, away, g.get('venue_name'))
+            if not place:
+                continue
+            items.append({'@type': 'SportsEvent', 'location': place, 'name': f'{home} vs {away}', 'sport': sport.get(league, league),
                           'startDate': game_clock(g['start_kst']).isoformat(),
                           'homeTeam': {'@type': 'SportsTeam', 'name': home}, 'awayTeam': {'@type': 'SportsTeam', 'name': away}})
     page = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': '어제 경기 결과·오늘 경기 일정 (한국시간)',
