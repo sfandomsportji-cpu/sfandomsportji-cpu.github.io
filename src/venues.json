@@ -1,4 +1,7 @@
 {
+  "aliases": {
+    "crypto.com Arena": "Crypto.com Arena"
+  },
   "venues": {
     "잠실학생체육관": {
       "streetAddress": "올림픽로 25",

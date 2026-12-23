@@ -243,7 +243,7 @@
 - `/analysis/`, `/magazine/`, `/community/`와 리그 허브(`/analysis/nba/`, `/analysis/soccer/`, `/analysis/kbl/`, `/analysis/wkbl/`, `/analysis/kovo_m/`, `/analysis/kovo_w/`, `/analysis/mlb/`)에는 `CollectionPage`와 `BreadcrumbList` JSON-LD를 넣는다. 매거진 기사에는 `Article` JSON-LD를 넣는다.
 - 영어 안내 페이지는 `/en/`이다. `/`와 `/en/`에 hreflang ko/en/x-default를 넣고, `/en/`을 sitemap.xml에 포함한다.
 - IndexNow 키 파일은 사이트 루트의 `<key>.txt`이고, `main` 반영 뒤 `src/tools/indexnow.py`가 홈과 사이트맵의 최근 주소를 알린다. 이 알림이 실패해도 배포는 계속한다.
-- 분석 글 구조화 데이터(NewsArticle)에는 머리말의 팀 이름·한국시간 시작 시각으로 `about: SportsEvent`를 붙인다(`game_event_ld()`). 확인되지 않은 값(경기장, 점수 등)은 넣지 않는다.
+- 분석 글 구조화 데이터(NewsArticle)에는 머리말의 팀 이름·한국시간 시작 시각과 `src/venues.json`에서 확인된 경기장으로 `about: SportsEvent`를 붙인다(`game_event_ld()`). Google Event 필수값인 `location`(`Place` + `PostalAddress`의 `streetAddress`·`addressLocality`·`addressCountry`)을 넣는다. 중립 구장은 홈팀 홈구장으로 추정하지 않고 경기별 fixture를 우선한다. 확인되지 않은 점수 등은 넣지 않는다.
 - `/games/`는 "어제 경기 결과·오늘 경기 일정" 검색을 받는 페이지다. 제목·설명·안내문에 한국어와 짧은 영어 한 줄을 함께 두고, `games_ld()`로 화면에 보이는 경기 목록을 SportsEvent로 적는다.
 - 검색용 문구를 화면에서 숨기거나 보이지 않는 글자로 넣지 않는다.
 - 홈 배경 영상은 같은 영상을 용량만 줄여 다시 인코딩했다(모바일 12.7MB→6.2MB, PC 36.3MB→14.5MB, 화질 비교 SSIM 0.984·0.990). 영상을 바꿀 때는 `?v=` 값을 build.py·site.js·site.json에서 함께 바꾼다.
