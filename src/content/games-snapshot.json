@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-24T05:55+09:00",
+  "updated_at": "2026-12-24T10:27+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-24T05:55+09:00",
+      "checked_at": "2026-12-24T10:27+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-24T05:55+09:00",
+      "checked_at": "2026-12-24T10:27+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -64,10 +64,10 @@
           "away_name": "Detroit Pistons",
           "venue_name": "State Farm Arena",
           "home_name": "Atlanta Hawks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910172/pistons-hawks"
+          "status": "live",
+          "away_score": 69,
+          "home_score": 87,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910172"
         },
         {
           "id": "NBA-401910173",
@@ -78,10 +78,10 @@
           "away_name": "Charlotte Hornets",
           "venue_name": "Kia Center",
           "home_name": "Orlando Magic",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910173/hornets-magic"
+          "status": "live",
+          "away_score": 69,
+          "home_score": 66,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910173"
         },
         {
           "id": "NBA-401910174",
@@ -92,10 +92,10 @@
           "away_name": "Cleveland Cavaliers",
           "venue_name": "Capital One Arena",
           "home_name": "Washington Wizards",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910174/cavaliers-wizards"
+          "status": "live",
+          "away_score": 70,
+          "home_score": 70,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910174"
         },
         {
           "id": "NBA-401910175",
@@ -106,10 +106,10 @@
           "away_name": "Portland Trail Blazers",
           "venue_name": "TD Garden",
           "home_name": "Boston Celtics",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910175/trail-blazers-celtics"
+          "status": "live",
+          "away_score": 39,
+          "home_score": 40,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910175"
         },
         {
           "id": "NBA-401910176",
@@ -120,10 +120,10 @@
           "away_name": "San Antonio Spurs",
           "venue_name": "Barclays Center",
           "home_name": "Brooklyn Nets",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910176/spurs-nets"
+          "status": "live",
+          "away_score": 27,
+          "home_score": 27,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910176"
         },
         {
           "id": "NBA-401910177",
@@ -134,10 +134,10 @@
           "away_name": "Chicago Bulls",
           "venue_name": "Kaseya Center",
           "home_name": "Miami Heat",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910177/bulls-heat"
+          "status": "live",
+          "away_score": 46,
+          "home_score": 42,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910177"
         },
         {
           "id": "NBA-401910178",
@@ -148,10 +148,10 @@
           "away_name": "Utah Jazz",
           "venue_name": "Madison Square Garden",
           "home_name": "New York Knicks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910178/jazz-knicks"
+          "status": "live",
+          "away_score": 60,
+          "home_score": 49,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910178"
         },
         {
           "id": "NBA-401910179",
@@ -162,10 +162,10 @@
           "away_name": "Houston Rockets",
           "venue_name": "Xfinity Mobile Arena",
           "home_name": "Philadelphia 76ers",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910179/rockets-76ers"
+          "status": "live",
+          "away_score": 44,
+          "home_score": 32,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910179"
         },
         {
           "id": "NBA-401910180",
@@ -176,10 +176,10 @@
           "away_name": "Toronto Raptors",
           "venue_name": "FedExForum",
           "home_name": "Memphis Grizzlies",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910180/raptors-grizzlies"
+          "status": "live",
+          "away_score": 11,
+          "home_score": 23,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910180"
         },
         {
           "id": "NBA-401910181",
@@ -190,10 +190,10 @@
           "away_name": "Minnesota Timberwolves",
           "venue_name": "Fiserv Forum",
           "home_name": "Milwaukee Bucks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910181/timberwolves-bucks"
+          "status": "live",
+          "away_score": 18,
+          "home_score": 19,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910181"
         },
         {
           "id": "NBA-401910182",
@@ -204,10 +204,10 @@
           "away_name": "Oklahoma City Thunder",
           "venue_name": "Smoothie King Center",
           "home_name": "New Orleans Pelicans",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910182/thunder-pelicans"
+          "status": "live",
+          "away_score": 20,
+          "home_score": 22,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910182"
         },
         {
           "id": "NBA-401910183",
@@ -334,11 +334,25 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401909101/nuggets-warriors"
+        },
+        {
+          "id": "NBA-401910187",
+          "league": "NBA",
+          "start_kst": "2026-12-27T03:00+09:00",
+          "away": "POR",
+          "home": "WSH",
+          "away_name": "Portland Trail Blazers",
+          "venue_name": "Capital One Arena",
+          "home_name": "Washington Wizards",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910187/trail-blazers-wizards"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-24T05:55+09:00",
+      "checked_at": "2026-12-24T10:27+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -401,7 +415,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-24T05:55+09:00",
+      "checked_at": "2026-12-24T10:27+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
