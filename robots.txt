@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /src/mint.css
+Allow: /src/mint.js
 Disallow: /src/
 Disallow: /search/
 Disallow: /README.md

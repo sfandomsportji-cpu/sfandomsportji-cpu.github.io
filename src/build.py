@@ -2906,7 +2906,7 @@ def write_indexnow_key():
 def build_meta_files():
     urls = ''.join(f'  <url><loc>{BASE}{p["url"]}</loc><lastmod>{p["lastmod"]}</lastmod></url>\n' for p in sorted(PAGES, key=lambda p: p['url']))
     (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
-    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /search/\nDisallow: /README.md\nDisallow: /CLAUDE.md\nDisallow: /AGENTS.md\nDisallow: /.github/\n\nSitemap: {BASE}/sitemap.xml\n', encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nAllow: /src/mint.css\nAllow: /src/mint.js\nDisallow: /src/\nDisallow: /search/\nDisallow: /README.md\nDisallow: /CLAUDE.md\nDisallow: /AGENTS.md\nDisallow: /.github/\n\nSitemap: {BASE}/sitemap.xml\n', encoding='utf-8')
     (ROOT / 'search-index.json').write_text(json.dumps(sorted(SEARCH, key=lambda s: s['d'], reverse=True), ensure_ascii=False), encoding='utf-8')
     write_indexnow_key()
 
