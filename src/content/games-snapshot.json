@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-26T05:52+09:00",
+  "updated_at": "2026-12-26T09:45+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-26T05:52+09:00",
+      "checked_at": "2026-12-26T09:45+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-26T05:52+09:00",
+      "checked_at": "2026-12-26T09:45+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -36,10 +36,10 @@
           "away_name": "Miami Heat",
           "venue_name": "TD Garden",
           "home_name": "Boston Celtics",
-          "status": "live",
-          "away_score": 41,
-          "home_score": 60,
-          "source_url": "https://www.espn.com/nba/game?gameId=401909098"
+          "status": "final",
+          "away_score": 85,
+          "home_score": 131,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401909098/heat-celtics"
         },
         {
           "id": "NBA-401909099",
@@ -50,9 +50,9 @@
           "away_name": "Philadelphia 76ers",
           "venue_name": "crypto.com Arena",
           "home_name": "Los Angeles Lakers",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 126,
+          "home_score": 104,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401909099/76ers-lakers"
         },
         {
@@ -366,7 +366,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-26T05:52+09:00",
+      "checked_at": "2026-12-26T09:45+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -393,10 +393,10 @@
           "away_name": "Green Bay Packers",
           "venue_name": "Soldier Field",
           "home_name": "Chicago Bears",
-          "status": "live",
-          "away_score": 13,
+          "status": "final",
+          "away_score": 19,
           "home_score": 21,
-          "source_url": "https://www.espn.com/nfl/game?gameId=401873141"
+          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873141/packers-bears"
         },
         {
           "id": "NFL-401873142",
@@ -407,10 +407,10 @@
           "away_name": "Buffalo Bills",
           "venue_name": "Empower Field at Mile High",
           "home_name": "Denver Broncos",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873142/bills-broncos"
+          "status": "live",
+          "away_score": 24,
+          "home_score": 20,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873142"
         },
         {
           "id": "NFL-401873143",
@@ -583,7 +583,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-26T05:52+09:00",
+      "checked_at": "2026-12-26T09:45+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
