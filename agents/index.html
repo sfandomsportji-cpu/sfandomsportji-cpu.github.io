@@ -836,9 +836,11 @@ dash.calc('today', {
       const take = (f) => list.filter(([task]) => f(flat(task))).map((t) => { used.add(id + t[0]); return t; });
       const due = /^\d\d:\d\d$/.test(at) ? Number(at.slice(0, 2)) * 60 + Number(at.slice(3)) : null;
       const counts = [...text.matchAll(/(토픽|프리뷰)[^0-9,]{0,4}(\d+)건/g)], names = [...text.matchAll(/["“]([^"”]+)["”]/g)].map((m) => flat(m[1]));
-      if (!counts.length && /프리뷰.{0,3}공개/.test(text)) counts.push(['', '프리뷰', 5]);
       let hit = [], need = 1, have = 0, extra = '';
-      if (counts.length) {
+      if (/공개$/.test(text)) {
+        // 원고를 끝낸 기록과 헷갈리지 않게 "프리뷰 공개"처럼 공개했다는 기록만 센다.
+        hit = take((s) => s.includes('공개')); have = hit.filter((x) => x[1] === 'done').length;
+      } else if (counts.length) {
         need = 0;
         counts.forEach(([, kind, k]) => { const t = take((s) => new RegExp(`^${kind}\\d`).test(s)); hit.push(...t); need += Number(k); have += Math.min(Number(k), t.filter((x) => x[1] === 'done').length); });
         extra = `${have}/${need}`;
