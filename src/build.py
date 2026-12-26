@@ -464,6 +464,10 @@ def poster_hero(a: Article) -> str:
         bigl, bigr, ll, lr, nl, nr = bigr, bigl, lr, ll, nr, nl
     if a.league == 'SOCCER':
         mk_l, mk_r = soccer_badge(first, 'lg'), soccer_badge(second, 'lg')
+    elif a.league == 'KBL':
+        mk_l, mk_r = ta_mark(a, first), ta_mark(a, second)
+    elif a.league == 'TENNIS':  # 선수 이름은 포스터 글자로 이미 크게 보인다
+        mk_l = mk_r = ''
     elif a.league in TEAM_LOGOS:
         mk_l = square_logo(team_logo_rel(a.league, first), first) if team_logo_rel(a.league, first) else ''
         mk_r = square_logo(team_logo_rel(a.league, second), second) if team_logo_rel(a.league, second) else ''
@@ -1238,6 +1242,8 @@ def ta_mark(a: Article, name: str) -> str:
         st = f'object-view-box:inset({" ".join(f"{v:g}%" for v in inset)});width:{w * k * 100:.1f}%;height:{h * k * 100:.1f}%'
         return (f'<span class="tlogo-wrap lg kbo"><img class="tlogo" src="{p}" alt="{esc(name)}" '
                 f'style="{st}" width="40" height="40" loading="lazy" decoding="async"></span>')
+    if lg == 'TENNIS':  # 선수는 로고가 없고 카드에 이름이 따로 보이므로 첫 글자만 둔다
+        return f'<span class="tchip lg" style="--c:#444" title="{esc(name)}">{esc(name[:1])}</span>'
     if lg.upper() in TEAM_LOGOS and team_logo_rel(lg, name):
         return square_logo(team_logo_rel(lg, name), name)
     return f'<span class="tchip lg" style="--c:#444" title="{esc(name)}">{esc(name[:3].upper())}</span>'
@@ -2352,7 +2358,7 @@ def build_article(a: Article):
         return
     section_url = {'news': '/news/', 'analysis': '/analysis/', 'magazine': '/magazine/'}[a.kind]
     trail = [(a.section, section_url)]
-    if a.kind == 'analysis':
+    if a.kind == 'analysis' and any(h['key'] == a.league for h in LEAGUE_HUBS):  # 허브가 없는 종목(테니스)은 링크를 만들지 않는다
         trail.append((a.league, f'/analysis/{a.league.lower()}/'))
     trail.append((a.title.rstrip(',.'), ''))
     fig = ''

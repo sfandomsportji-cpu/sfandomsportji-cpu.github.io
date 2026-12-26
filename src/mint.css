@@ -170,3 +170,13 @@ body .search-bar{color:var(--text);background:white}
 
 /* NBA 배너: 물범 대신 우리 마스코트 랄리(확정본 농구) 2026-12-19 */
 #main[data-mint="/nba/"] .mint-banner{background:#c8e9fe;position:relative;overflow:hidden}#main[data-mint="/nba/"] .mint-banner>*{position:relative;z-index:1}#main[data-mint="/nba/"] .mint-banner::after{content:"";position:absolute;z-index:0;right:14px;top:14px;bottom:14px;aspect-ratio:1/1;border-radius:18px;pointer-events:none;background:url(/assets/mascot/bear-nba-basketball-black.jpg) center/cover no-repeat}
+
+/* 휴대폰 글 화면: 흰 바탕에 흰 글자로 묻히던 순위표·비교 막대·글쓴이, 두 줄로 꺾이던 날짜 2026-12-26 */
+@media screen and (max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+#main .pb-table td{color:var(--text)}
+#main .pb-half.l i{background:#066b4f}
+#main .pb-half.r i{background:#4cb78f}
+#main .byline b{color:var(--text)}
+#main .pb-m{grid-template-columns:46px 1fr auto}
+#main .pb-m em{white-space:nowrap}
+}

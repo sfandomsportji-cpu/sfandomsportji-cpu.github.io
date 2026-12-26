@@ -44,6 +44,9 @@ TEAM_COLORS = {
     "나폴리": "#4FC3F7", "브뤼허": "#4C7DFF",
     "몬차": "#E8384F", "레버쿠젠": "#F0455A", "묀헨글라트바흐": WHITE, "애스턴 빌라": "#B07CFF", "크리스털 팰리스": "#4C8DFF",
     "리즈": "#F2C94E", "입스위치": "#5AA2FF", "헐 시티": "#F5A623", "셀타 비고": "#8AC3EE",
+    # KBL·V리그 (2026-12-26)
+    "DB": "#3FBF7F", "정관장": "#F0545F", "KT": "#F0545F", "KCC": "#5AA2FF",
+    "현대캐피탈": "#5AA2FF", "한국전력": "#F0743C", "한국도로공사": "#3FBF7F", "IBK기업은행": "#5AA2FF",
     # NBA (글 머리말의 영문 팀 이름)
     "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
     "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
@@ -55,8 +58,9 @@ TEAM_COLORS = {
     "Brooklyn Nets": WHITE, "Golden State Warriors": "#F2C14E", "New Orleans Pelicans": "#F0545F",
     "Boston Celtics": "#3FBF7F", "Atlanta Hawks": "#F0455A", "San Antonio Spurs": "#C9D1D9",
 }
-NBA = False  # build_one 이 league == "NBA" 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
+NBA = False  # build_one 이 농구(NBA·KBL) 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
 MIXED = False  # 머리말 mixed: true면 켠다
+VOLLEY = False  # 배구 글(KOVO_M·KOVO_W)이면 켠다(점수 = 세트, 승점 대신 승리 수)
 DEFAULT_AWAY, DEFAULT_HOME = WHITE, "#4C8DFF"
 
 
@@ -115,7 +119,9 @@ def draw_goals(path, away, home, am, hm, ca, ch):
     ag, hg = goals_for_against(am), goals_for_against(hm)
     ap, hp = cumulative(am)[-1], cumulative(hm)[-1]
     rows = [("평균 득점", ag[0], hg[0]), ("평균 실점", ag[1], hg[1]), ("승리 · 10경기", ap, hp)] if NBA else [("득점", ag[0], hg[0]), ("실점", ag[1], hg[1]), ("승점", ap, hp)]
-    if MIXED:  # 리그·컵·유럽 대회가 섞인 10경기는 승점 대신 승리 수
+    if VOLLEY:
+        rows = [("얻은 세트", ag[0], hg[0]), ("내준 세트", ag[1], hg[1])] + rows[2:]
+    if MIXED or VOLLEY:  # 리그·컵·유럽 대회가 섞인 10경기는 승점 대신 승리 수
         rows[2] = ("승리", sum(m[3] == "w" for m in am), sum(m[3] == "w" for m in hm))
     fig = plt.figure(figsize=(8, 3.8), dpi=200, facecolor=BG)
     ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
@@ -180,10 +186,11 @@ def read_article(path):
 
 
 def build_one(path, out):
-    global NBA, MIXED
+    global NBA, MIXED, VOLLEY
     meta, forms, text = read_article(path)
     MIXED = bool(meta.get("mixed"))
-    NBA = meta.get("league") == "NBA"
+    NBA = meta.get("league") in ("NBA", "KBL")  # 농구는 평균 득점·실점으로 그린다
+    VOLLEY = meta.get("league") in ("KOVO_M", "KOVO_W")
     away, home = meta["away"], meta["home"]
     am, hm = forms["l"][1], forms["r"][1]
     ca, ch = team_color(away, DEFAULT_AWAY), team_color(home, DEFAULT_HOME)
