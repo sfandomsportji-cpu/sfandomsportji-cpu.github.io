@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-26T16:15+09:00",
+  "updated_at": "2026-12-26T23:13+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-26T16:15+09:00",
+      "checked_at": "2026-12-26T23:13+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-26T16:15+09:00",
+      "checked_at": "2026-12-26T23:13+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -390,28 +390,42 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401910208/cavaliers-celtics"
+        },
+        {
+          "id": "NBA-401910209",
+          "league": "NBA",
+          "start_kst": "2026-12-29T11:00+09:00",
+          "away": "GS",
+          "home": "PHX",
+          "away_name": "Golden State Warriors",
+          "venue_name": "Mortgage Matchup Center",
+          "home_name": "Phoenix Suns",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910209/warriors-suns"
+        },
+        {
+          "id": "NBA-401910210",
+          "league": "NBA",
+          "start_kst": "2026-12-29T12:30+09:00",
+          "away": "MIN",
+          "home": "DEN",
+          "away_name": "Minnesota Timberwolves",
+          "venue_name": "Ball Arena",
+          "home_name": "Denver Nuggets",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910210/timberwolves-nuggets"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-26T16:15+09:00",
+      "checked_at": "2026-12-26T23:13+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
-        {
-          "id": "NFL-401873140",
-          "league": "NFL",
-          "start_kst": "2026-12-25T10:15+09:00",
-          "away": "HOU",
-          "home": "PHI",
-          "away_name": "Houston Texans",
-          "venue_name": "Lincoln Financial Field",
-          "home_name": "Philadelphia Eagles",
-          "status": "final",
-          "away_score": 17,
-          "home_score": 13,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873140/texans-eagles"
-        },
         {
           "id": "NFL-401873141",
           "league": "NFL",
@@ -625,7 +639,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-26T16:15+09:00",
+      "checked_at": "2026-12-26T23:13+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -964,6 +978,20 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401893017/sharks-jets"
+        },
+        {
+          "id": "NHL-401893018",
+          "league": "NHL",
+          "start_kst": "2026-12-29T11:30+09:00",
+          "away": "LA",
+          "home": "VAN",
+          "away_name": "Los Angeles Kings",
+          "venue_name": "Rogers Arena",
+          "home_name": "Vancouver Canucks",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893018/kings-canucks"
         }
       ]
     }
