@@ -190,6 +190,27 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
   @keyframes ag-beat{50%{opacity:.35}}
 }
 @media print{.ag-btn,.ag-link{display:none}.ag-board,.ag-plate,.ag-bar,.ag-bar i,.ag-runner,.ag-no{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.ag-jump{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:48px;box-sizing:border-box;padding:8px 24px;background:#fff;color:#010315;font-size:15px;font-weight:600;text-decoration:none}
+.ag-jump b{font-family:var(--disp);font-weight:400;font-size:20px}.ag-jump i{margin-left:auto;font-style:normal;font-size:20px}
+.ag-jump:hover span{text-decoration:underline;text-underline-offset:4px}
+@container (max-width:719px){.ag-jump{padding:8px 16px}}
+.ag-plan{margin-top:14px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;overflow:hidden}
+.ag-plan header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:16px 20px 10px}
+.ag-plan h2{margin:0;font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.1}
+.ag-plan header p{font-size:15px;font-weight:600}
+.ag-plan ol,.ag-todo{list-style:none;margin:0!important;padding:0!important}
+.ag-plan li{display:grid;grid-template-columns:72px 104px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:3px 20px;min-height:44px;border-top:1px solid var(--color-border-line)}
+.ag-plan .who{grid-column:1;grid-row:1;font-family:var(--disp);font-size:18px;color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.ag-plan .who:hover{text-decoration:underline;text-underline-offset:4px}
+.ag-plan .at,.ag-todo .at{font-size:14px;font-weight:600;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.ag-plan .tx{font-size:16px;line-height:1.4}
+.ag-plan .st,.ag-todo .st{font-size:13px;font-weight:700;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--color-fg) 9%,transparent)}
+.ag li[data-s=done] .st{background:#12703f;color:#fff}.ag li[data-s=working] .st{background:#1d4ed8;color:#fff}.ag li[data-s=late] .st,.ag li[data-s=failed] .st{background:#b3121f;color:#fff}
+.ag-plan-note{font-size:13px;color:var(--color-fg-muted);padding:10px 20px 14px!important;border-top:1px solid var(--color-border-line)}
+.ag-todo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:7px 0;font-size:15px;line-height:1.45}
+.ag-todo li+li{border-top:1px solid var(--color-border-line)}
+.ag-todo .at{grid-column:1/-1;font-size:13px}
+@container (max-width:719px){.ag-plan li{grid-template-columns:62px minmax(0,1fr) auto;padding:4px 16px 10px}.ag-plan header,.ag-plan-note{padding-left:16px!important;padding-right:16px!important}.ag-plan .st{grid-column:3;grid-row:1}.ag-plan .tx{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -222,6 +243,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
     <p><b data-draw="grade" data-source="grades" data-field="wait" data-row="0">—</b>○ 평가 전</p>
     <p class="ag-total"><b data-draw="grade" data-source="grades" data-field="avg" data-row="0">—</b>평균 달성률</p>
   </div>
+  <a class="ag-jump" href="#plan"><b>오늘 일정</b> <span data-draw="planhead">—</span><i aria-hidden="true">↓</i></a>
   <ol class="ag-lanes" id="lanes">
     <li class="ag-lane" data-agent="alan" style="--c:#2563eb">
       <span class="ag-no" aria-hidden="true">1</span>
@@ -304,6 +326,12 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
   </ol>
 </section>
 
+<section class="ag-plan" id="plan" aria-labelledby="plan-title">
+  <header><h2 id="plan-title">오늘 일정</h2><p data-draw="planhead">—</p></header>
+  <ol data-draw="plan"></ol>
+  <p class="ag-plan-note">마감에서 10분이 지났는데 기록이 없으면 늦음이에요. 일을 했어도 기록이 안 들어오면 늦음으로 보여요.</p>
+</section>
+
 <div class="ag-demo" id="demo">
   <p class="ag-stamp" id="demo-on" hidden>예시 화면이에요. 여기 보이는 업무와 숫자는 모두 지어낸 값이에요.</p>
   <button type="button" class="ag-link" id="demo-show" data-act="demo">값이 채워진 모습 예시로 보기</button>
@@ -347,7 +375,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <p class="ag-todo" data-draw="v" data-source="lineup" data-field="todo" data-where="id=alan" data-empty="아직 정해지지 않았어요">—</p>
+        <ul class="ag-todo" data-draw="todo"></ul>
       </section>
       <section class="ag-kpi">
         <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=alan" data-empty="지표 미입력">—</p></div>
@@ -380,7 +408,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <p class="ag-todo" data-draw="v" data-source="lineup" data-field="todo" data-where="id=clue" data-empty="아직 정해지지 않았어요">—</p>
+        <ul class="ag-todo" data-draw="todo"></ul>
       </section>
       <section class="ag-kpi">
         <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=clue" data-empty="지표 미입력">—</p></div>
@@ -413,7 +441,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <p class="ag-todo" data-draw="v" data-source="lineup" data-field="todo" data-where="id=luca" data-empty="아직 정해지지 않았어요">—</p>
+        <ul class="ag-todo" data-draw="todo"></ul>
       </section>
       <section class="ag-kpi">
         <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=luca" data-empty="지표 미입력">—</p></div>
@@ -446,7 +474,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <p class="ag-todo" data-draw="v" data-source="lineup" data-field="todo" data-where="id=jemi" data-empty="아직 정해지지 않았어요">—</p>
+        <ul class="ag-todo" data-draw="todo"></ul>
       </section>
       <section class="ag-kpi">
         <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=jemi" data-empty="지표 미입력">—</p></div>
@@ -479,7 +507,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <p class="ag-todo" data-draw="v" data-source="lineup" data-field="todo" data-where="id=piku" data-empty="아직 정해지지 않았어요">—</p>
+        <ul class="ag-todo" data-draw="todo"></ul>
       </section>
       <section class="ag-kpi">
         <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=piku" data-empty="지표 미입력">—</p></div>
@@ -512,7 +540,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <p class="ag-todo" data-draw="v" data-source="lineup" data-field="todo" data-where="id=lali" data-empty="아직 정해지지 않았어요">—</p>
+        <ul class="ag-todo" data-draw="todo"></ul>
       </section>
       <section class="ag-kpi">
         <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=lali" data-empty="지표 미입력">—</p></div>
@@ -541,10 +569,10 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
     <div><dt>완료율 40점</dt><dd>끝낸 건수 ÷ 하루 목표. 기준은 100%예요.</dd></div>
     <div><dt>정시율 30점</dt><dd>마감 전에 끝낸 건수 ÷ 하루 목표. 기준은 90% 이상이에요.</dd></div>
     <div><dt>정확도 30점</dt><dd>실패나 반려 기록 없이 끝낸 비율이에요. 기준은 90% 이상이에요. 반려를 기록하지 않으면 통과로 세요.</dd></div>
-    <div><dt>바로 봐야 할 일</dt><dd>멈춤, 2시간 넘게 끝 기록이 없음, 뒤처짐, 마감 넘김이면 맨 위에 빨갛게 떠요.</dd></div>
+    <div><dt>바로 봐야 할 일</dt><dd>멈춤, 2시간 넘게 끝 기록이 없음, 마감 넘김, 일정 시각이 지났는데 기록이 없으면 맨 위에 빨갛게 떠요.</dd></div>
     <div><dt>하루 점수</dt><dd>세 가지를 더한 100점이에요. 목표를 다 채우거나 마감이 지나면 나와요. 기록이 없으면 0점이 아니라 기록 없음이에요.</dd></div>
   </dl>
-  <p>하루 목표와 마감은 콘텐츠 실행표에서 가져왔어요. 바꾸고 싶으면 클로드에게 말해 주세요. 목표가 없는 에이전트는 건수만 보여요. 목표에 맞는 이름의 업무만 세요: Piku는 토픽과 프리뷰, Clue는 프리뷰, Lali는 토픽, Alan은 네이버 블로그 글이에요.</p>
+  <p>하루 목표와 마감은 콘텐츠 실행표에서 가져왔어요. 바꾸고 싶으면 클로드에게 말해 주세요. 목표가 없는 에이전트는 오늘 일정을 몇 개 끝냈는지로 보여요. 목표에 맞는 이름의 업무만 세요: Piku는 토픽과 프리뷰, Clue는 프리뷰, Lali는 토픽, Alan은 네이버 블로그 글이에요.</p>
 </section>
 </div>
 </main>
@@ -558,12 +586,13 @@ const keyNow = () => (/[#&]k=([\w-]{20,})/.exec(location.hash) || [])[1] || '';
 
 const dash = (() => {
   const params = { demo: '', day: '', clock: 0 }, calcs = {}, draws = {}, listeners = [], mounted = new WeakMap();
-  let records = { status: 'loading', data: null, refreshing: false }, agents = { status: 'loading', data: null };
+  let records = { status: 'loading', data: null, refreshing: false }, agents = { status: 'loading', data: null }, plan = { status: 'loading', data: null };
   let queued = false, seen = '', busy = Date.now(), cache = {};
 
   const data = (id) => {
     if (id === 'records') return records;
     if (id === 'agents') return agents;
+    if (id === 'plan') return plan;
     if (cache[id]) return cache[id];
     const c = calcs[id], inputs = c.inputs.map(data), wait = inputs.find((d) => d.status !== 'ok');
     cache[id] = wait ? { status: wait.status, data: null } : { status: 'ok', data: c.fn(...inputs.map((d) => d.data)) };
@@ -596,6 +625,7 @@ const dash = (() => {
       if (res.status === 401) {
         records = { status: 'denied', data: null, refreshing: false };
         agents = { status: 'denied', data: null };
+        plan = { status: 'denied', data: null };
       } else {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const got = await res.json();
@@ -604,6 +634,7 @@ const dash = (() => {
         if (now !== seen) { seen = now; busy = Date.now(); }
         records = { status: 'ok', data: got.rows, refreshing: false };
         agents = { status: 'ok', data: got.agents };
+        plan = { status: 'ok', data: got.plan || { from: 'base', items: [] } };
       }
     } catch {
       // 한 번이라도 읽었으면 그 기록을 그대로 두고, 늦어지면 위쪽에 알린다.
@@ -669,7 +700,7 @@ dash.calc('live', {
       ];
       const did = { alan: [4, 3, 3, 3, '420,560,800'], clue: [5, 4, 4, 4, '430,520,640,790'], luca: [5, 5, 4, 5, '400,450,500,560,610'], jemi: [2, 1, 1, 1, '600'], piku: [4, 3, 3, 4, '400,470,520'], lali: [3, 3, 3, 3, '500,560,700'] };
       rows = sample.map(([id, state, n, work, open, ago, end]) => ({
-        today_tasks: did[id][0], today_done: did[id][1], today_clean: did[id][2], today_judged: did[id][3], today_mins: did[id][4],
+        today_tasks: did[id][0], today_done: did[id][1], today_clean: did[id][2], today_judged: did[id][3], today_mins: did[id][4], today_list: id === 'piku' ? [['토픽 01', 'done', 400], ['프리뷰 1', 'done', 470]] : id === 'clue' ? [['확인본', 'done', 540]] : id === 'luca' ? [['사이트 일일점검', 'done', 481]] : [],
         id, state, records: n, open_work: open ? work : null, open_count: open, open_epoch: open ? now - ago : null,
         last_work: work, last_status: end || 'started', last_note: end === 'failed' ? '이미지 2장이 열리지 않음' : '', last_epoch: now - ago, first_at: kst(now - ago - 5400), last_at: kst(now - ago), server_epoch: now
       }));
@@ -681,7 +712,7 @@ dash.calc('live', {
         work: (open ? r.open_work : r.last_work) || '', extra_open: open ? Math.max(0, r.open_count - 1) : 0,
         mark_epoch: open ? r.open_epoch : r.last_epoch, mark_at: r.last_at || '', end_text: END[r.last_status] || '',
         first_at: r.first_at || '', last_at: r.last_at || '', last_note: r.last_note || '',
-        today_tasks: r.today_tasks || 0, today_done: r.today_done || 0, today_clean: r.today_clean || 0, today_judged: r.today_judged || 0, today_mins: r.today_mins || ''
+        today_tasks: r.today_tasks || 0, today_done: r.today_done || 0, today_clean: r.today_clean || 0, today_judged: r.today_judged || 0, today_mins: r.today_mins || '', today_list: r.today_list || []
       };
     });
   }
@@ -787,17 +818,68 @@ dash.calc('score', {
   }
 });
 
+dash.calc('today', {
+  title: '오늘 일정과 상태',
+  description: '드라이브의 오늘할일 문서에 있는 일정을 기록과 맞춰 봅니다. 일정에 없던 오늘 기록도 끝에 함께 보여 줍니다.',
+  inputs: ['plan', 'live'],
+  fn: (plan, live) => {
+    const { demo } = dash.params(), d = new Date(Date.now() + 32400000), now = demo ? 912 : d.getUTCHours() * 60 + d.getUTCMinutes();
+    const ID = { '앨런': 'alan', '클루': 'clue', '루카': 'luca', '제미': 'jemi', '피쿠': 'piku', '랄리': 'lali' };
+    const NAME = { alan: 'Alan', clue: 'Clue', luca: 'Luca', jemi: 'Gemi', piku: 'Piku', lali: 'Lali' };
+    const flat = (s) => String(s).normalize('NFC').toLowerCase().replace(/[\s_]+/g, '');
+    const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    const used = new Set(), out = [];
+    plan.items.forEach(([who, at, text], n) => {
+      const id = ID[who];
+      if (!id) return;
+      const list = (live.find((r) => r.id === id) || {}).today_list || [];
+      const take = (f) => list.filter(([task]) => f(flat(task))).map((t) => { used.add(id + t[0]); return t; });
+      const due = /^\d\d:\d\d$/.test(at) ? Number(at.slice(0, 2)) * 60 + Number(at.slice(3)) : null;
+      const counts = [...text.matchAll(/(토픽|프리뷰)[^0-9,]{0,4}(\d+)건/g)], names = [...text.matchAll(/["“]([^"”]+)["”]/g)].map((m) => flat(m[1]));
+      if (!counts.length && /프리뷰.{0,3}공개/.test(text)) counts.push(['', '프리뷰', 5]);
+      let hit = [], need = 1, have = 0, extra = '';
+      if (counts.length) {
+        need = 0;
+        counts.forEach(([, kind, k]) => { const t = take((s) => new RegExp(`^${kind}\\d`).test(s)); hit.push(...t); need += Number(k); have += Math.min(Number(k), t.filter((x) => x[1] === 'done').length); });
+        extra = `${have}/${need}`;
+      } else if (names.length) {
+        hit = take((s) => names.includes(s)); need = names.length; have = hit.filter((x) => x[1] === 'done').length;
+      } else if (/썸네일/.test(text)) {
+        hit = take((s) => s.includes('썸네일')); have = hit.filter((x) => x[1] === 'done').length;
+      } else if (/^시작|준비$/.test(text)) {
+        // 시작했는지는 그날 남긴 첫 기록으로 안다.
+        hit = list.length ? [list[0]] : []; have = hit.length;
+      } else {
+        hit = take((s) => s.length > 2 && flat(text).includes(s)); have = hit.filter((x) => x[1] === 'done').length;
+      }
+      const last = hit.reduce((a, t) => Math.max(a, t[2]), 0);
+      const state = have >= need ? 'done' : hit.some((t) => t[1] === 'failed') ? 'failed'
+        : due !== null && now >= due + 10 ? 'late' : hit.some((t) => ['started', 'done'].includes(t[1])) ? 'working' : due === null ? 'wait' : 'plan';
+      const tag = { done: '완료', failed: '실패', late: '늦음', working: '진행 중', wait: '대기', plan: '예정' }[state];
+      out.push({ key: `p${n}`, id, name: NAME[id], at, sort: due === null ? 5000 + n : due, text, state, tag, more: state === 'done' ? hm(last) : have ? extra : '', planned: true });
+    });
+    live.forEach((r) => (r.today_list || []).forEach(([task, status, min]) => {
+      if (used.has(r.id + task)) return;
+      const state = { done: 'done', failed: 'failed', started: 'working' }[status] || 'wait';
+      out.push({ key: r.id + task, id: r.id, name: NAME[r.id], at: hm(min), sort: min, text: task, state, tag: { done: '완료', failed: '실패', working: '진행 중', wait: '대기' }[state], more: state === 'done' ? hm(min) : '', planned: false });
+    }));
+    return out.sort((a, b) => a.sort - b.sort || (a.key < b.key ? -1 : 1));
+  }
+});
+
 dash.calc('trouble', {
   title: '바로 봐야 할 일',
-  description: '멈춤, 끝 기록 없음, 마감 넘김, 뒤처짐인 에이전트와 그 이유입니다. 기록을 한 번도 보낸 적 없는 에이전트는 문제로 세지 않습니다.',
-  inputs: ['score', 'live'],
-  fn: (score, live) => score.map((r) => {
+  description: '멈춤, 끝 기록 없음, 마감 넘김, 뒤처짐인 에이전트와 그 이유입니다. 일정 시각이 지났는데 기록이 없는 일도 넣습니다.',
+  inputs: ['score', 'live', 'today'],
+  fn: (score, live, today) => score.map((r) => {
     const l = live.find((x) => x.id === r.id) || {}, why = [];
     if (l.state === 'stopped') why.push(`멈춤: ${l.work}${l.last_note ? ` (${l.last_note})` : ''}`);
     if (l.state === 'check') why.push(`2시간 넘게 끝 기록이 없음: ${l.work}`);
     if (r.verdict === 'over') why.push(`${r.due} 마감을 넘겼는데 ${r.today_pct}%`);
-    if (r.verdict === 'behind') why.push(`뒤처짐: 지금쯤 ${r.pace}%여야 하는데 ${r.today_pct}%`);
+    if (r.verdict === 'behind' && today.some((t) => t.id === r.id && t.state === 'late')) why.push(`뒤처짐: 지금쯤 ${r.pace}%여야 하는데 ${r.today_pct}%`);
     if (r.silent) why.push(`${r.due} 마감이 지났는데 오늘 기록이 없음`);
+    const late = today.filter((t) => t.id === r.id && t.state === 'late' && !(['over'].includes(r.verdict) || r.silent ? t.at === r.due : false));
+    if (late.length) why.push(`기록이 없음: ${late[0].at} ${late[0].text}${late.length > 1 ? ` 외 ${late.length - 1}건` : ''}`);
     return { id: r.id, name: r.name, reason: why.join(' · ') };
   }).filter((r) => r.reason)
 });
@@ -924,7 +1006,10 @@ dash.draw('now', (el) => {
   if (busy) el.textContent = row.work + (row.extra_open ? ` 외 ${row.extra_open}건` : '');
   else if (manual) el.textContent = `${manual} (직접 입력)`;
   else if (!row) off(el, status);
-  else el.textContent = row.state === 'none' ? '아직 비어 있어요' : '지금 하는 일이 없어요';
+  else {
+    const t = dash.data('today'), next = t.status === 'ok' ? t.data.find((x) => x.id === row.id && x.planned && ['late', 'plan', 'wait'].includes(x.state)) : null;
+    el.textContent = next ? `${next.state === 'late' ? '늦음' : '다음'}: ${next.at} ${next.text}` : row.state === 'none' ? '아직 비어 있어요' : '지금 하는 일이 없어요';
+  }
 });
 
 dash.draw('ago', (el) => {
@@ -979,11 +1064,60 @@ dash.draw('alert', (el) => {
   items.select('span').text((r) => r.reason);
 });
 
+// 하루 건수 목표가 없는 에이전트는 일정을 몇 개 끝냈는지로 보여 준다.
+function planCount(id) {
+  const t = dash.data('today'), mine = t.status === 'ok' ? t.data.filter((x) => x.id === id && x.planned && !/대기$/.test(x.text)) : [];
+  return mine.length ? `${mine.filter((x) => x.state === 'done').length}/${mine.length}` : '';
+}
+function planText(id) {
+  const t = dash.data('today'), n = planCount(id), more = t.status === 'ok' ? t.data.filter((x) => x.id === id && !x.planned && x.state === 'done').length : 0;
+  const rest = t.status === 'ok' && t.data.some((x) => x.id === id && x.planned) && !n;
+  return [n ? `오늘 일정 ${n} 완료` : rest ? '오늘은 대기하는 날' : '', more ? `다른 일 ${more}건 완료` : ''].filter(Boolean).join(' · ');
+}
+function row_(item) {
+  item.append('span').attr('class', 'at').text((r) => r.at);
+  item.append('span').attr('class', 'tx');
+  item.append('span').attr('class', 'st');
+}
+const fillRow = (items) => {
+  items.attr('data-s', (r) => r.state);
+  items.select('.at').text((r) => r.at);
+  items.select('.tx').text((r) => r.text);
+  items.select('.st').text((r) => r.tag + (r.more ? ` ${r.more}` : ''));
+};
+
+dash.draw('plan', (el) => {
+  const d = dash.data('today');
+  const items = d3.select(el).selectAll('li').data(d.status === 'ok' ? d.data : [], (r) => r.key).join((enter) => {
+    const li = enter.append('li').attr('data-agent', (r) => r.id);
+    li.append('a').attr('class', 'who').attr('lang', 'en').attr('href', (r) => `#card-${r.id}`).text((r) => r.name);
+    row_(li);
+    return li;
+  });
+  fillRow(items);
+  items.order();
+});
+
+dash.draw('planhead', (el) => {
+  const d = dash.data('today'), p = dash.data('plan');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const mine = d.data.filter((r) => r.planned && !/대기$/.test(r.text)), n = (s) => mine.filter((r) => r.state === s).length;
+  el.textContent = `${mine.length}개 중 ${n('done')}개 완료${n('late') ? ` · ${n('late')}개 늦음` : ''}${p.data.from === 'base' ? ' · 오늘할일 문서가 아직 안 들어와 매일 하는 일만 보여요' : ''}`;
+});
+
+dash.draw('todo', (el) => {
+  const d = dash.data('today'), id = agentOf(el);
+  const mine = d.status === 'ok' ? d.data.filter((r) => r.id === id) : [];
+  // 토픽 01처럼 여러 건인 기록은 일정 한 줄로 모인다.
+  fillRow(d3.select(el).selectAll('li').data(mine, (r) => r.key).join((enter) => { const li = enter.append('li'); row_(li); return li; }).order());
+});
+
 dash.draw('verdict', (el) => {
   const { status, row } = evalOf(el);
   el.dataset.v = row ? row.verdict : '';
   if (!row) return off(el, status);
-  el.textContent = row.verdict_text;
+  const n = row.verdict === 'nogoal' ? planText(row.id) : '';
+  el.textContent = n || row.verdict_text;
 });
 
 dash.draw('judge', (el) => {
@@ -1040,7 +1174,7 @@ dash.draw('run', {
   update: (el, { fill, runner, pace, label }) => {
     const { row } = evalOf(el);
     const p = row ? row.today_pct : null, at = Math.max(0, Math.min(100, p || 0));
-    label.text(!row ? '—' : p === null ? (row.today_goal ? '출발 전' : '목표 미입력') : `${p}%`);
+    label.text(!row ? '—' : p === null ? (row.today_goal ? '출발 전' : planCount(row.id) || '대기') : `${p}%`);
     runner.classed('is-start', p === null);
     const room = Math.max(0, el.clientWidth - runner.node().offsetWidth - 6);
     runner.style('left', `${3 + (room * at) / 100}px`);
