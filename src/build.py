@@ -570,8 +570,10 @@ def badge(abbr: str, color: str, size: str = '', league: str = 'mlb') -> str:
     if not src:
         return f'<span class="tchip {size}" style="--c:{color}" title="{esc(abbr)}">{esc(abbr)}</span>'
     st = f' style="{logo_style(f"{league}/{abbr.lower()}.svg", LOGO_FIT_NBA if league == "nba" else LOGO_FIT_PLAIN)}"' if f.exists() else ''
-    return (f'<span class="tlogo-wrap {size}" data-abbr="{esc(abbr)}" style="--c:{color}" title="{esc(abbr)}">'
-            f'<img class="tlogo" src="{src}" alt="{esc(abbr)}"{st} width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>')
+    label = logo_display_name(league, abbr) or abbr
+    sport = sport_of(league)
+    return (f'<span class="tlogo-wrap {size}" data-abbr="{esc(abbr)}" data-team="{esc(label)}" data-sport="{esc(sport)}" style="--c:{color}" title="{esc(label)}">'
+            f'<img class="tlogo" src="{src}" alt="{esc(label)}"{st} width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>')
 
 
 def team_color(abbr: str, league: str) -> str:
@@ -614,8 +616,9 @@ def soccer_badge(name: str, size: str = '') -> str:
     rel = SOCCER_LOGOS.get(name.upper().strip())
     if not rel:
         return ''
-    return (f'<span class="tlogo-wrap {size}{" sc" if size == "lg" else ""}" data-abbr="{esc(name)}" style="--c:#444" title="{esc(name)}">'
-            f'<img class="tlogo" src="{soccer_logo_url(rel)}" alt="{esc(name)}" style="{soccer_logo_style(rel, LOGO_FIT_PLAIN)}" width="40" height="40" '
+    label = canonical_team('SOCCER', name) or name
+    return (f'<span class="tlogo-wrap {size}{" sc" if size == "lg" else ""}" data-abbr="{esc(name)}" data-team="{esc(label)}" data-sport="soccer" style="--c:#444" title="{esc(label)}">'
+            f'<img class="tlogo" src="{soccer_logo_url(rel)}" alt="{esc(label)}" style="{soccer_logo_style(rel, LOGO_FIT_PLAIN)}" width="40" height="40" '
             f'loading="lazy" decoding="async"></span>')
 
 
@@ -628,7 +631,140 @@ NBA_TEAM_NAMES = {
     'MIA': 'Miami Heat', 'MIL': 'Milwaukee Bucks', 'MIN': 'Minnesota Timberwolves', 'NOP': 'New Orleans Pelicans', 'NYK': 'New York Knicks',
     'OKC': 'Oklahoma City Thunder', 'ORL': 'Orlando Magic', 'PHI': 'Philadelphia 76ers', 'PHX': 'Phoenix Suns', 'POR': 'Portland Trail Blazers',
     'SAC': 'Sacramento Kings', 'SAS': 'San Antonio Spurs', 'TOR': 'Toronto Raptors', 'UTA': 'Utah Jazz', 'WAS': 'Washington Wizards'}
+MLB_TEAM_NAMES = {
+    'ARI': 'Arizona Diamondbacks', 'ATH': 'Athletics', 'ATL': 'Atlanta Braves', 'BAL': 'Baltimore Orioles', 'BOS': 'Boston Red Sox',
+    'CHC': 'Chicago Cubs', 'CWS': 'Chicago White Sox', 'CIN': 'Cincinnati Reds', 'CLE': 'Cleveland Guardians', 'COL': 'Colorado Rockies',
+    'DET': 'Detroit Tigers', 'HOU': 'Houston Astros', 'KC': 'Kansas City Royals', 'LAA': 'Los Angeles Angels', 'LAD': 'Los Angeles Dodgers',
+    'MIA': 'Miami Marlins', 'MIL': 'Milwaukee Brewers', 'MIN': 'Minnesota Twins', 'NYM': 'New York Mets', 'NYY': 'New York Yankees',
+    'PHI': 'Philadelphia Phillies', 'PIT': 'Pittsburgh Pirates', 'SD': 'San Diego Padres', 'SF': 'San Francisco Giants', 'SEA': 'Seattle Mariners',
+    'STL': 'St. Louis Cardinals', 'TB': 'Tampa Bay Rays', 'TEX': 'Texas Rangers', 'TOR': 'Toronto Blue Jays', 'WSH': 'Washington Nationals'}
+SPORT_BY_LEAGUE = {
+    'nba': 'basketball', 'kbl': 'basketball', 'wkbl': 'basketball',
+    'mlb': 'baseball', 'kbo': 'baseball', 'npb': 'baseball',
+    'soccer': 'soccer',
+    'kovo_m': 'volleyball', 'kovo_w': 'volleyball',
+    'nhl': 'hockey',
+    'nfl': 'american_football',
+}
+SCHEMA_SPORT = {
+    'NBA': 'Basketball', 'KBL': 'Basketball', 'WKBL': 'Basketball',
+    'MLB': 'Baseball', 'KBO': 'Baseball', 'NPB': 'Baseball',
+    'SOCCER': 'Soccer',
+    'KOVO_M': 'Volleyball', 'KOVO_W': 'Volleyball',
+    'NHL': 'Ice hockey',
+    'NFL': 'American football',
+}
 _PRO_INDEX: dict = {}
+_TEAM_FILE_NAMES: dict = {}
+
+
+def sport_of(league: str) -> str:
+    return SPORT_BY_LEAGUE.get((league or '').strip().lower(), '')
+
+
+def _file_display_name(stem: str) -> str:
+    words = [w for w in re.split(r'[-_]+', stem) if w]
+    return ' '.join(w.upper() if len(w) <= 3 and w.isalpha() else w.capitalize() for w in words)
+
+
+def team_file_names() -> dict:
+    """로고 파일 경로 → 대표 팀 이름. 약자 파일은 공식 전체 이름, 나머지는 가장 긴 등록 이름 또는 파일명."""
+    if _TEAM_FILE_NAMES:
+        return _TEAM_FILE_NAMES
+    names = {}
+    for abbr, full in NBA_TEAM_NAMES.items():
+        names[f'nba/{abbr.lower()}.svg'] = full
+    for abbr, full in MLB_TEAM_NAMES.items():
+        names[f'mlb/{abbr.lower()}.svg'] = full
+    for league, folder in PRO_LOGO_DIRS.items():
+        try:
+            teams = json.loads((ROOT / 'assets' / 'teams' / folder / 'index.json').read_text(encoding='utf-8')).get('teams') or []
+        except (OSError, ValueError):
+            teams = []
+        for t in teams:
+            if t.get('file') and t.get('name'):
+                names[f'{folder}/{t["file"]}'] = t['name']
+    def remember(rel: str, label: str):
+        rel = rel.lstrip('/')
+        if rel.startswith('soccer/2026-27/'):
+            key = rel
+        elif '/' not in rel:
+            key = f'soccer/2026-27/{rel}'
+        else:
+            key = rel
+        prev = names.get(key, '')
+        if label and len(label) > len(prev):
+            names[key] = label
+    for label, rel in SOCCER_LOGOS.items():
+        path = rel if str(rel).startswith(UEFA_LOGO_DIRS) else f'soccer/2026-27/{rel}'
+        remember(path, label)
+        if path.endswith('.png'):
+            remember(path[:-4] + '.svg', label)
+    raw_team_logos = json.loads((CONTENT / 'team_logos.json').read_text(encoding='utf-8'))
+    for lg, mapping in raw_team_logos.items():
+        if lg.startswith('_') or not isinstance(mapping, dict):
+            continue
+        for label, rel in mapping.items():
+            remember(rel, label)
+    for label, rel in KBL_LOGOS.items():
+        remember(rel, _file_display_name(pathlib.Path(rel).stem) or label)
+    for folder, sport_dir in (('kbo', ROOT / 'assets' / 'teams' / 'kbo'), ('npb', ROOT / 'assets' / 'teams' / 'npb')):
+        if not sport_dir.is_dir():
+            continue
+        for f in sport_dir.iterdir():
+            if f.suffix.lower() in {'.png', '.svg'}:
+                remember(f'{folder}/{f.name}', _file_display_name(f.stem))
+    _TEAM_FILE_NAMES.update(names)
+    return _TEAM_FILE_NAMES
+
+
+def logo_display_name(league: str, abbr: str) -> str:
+    lg = (league or '').lower()
+    key = (abbr or '').upper().strip()
+    if lg == 'nba':
+        return NBA_TEAM_NAMES.get(key, '')
+    if lg == 'mlb':
+        return MLB_TEAM_NAMES.get(key, '')
+    if lg in ('nfl', 'nhl'):
+        folder = PRO_LOGO_DIRS[lg.upper()]
+        f = pro_logo_file(lg.upper(), abbr)
+        return team_file_names().get(f'{folder}/{f}', '') if f else ''
+    return ''
+
+
+def canonical_team(league: str, name: str) -> str:
+    """기사·로고에 나온 팀 이름을 저장소 로고와 정확히 맞춰 대표 이름으로 바꾼다. 짧은 부분 일치는 하지 않는다."""
+    raw = (name or '').strip()
+    if not raw:
+        return ''
+    lg = (league or '').strip()
+    full = logo_display_name(lg, raw)
+    if full:
+        return full
+    if lg.upper() == 'NBA':
+        abbr = nba_abbr(raw)
+        if abbr:
+            return NBA_TEAM_NAMES.get(abbr, raw)
+    if lg.upper() == 'SOCCER':
+        rel = SOCCER_LOGOS.get(raw.upper())
+        if rel:
+            path = rel if str(rel).startswith(UEFA_LOGO_DIRS) else f'soccer/2026-27/{rel}'
+            mapped = team_file_names().get(path) or team_file_names().get(path[:-4] + '.svg' if path.endswith('.png') else path) or raw
+            return mapped.title() if mapped.isupper() and (len(mapped) > 4 or ' ' in mapped) else mapped
+    if lg.upper() == 'KBL' and raw in KBL_LOGOS:
+        return team_file_names().get(KBL_LOGOS[raw], raw)
+    rel = team_logo_rel(lg, raw) if lg.upper() in TEAM_LOGOS else ''
+    if rel:
+        return team_file_names().get(rel, raw)
+    return raw
+
+
+def article_team_name(a: Article) -> str:
+    home = canonical_team(a.league, getattr(a, 'home', ''))
+    away = canonical_team(a.league, getattr(a, 'away', ''))
+    if home and away:
+        return f'{home} vs {away}'
+    return home or away
 
 
 def pro_logo_file(league: str, name: str) -> str:
@@ -664,8 +800,10 @@ def pro_badge(league: str, name: str, size: str = '') -> str:
     if not f:
         return ''
     key = f'{PRO_LOGO_DIRS[league]}/{f}'
-    return (f'<span class="tlogo-wrap {size}{" sc" if size == "lg" else ""}" data-abbr="{esc(name)}" style="--c:#444" title="{esc(name)}">'
-            f'<img class="tlogo" src="/assets/teams/{key}" alt="{esc(name)}" style="{logo_style(key, LOGO_FIT_PLAIN)}" width="40" height="40" '
+    label = canonical_team(league, name) or name
+    sport = sport_of(league)
+    return (f'<span class="tlogo-wrap {size}{" sc" if size == "lg" else ""}" data-abbr="{esc(name)}" data-team="{esc(label)}" data-sport="{esc(sport)}" style="--c:#444" title="{esc(label)}">'
+            f'<img class="tlogo" src="/assets/teams/{key}" alt="{esc(label)}" style="{logo_style(key, LOGO_FIT_PLAIN)}" width="40" height="40" '
             f'loading="lazy" decoding="async"></span>')
 
 
@@ -1064,7 +1202,9 @@ def team_logo_rel(lg: str, name: str) -> str:
 def square_logo(rel: str, name: str) -> str:
     """정사각 칸 안에 가로세로 비율과 상관없이 같은 면적으로 보이게 맞춘 로고(KBL·KBO와 같은 방식)."""
     st = logo_style(rel, (0.98, 1.0, 0.0))
-    return (f'<span class="tlogo-wrap lg kbo"><img class="tlogo" src="/assets/teams/{rel}" alt="{esc(name)}" '
+    label = name
+    sport = sport_of('kbl' if 'kbl' in rel else 'wkbl' if 'wkbl' in rel else 'kovo_m' if '/men/' in rel else 'kovo_w' if '/women/' in rel else 'npb' if rel.startswith('npb/') else '')
+    return (f'<span class="tlogo-wrap lg kbo" data-team="{esc(label)}" data-sport="{esc(sport)}"><img class="tlogo" src="/assets/teams/{rel}" alt="{esc(label)}" '
             f'style="{st}" width="72" height="72" loading="lazy" decoding="async"></span>')
 
 
@@ -1286,12 +1426,14 @@ def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': lst}
 
 
-def collection_ld(name: str, path: str, description: str = '') -> dict:
+def collection_ld(name: str, path: str, description: str = '', about: dict | None = None) -> dict:
     """목록 페이지용 CollectionPage. 확인된 이름·주소·설명만 넣는다."""
     data = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name,
             'url': BASE + path, 'inLanguage': 'ko-KR', 'isPartOf': {'@id': f'{BASE}/#website'}}
     if description:
         data['description'] = description
+    if about:
+        data['about'] = about
     return data
 
 
@@ -1335,8 +1477,12 @@ def game_event_ld(a) -> dict:
     place = event_place(start, home, away, getattr(a, 'venue_name', ''))
     if not place:
         return {}
-    return {'@type': 'SportsEvent', 'location': place, 'name': f'{home} vs {away}', 'sport': {'NBA': 'Basketball', 'MLB': 'Baseball', 'SOCCER': 'Soccer'}.get(a.league, a.league),
-            'startDate': start.isoformat(), 'homeTeam': {'@type': 'SportsTeam', 'name': home}, 'awayTeam': {'@type': 'SportsTeam', 'name': away}}
+    home_name, away_name = canonical_team(a.league, home) or home, canonical_team(a.league, away) or away
+    return {'@type': 'SportsEvent', 'location': place, 'name': f'{home_name} vs {away_name}',
+            'sport': SCHEMA_SPORT.get(a.league, a.league),
+            'startDate': start.isoformat(),
+            'homeTeam': {'@type': 'SportsTeam', 'name': home_name},
+            'awayTeam': {'@type': 'SportsTeam', 'name': away_name}}
 
 
 NAV = [('NEWS', '/news/'), ('NBA', '/nba/'), ('MLB', '/mlb/'), ('ANALYSIS', '/analysis/'),
@@ -1539,6 +1685,13 @@ def ga_page_meta(path: str, lang: str) -> dict:
     meta = {'page_lang': page_lang, 'content_section': section, 'content_type': content_type}
     if league:
         meta['league'] = league
+    sport = sport_of(league)
+    if sport:
+        meta['sport'] = sport
+    if art:
+        team_name = article_team_name(art)
+        if team_name:
+            meta['team_name'] = team_name
     return meta
 
 
@@ -2239,6 +2392,12 @@ def build_article(a: Article):
         ld['image'] = [share if share.startswith('http') else f'{BASE}{share}']
     if event:
         ld['about'] = event
+    team_bits = [canonical_team(a.league, getattr(a, 'home', '')), canonical_team(a.league, getattr(a, 'away', ''))]
+    team_bits = [x for x in team_bits if x]
+    sport_label = SCHEMA_SPORT.get(a.league, '')
+    keys = [x for x in (a.league, sport_label, *team_bits) if x]
+    if keys:
+        ld['keywords'] = ', '.join(dict.fromkeys(keys))
     write(a.url, layout(seo_title(a), body, path=a.url, description=a.excerpt, image=share, og_type='article',
                         ld=[ld, breadcrumb_ld(trail)], active=section_url), lastmod=a.date,
           search={'u': a.url, 't': a.headline, 's': a.subtitle, 'k': a.section, 'd': a.date_dot, 'x': a.excerpt})
@@ -2389,7 +2548,8 @@ def build_lists():
               tabs(ANALYSIS_TABS, hub_path))
               + two_col(item_list(hub_items), latest_box('analysis')),
               path=hub_path, description=hub['desc'], active='/analysis/',
-              ld=[collection_ld(hub['title'], hub_path, hub['desc']),
+              ld=[collection_ld(hub['title'], hub_path, hub['desc'],
+                                about={'@type': 'Thing', 'name': SCHEMA_SPORT[hub['key']]} if hub['key'] in SCHEMA_SPORT else None),
                   breadcrumb_ld([('ANALYSIS', '/analysis/'), (hub['label'], hub_path)])]))
     # 자동 복기: 경기 전에 pick을 남긴 분석 중 끝난 경기를 결과와 대조해 덧붙인다(손으로 쓴 기록은 그대로 유지).
     auto_recs = []
@@ -3147,8 +3307,10 @@ def score_team(g: dict, side: str, state: str) -> str:
     if crest:
         ckey = crest.removeprefix('/assets/teams/')  # 다른 리그 로고와 같은 면적 통일 방식으로 크기를 맞춘다(2026-11-08)
         cst = f' style="{logo_style(ckey, LOGO_FIT_PLAIN)}"' if ckey in LOGO_BOXES else ''
-        return (f'<span class="sf-scores__logo" title="{esc(name)}"><span class="tlogo-wrap crest" title="{esc(abbr)}">'
-                f'<img class="tlogo" src="{crest}" alt="{esc(name or abbr)}"{cst} width="64" height="64" loading="lazy" decoding="async"></span></span>')
+        label = canonical_team(league, name or abbr) or name or abbr
+        sport = sport_of(league)
+        return (f'<span class="sf-scores__logo" title="{esc(label)}"><span class="tlogo-wrap crest" data-team="{esc(label)}" data-sport="{esc(sport)}" title="{esc(label)}">'
+                f'<img class="tlogo" src="{crest}" alt="{esc(label)}"{cst} width="64" height="64" loading="lazy" decoding="async"></span></span>')
     return f'<b title="{esc(name)}">{esc(abbr)}</b>'
 
 
@@ -3516,7 +3678,9 @@ def build_en():
     ld = [
         {'@context': 'https://schema.org', '@type': 'WebPage', 'name': EN_TITLE, 'url': BASE + '/en/',
          'inLanguage': 'en', 'description': EN_DESC, 'isPartOf': {'@id': f'{BASE}/#website'},
-         'publisher': {'@id': f'{BASE}/#organization'}},
+         'publisher': {'@id': f'{BASE}/#organization'},
+         'keywords': 'NBA, KBL, WKBL, football, MLB, V-League',
+         'about': [{'@type': 'Thing', 'name': n} for n in ('Basketball', 'Soccer', 'Baseball', 'Volleyball')]},
         {'@context': 'https://schema.org', '@type': 'Organization', '@id': f'{BASE}/#organization',
          'name': 'SFANDOM', 'alternateName': '스팬덤', 'url': BASE + '/',
          'logo': {'@type': 'ImageObject', 'url': f'{BASE}/assets/brand/sfandom-mark-512.png'},

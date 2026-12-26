@@ -18,6 +18,8 @@
       content_type: injected.content_type || ''
     };
     if (injected.league) meta.league = injected.league;
+    if (injected.sport) meta.sport = injected.sport;
+    if (injected.team_name) meta.team_name = injected.team_name;
     return meta;
   };
   const clean = params => {
@@ -97,6 +99,10 @@
     }
     const tab = e.target.closest && e.target.closest('[data-score-tab]');
     if (tab) sfGaEvent('score_tab', { league: tab.dataset.scoreTab || '' });
+    const teamEl = e.target.closest && e.target.closest('[data-team]');
+    if (teamEl && teamEl.dataset.team) {
+      sfGaEvent('team_logo_click', { team_name: teamEl.dataset.team, sport: teamEl.dataset.sport || '' });
+    }
     const mute = e.target.closest && e.target.closest('.hero-mute-toggle');
     if (mute) {
       const video = document.querySelector('.hero-video');
