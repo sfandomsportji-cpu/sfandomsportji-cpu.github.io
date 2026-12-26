@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-26T10:32+09:00",
+  "updated_at": "2026-12-26T12:01+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-26T10:32+09:00",
+      "checked_at": "2026-12-26T12:01+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-26T10:32+09:00",
+      "checked_at": "2026-12-26T12:01+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -65,8 +65,8 @@
           "venue_name": "Target Center",
           "home_name": "Minnesota Timberwolves",
           "status": "live",
-          "away_score": 22,
-          "home_score": 20,
+          "away_score": 91,
+          "home_score": 87,
           "source_url": "https://www.espn.com/nba/game?gameId=401909100"
         },
         {
@@ -366,7 +366,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-26T10:32+09:00",
+      "checked_at": "2026-12-26T12:01+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -422,8 +422,8 @@
           "venue_name": "Lumen Field",
           "home_name": "Seattle Seahawks",
           "status": "live",
-          "away_score": 7,
-          "home_score": 0,
+          "away_score": 10,
+          "home_score": 10,
           "source_url": "https://www.espn.com/nfl/game?gameId=401873143"
         },
         {
@@ -583,7 +583,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-26T10:32+09:00",
+      "checked_at": "2026-12-26T12:01+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
