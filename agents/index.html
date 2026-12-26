@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://yyjjgxzbqvlpatccbpxm.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://yyjjgxzbqvlpatccbpxm.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#010315">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -205,12 +205,23 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
 .ag-plan .at,.ag-todo .at{font-size:14px;font-weight:600;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
 .ag-plan .tx{font-size:16px;line-height:1.4}
 .ag-plan .st,.ag-todo .st{font-size:13px;font-weight:700;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--color-fg) 9%,transparent)}
-.ag li[data-s=done] .st{background:#12703f;color:#fff}.ag li[data-s=working] .st{background:#1d4ed8;color:#fff}.ag li[data-s=late] .st,.ag li[data-s=failed] .st{background:#b3121f;color:#fff}
+.ag li[data-s=done] .st{background:#12703f;color:#fff}.ag li[data-s=working] .st{background:#1d4ed8;color:#fff}.ag li[data-s=hold] .st{background:#8a4b00;color:#fff}.ag li[data-s=late] .st,.ag li[data-s=failed] .st{background:#b3121f;color:#fff}
 .ag-plan-note{font-size:13px;color:var(--color-fg-muted);padding:10px 20px 14px!important;border-top:1px solid var(--color-border-line)}
 .ag-todo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:7px 0;font-size:15px;line-height:1.45}
 .ag-todo li+li{border-top:1px solid var(--color-border-line)}
 .ag-todo .at{grid-column:1/-1;font-size:13px}
 @container (max-width:719px){.ag-plan li{grid-template-columns:62px minmax(0,1fr) auto;padding:4px 16px 10px}.ag-plan header,.ag-plan-note{padding-left:16px!important;padding-right:16px!important}.ag-plan .st{grid-column:3;grid-row:1}.ag-plan .tx{grid-column:1/-1}}
+.ag-need{background:#fff;color:#010315;padding:12px 24px;border-top:4px solid #ffb020}
+.ag-need h2{margin:0;font-size:17px;font-weight:700}
+.ag-need ul{list-style:none;margin:2px 0 0;padding:0}
+.ag-need a{color:inherit;font-size:16px;line-height:1.45;text-decoration:none;display:block;padding:11px 0}
+.ag-need a:hover span{text-decoration:underline;text-underline-offset:4px}
+.ag-need b{font-family:var(--disp);font-weight:400;font-size:19px;margin-right:8px}
+@container (max-width:719px){.ag-need{padding:12px 16px}}
+.ag-rep{margin:8px 0 0;display:grid;gap:6px}
+.ag-rep dt{font-size:13px;font-weight:600;color:var(--color-fg-muted)}
+.ag-rep dd{margin:0;font-size:15px;line-height:1.45}
+.ag-rep .is-hot dd{font-weight:700;color:var(--color-bad)}
 </style>
 </head>
 <body>
@@ -234,6 +245,10 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
   <div class="ag-alert" id="alert" role="status" hidden>
     <h2 id="alert-title">바로 봐야 할 일</h2>
     <ul data-draw="alert" data-source="trouble"></ul>
+  </div>
+  <div class="ag-need" id="need" hidden>
+    <h2>Ji에게 필요한 것</h2>
+    <ul data-draw="need"></ul>
   </div>
   <div class="ag-eval" id="eval">
     <h2 id="eval-title">오늘 목표 대비</h2>
@@ -329,6 +344,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
 <section class="ag-plan" id="plan" aria-labelledby="plan-title">
   <header><h2 id="plan-title">오늘 일정</h2><p data-draw="planhead">—</p></header>
   <ol data-draw="plan"></ol>
+  <p class="ag-plan-note" data-draw="driveat"></p>
   <p class="ag-plan-note">마감에서 10분이 지났는데 기록이 없으면 늦음이에요. 일을 했어도 기록이 안 들어오면 늦음으로 보여요.</p>
 </section>
 
@@ -372,6 +388,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         <h4 class="ag-h">지금 하는 일</h4>
         <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
         <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=alan">—</p>
+        <dl class="ag-rep" data-draw="report"></dl>
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
@@ -405,6 +422,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         <h4 class="ag-h">지금 하는 일</h4>
         <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
         <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=clue">—</p>
+        <dl class="ag-rep" data-draw="report"></dl>
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
@@ -438,6 +456,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         <h4 class="ag-h">지금 하는 일</h4>
         <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
         <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=luca">—</p>
+        <dl class="ag-rep" data-draw="report"></dl>
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
@@ -471,6 +490,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         <h4 class="ag-h">지금 하는 일</h4>
         <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
         <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=jemi">—</p>
+        <dl class="ag-rep" data-draw="report"></dl>
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
@@ -504,6 +524,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         <h4 class="ag-h">지금 하는 일</h4>
         <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
         <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=piku">—</p>
+        <dl class="ag-rep" data-draw="report"></dl>
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
@@ -537,6 +558,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         <h4 class="ag-h">지금 하는 일</h4>
         <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
         <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=lali">—</p>
+        <dl class="ag-rep" data-draw="report"></dl>
       </section>
       <section>
         <h4 class="ag-h">오늘 해야 할 업무</h4>
@@ -587,9 +609,79 @@ const SAVED = 'sf-agents-key';
 const memo = (v) => { try { if (v === null) localStorage.removeItem(SAVED); else if (v) localStorage.setItem(SAVED, v); return localStorage.getItem(SAVED) || ''; } catch { return ''; } };
 const keyNow = () => (/[#&]k=([\w-]{20,})/.exec(location.hash) || [])[1] || memo();
 
+// ── 드라이브 기록: 클루가 드라이브를 읽어 잠가 올린 파일(data.json). 주소의 열쇠로만 풀린다. ──
+const DRIVE_EVERY = 60000;
+const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+async function openDrive(key) {
+  // 주소에 분을 붙여, 중간 서버가 오래된 파일을 돌려주지 않게 한다.
+  const res = await fetch(`data.json?m=${Math.floor(Date.now() / DRIVE_EVERY)}`, { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const { iv, box } = await res.json();
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`sf-agents-drive:${key}`));
+  const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const got = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, k, bytes(box))));
+  if (!Number.isFinite(got.at) || !Array.isArray(got.recs) || !got.reports || !got.plans) throw new Error('모르는 파일');
+  return got;
+}
+const kstParts = (epoch) => { const d = new Date((epoch + 32400) * 1000).toISOString(); return { day: d.slice(0, 10), min: Number(d.slice(11, 13)) * 60 + Number(d.slice(14, 16)), text: d.slice(0, 16).replace('T', ' ').replace(/-/g, '.') }; };
+// 하루 목표로 세는 업무 이름. 창구(live.sql)의 counts와 같게 둔다.
+const COUNTED = { alan: /네이버 블로그 글/, clue: /^프리뷰 *[0-9]/, luca: /./, jemi: /./, piku: /^(토픽|프리뷰) *[0-9]/, lali: /^토픽 *[0-9]/ };
+const flatName = (s) => String(s).normalize('NFC').toLowerCase().replace(/[\s_]+/g, '');
+
+// 표의 기록에 드라이브 기록을 더한다. 같은 날 같은 업무는 한 건이고, 더 늦은 기록이 이긴다.
+function withDrive(rows, drive) {
+  if (!drive) return rows;
+  const nowSec = Date.now() / 1000, today = kstParts(nowSec).day;
+  return rows.map((row) => {
+    const r = { ...row, today_list: (row.today_list || []).map((t) => [...t]) }, mine = drive.recs.filter((x) => x[0] === r.id);
+    const mins = r.today_mins ? r.today_mins.split(',') : [];
+    mine.forEach(([, task, status, at]) => {
+      const p = kstParts(at), same = r.today_list.find((t) => flatName(t[0]) === flatName(task));
+      const known = p.day === today && same && same[2] >= p.min;
+      if (known && same[1] === status) return;
+      if (p.day === today) {
+        const newDone = status === 'done' && !(same && same[1] === 'done') && !known;
+        if (!same) { r.today_list.push([task, status, p.min]); r.today_tasks += 1; }
+        else if (!known) { same[1] = status; same[2] = p.min; }
+        if (newDone && COUNTED[r.id].test(task)) { r.today_done += 1; r.today_clean += 1; r.today_judged += 1; mins.push(p.min); }
+      }
+      if (at > (r.last_epoch || 0)) {
+        Object.assign(r, { last_work: task, last_status: status, last_note: '', last_epoch: at, last_at: p.text });
+      }
+      if (!r.records) r.first_at = p.text;
+      r.records += 1;
+    });
+    r.today_mins = mins.sort((a, b) => a - b).join(',');
+    r.today_list.sort((a, b) => a[2] - b[2]);
+    // 끝 기록이 드라이브에 있으면 표에 열려 있던 일을 닫고, 드라이브에만 시작한 일은 연다.
+    const last = {};
+    mine.forEach(([, task, status, at]) => { last[flatName(task)] = { task, status, at }; });
+    const closed = r.open_work && last[flatName(r.open_work)];
+    if (closed && closed.status !== 'started' && closed.at >= r.open_epoch) { r.open_count = Math.max(0, r.open_count - 1); r.open_work = null; r.open_epoch = null; }
+    Object.values(last).filter((x) => x.status === 'started' && x.at > nowSec - 86400).forEach((x) => {
+      const t = r.today_list.find((y) => flatName(y[0]) === flatName(x.task));
+      if (t && t[1] !== 'started') return;
+      if (r.open_work && flatName(r.open_work) === flatName(x.task)) return;
+      r.open_count += 1;
+      if (!r.open_epoch || x.at > r.open_epoch) { r.open_work = x.task; r.open_epoch = x.at; }
+    });
+    if (!r.open_epoch) r.open_count = 0;
+    r.state = r.open_epoch && r.open_epoch > nowSec - 7200 ? 'working' : r.last_status === 'failed' ? 'stopped' : r.open_epoch ? 'check' : r.records ? 'idle' : 'none';
+    const rep = drive.reports[r.id];
+    if (rep) {
+      const p = kstParts(rep.at);
+      // 보고한 뒤에 새 기록이 들어오면 그 기록을 먼저 보여 준다.
+      r.report = { ...rep, when: `${p.day === today ? '' : `${Number(p.day.slice(5, 7))}월 ${Number(p.day.slice(8))}일 `}${p.text.slice(11)}`, today: p.day === today, leads: p.day === today && r.last_epoch <= rep.at + 60 };
+      if (r.report.leads && r.state !== 'stopped') r.state = rep.blocked || rep.need ? 'check' : r.state === 'check' ? 'idle' : r.state;
+    }
+    return r;
+  });
+}
+
 const dash = (() => {
   const params = { demo: '', day: '', clock: 0 }, calcs = {}, draws = {}, listeners = [], mounted = new WeakMap();
   let records = { status: 'loading', data: null, refreshing: false }, agents = { status: 'loading', data: null }, plan = { status: 'loading', data: null };
+  let rawRows = null, rawPlan = null, drive = null, driveAt = 0, driveBad = false, driveKey = '';
   let queued = false, seen = '', busy = Date.now(), cache = {};
 
   const data = (id) => {
@@ -618,15 +710,38 @@ const dash = (() => {
   };
   const later = () => { if (!queued) { queued = true; queueMicrotask(run); } };
 
+  // 표와 드라이브 가운데 하나만 새로 와도 둘을 다시 합친다.
+  const merge = () => {
+    if (!rawRows) return;
+    records = { ...records, status: 'ok', data: withDrive(rawRows, drive) };
+    const items = drive && drive.plans[kstParts(Date.now() / 1000).day];
+    plan = { status: 'ok', data: items ? { from: 'doc', items } : rawPlan };
+  };
+  async function refreshDrive(key) {
+    if (driveKey === key && Date.now() - driveAt < DRIVE_EVERY) return;
+    if (driveKey !== key) drive = null;
+    driveKey = key; driveAt = Date.now();
+    try {
+      const got = await openDrive(key);
+      if (driveKey !== key) return;
+      if (!drive || drive.at !== got.at) busy = Date.now();
+      drive = got; driveBad = false;
+    } catch { driveBad = true; }
+    merge();
+    later();
+  }
+
   async function refresh() {
     if (records.refreshing) return;
     const key = keyNow();
+    refreshDrive(key);
     records = { ...records, refreshing: true };
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
     try {
       const res = await fetch(SOURCE, { method: 'POST', body: key, signal: stop.signal, cache: 'no-store', credentials: 'omit' });
       if (res.status === 401) {
         if (memo() === key) memo(null);
+        rawRows = null; drive = null;
         records = { status: 'denied', data: null, refreshing: false };
         agents = { status: 'denied', data: null };
         plan = { status: 'denied', data: null };
@@ -637,9 +752,10 @@ const dash = (() => {
         if (!Array.isArray(got.rows) || !got.rows.length || !Array.isArray(got.agents)) throw new Error('빈 답');
         const now = JSON.stringify(got.rows.map((r) => [r.id, r.records, r.last_epoch, r.state]));
         if (now !== seen) { seen = now; busy = Date.now(); }
-        records = { status: 'ok', data: got.rows, refreshing: false };
+        rawRows = got.rows; rawPlan = got.plan || { from: 'base', items: [] };
+        records = { status: 'ok', data: null, refreshing: false };
         agents = { status: 'ok', data: got.agents };
-        plan = { status: 'ok', data: got.plan || { from: 'base', items: [] } };
+        merge();
       }
     } catch {
       // 한 번이라도 읽었으면 그 기록을 그대로 두고, 늦어지면 위쪽에 알린다.
@@ -655,6 +771,7 @@ const dash = (() => {
     if (!ok) return;
     records = { status: 'loading', data: null, refreshing: false };
     agents = { status: 'loading', data: null };
+    rawRows = null;
     later();
     refresh();
   };
@@ -667,6 +784,7 @@ const dash = (() => {
     refresh,
     draw: (name, f) => { if (f) draws[name] = f; else paint(name); },
     busyAt: () => busy,
+    driveState: () => ({ at: drive ? drive.at : 0, bad: driveBad }),
     start: () => {
       ['pointerdown', 'keydown', 'scroll'].forEach((e) => window.addEventListener(e, () => { busy = Date.now(); }, { passive: true }));
       window.addEventListener('hashchange', open);
@@ -714,10 +832,10 @@ dash.calc('live', {
       const open = r.state === 'working' || r.state === 'check';
       return {
         id: r.id, state: r.state, state_text: LABEL[r.state] || r.state, records: r.records,
-        work: (open ? r.open_work : r.last_work) || '', extra_open: open ? Math.max(0, r.open_count - 1) : 0,
-        mark_epoch: open ? r.open_epoch : r.last_epoch, mark_at: r.last_at || '', end_text: END[r.last_status] || '',
+        work: (open && r.open_work ? r.open_work : r.last_work) || '', extra_open: open ? Math.max(0, r.open_count - 1) : 0,
+        mark_epoch: open && r.open_epoch ? r.open_epoch : r.last_epoch, mark_at: r.last_at || '', end_text: END[r.last_status] || '',
         first_at: r.first_at || '', last_at: r.last_at || '', last_note: r.last_note || '',
-        today_tasks: r.today_tasks || 0, today_done: r.today_done || 0, today_clean: r.today_clean || 0, today_judged: r.today_judged || 0, today_mins: r.today_mins || '', today_list: r.today_list || []
+        today_tasks: r.today_tasks || 0, today_done: r.today_done || 0, today_clean: r.today_clean || 0, today_judged: r.today_judged || 0, today_mins: r.today_mins || '', today_list: r.today_list || [], report: r.report || null
       };
     });
   }
@@ -861,14 +979,14 @@ dash.calc('today', {
       }
       const last = hit.reduce((a, t) => Math.max(a, t[2]), 0);
       const state = have >= need ? 'done' : hit.some((t) => t[1] === 'failed') ? 'failed'
-        : hit.some((t) => t[1] === 'started') ? 'working' : due !== null && now >= due + 10 ? 'late' : hit.some((t) => ['started', 'done'].includes(t[1])) ? 'working' : due === null ? 'wait' : 'plan';
-      const tag = { done: '완료', failed: '실패', late: '늦음', working: '진행 중', wait: '대기', plan: '예정' }[state];
+        : hit.some((t) => t[1] === 'started') ? 'working' : hit.some((t) => t[1] === 'waiting') ? 'hold' : due !== null && now >= due + 10 ? 'late' : hit.some((t) => ['started', 'done'].includes(t[1])) ? 'working' : due === null ? 'wait' : 'plan';
+      const tag = { done: '완료', failed: '실패', late: '늦음', working: '진행 중', hold: '보류', wait: '대기', plan: '예정' }[state];
       out.push({ key: `p${n}`, id, name: NAME[id], at, sort: due === null ? 5000 + n : due, text, state, tag, more: state === 'done' ? hm(last) : have ? extra : '', planned: true });
     });
     live.forEach((r) => (r.today_list || []).forEach(([task, status, min]) => {
       if (used.has(r.id + task)) return;
-      const state = { done: 'done', failed: 'failed', started: 'working' }[status] || 'wait';
-      out.push({ key: r.id + task, id: r.id, name: NAME[r.id], at: hm(min), sort: min, text: task, state, tag: { done: '완료', failed: '실패', working: '진행 중', wait: '대기' }[state], more: state === 'done' ? hm(min) : '', planned: false });
+      const state = { done: 'done', failed: 'failed', started: 'working', waiting: 'hold' }[status] || 'wait';
+      out.push({ key: r.id + task, id: r.id, name: NAME[r.id], at: hm(min), sort: min, text: task, state, tag: { done: '완료', failed: '실패', working: '진행 중', hold: '보류', wait: '대기' }[state], more: state === 'done' ? hm(min) : '', planned: false });
     }));
     return out.sort((a, b) => a.sort - b.sort || (a.key < b.key ? -1 : 1));
   }
@@ -881,7 +999,7 @@ dash.calc('trouble', {
   fn: (score, live, today) => score.map((r) => {
     const l = live.find((x) => x.id === r.id) || {}, why = [];
     if (l.state === 'stopped') why.push(`멈춤: ${l.work}${l.last_note ? ` (${l.last_note})` : ''}`);
-    if (l.state === 'check') why.push(`2시간 넘게 끝 기록이 없음: ${l.work}`);
+    if (l.state === 'check') why.push(l.report && l.report.leads ? `막힘: ${l.report.blocked || l.report.need}` : `2시간 넘게 끝 기록이 없음: ${l.work}`);
     if (r.verdict === 'over') why.push(`${r.due} 마감을 넘겼는데 ${r.today_pct}%`);
     if (r.verdict === 'behind' && today.some((t) => t.id === r.id && t.state === 'late')) why.push(`뒤처짐: 지금쯤 ${r.pace}%여야 하는데 ${r.today_pct}%`);
     if (r.silent) why.push(`${r.due} 마감이 지났는데 오늘 기록이 없음`);
@@ -931,6 +1049,8 @@ tick();
 
 // 새 답이 왔는지는 서버 시각이 바뀌었는지로만 판단한다. 그래서 실패를 성공으로 잘못 세지 않는다.
 dash.onData(() => {
+  const live = dash.data('live');
+  document.getElementById('need').hidden = !(live.status === 'ok' && !dash.params().demo && live.data.some((r) => r.report && r.report.need));
   const d = dash.data('records');
   const stamp = d.data && d.data.length ? Number(d.data[0].server_epoch) : null;
   if (stamp && stamp !== beat.stamp) {
@@ -1007,6 +1127,8 @@ dash.draw('state', (el) => {
 
 dash.draw('now', (el) => {
   const { status, row } = rowOf('live', el), typed = rowOf('lineup', el).row;
+  const said = row && row.report && row.report.leads ? row.report.now : '';
+  if (said) { el.classList.toggle('is-quiet', row.state === 'idle'); el.textContent = said; return; }
   const busy = !!row && (row.state === 'working' || row.state === 'check');
   const manual = !busy && typed ? typed.now : '';
   el.classList.toggle('is-quiet', !busy && !manual);
@@ -1026,7 +1148,8 @@ dash.draw('ago', (el) => {
   else if (row) {
     const skew = dash.params().demo ? 0 : beat.skew;
     const past = span((Date.now() - skew) / 1000 - row.mark_epoch);
-    if (row.state === 'working') text = `시작한 지 ${past}`;
+    if (row.report && row.report.leads) text = `${row.report.when} 현황 보고`;
+    else if (row.state === 'working') text = `시작한 지 ${past}`;
     else if (row.state === 'check') text = `${past} 전에 시작했는데 끝났다는 기록이 없어요`;
     else text = `마지막: ${row.work} · ${past} 전 ${row.end_text}`;
   } else if (status === 'error') text = '';
@@ -1069,6 +1192,34 @@ dash.draw('alert', (el) => {
     return a.select(function () { return this.parentNode; });
   });
   items.select('span').text((r) => r.reason);
+});
+
+// 막힌 것과 Ji에게 필요한 것. 보고가 없으면 없다고 적는다.
+dash.draw('report', (el) => {
+  const { row } = rowOf('live', el);
+  const rep = row && row.report, demo = dash.params().demo;
+  const lines = !row || demo ? [] : rep ? [['막힌 것', rep.blocked || '없음', !!rep.blocked], ['Ji에게 필요한 것', rep.need || '없음', !!rep.need]] : [['현황 보고', '오늘 보고가 아직 없어요', false]];
+  if (rep && !rep.today) lines.unshift(['보고 시각', rep.when, false]);
+  const div = d3.select(el).selectAll('div').data(lines, (d) => d[0]).join((enter) => { const x = enter.append('div'); x.append('dt').text((d) => d[0]); x.append('dd'); return x; }).order();
+  div.classed('is-hot', (d) => d[2]).select('dd').text((d) => d[1]);
+});
+
+dash.draw('need', (el) => {
+  const d = dash.data('live'), rows = d.status === 'ok' && !dash.params().demo ? d.data.filter((r) => r.report && r.report.need) : [];
+  const NAME = { alan: 'Alan', clue: 'Clue', luca: 'Luca', jemi: 'Gemi', piku: 'Piku', lali: 'Lali' };
+  const items = d3.select(el).selectAll('li').data(rows, (r) => r.id).join((enter) => {
+    const a = enter.append('li').append('a').attr('href', (r) => `#card-${r.id}`);
+    a.append('b').attr('lang', 'en').text((r) => NAME[r.id]);
+    a.append('span');
+    return a.select(function () { return this.parentNode; });
+  });
+  items.select('span').text((r) => `${r.report.need} (${r.report.when} 보고)`);
+});
+
+dash.draw('driveat', (el) => {
+  const { at, bad } = dash.driveState();
+  const p = at ? kstParts(at) : null, now = p && p.day === kstParts(Date.now() / 1000).day;
+  el.textContent = p ? `드라이브 기록은 ${now ? '오늘' : p.day.slice(5).replace('-', '월 ') + '일'} ${p.text.slice(11)} 기준이에요.${bad ? ' 지금은 새로 읽지 못하고 있어요.' : ''}` : bad ? '드라이브 기록을 읽지 못했어요. 1분 뒤에 다시 읽어요.' : '드라이브 기록을 읽고 있어요.';
 });
 
 // 하루 건수 목표가 없는 에이전트는 일정을 몇 개 끝냈는지로 보여 준다.
