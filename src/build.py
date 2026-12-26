@@ -1458,11 +1458,26 @@ def seo_title(a) -> str:
 VENUE_DATA = json.loads((SRC / 'venues.json').read_text(encoding='utf-8'))
 
 
+def venue_catalog_name(name: str) -> str:
+    """ESPN 표기처럼 대소문자만 다른 경기장 이름도 확인된 주소록 키로 맞춘다."""
+    if not isinstance(name, str) or not name:
+        return ''
+    venues = VENUE_DATA['venues']
+    if name in venues:
+        return name
+    aliases = VENUE_DATA.get('aliases') or {}
+    mapped = aliases.get(name) or aliases.get(name.casefold())
+    if mapped in venues:
+        return mapped
+    folded = {k.casefold(): k for k in venues}
+    return folded.get(name.casefold(), '')
+
+
 def event_place(start, home, away, venue_name=''):
     """KST 경기별 장소를 우선한다. 중립 경기 때문에 홈팀만으로 추정하지 않는다."""
     key = f'{start.date()} {home} vs {away}'
-    name = VENUE_DATA['fixtures'].get(key) or venue_name
-    address = VENUE_DATA['venues'].get(name) if isinstance(name, str) else None
+    name = venue_catalog_name(VENUE_DATA['fixtures'].get(key) or venue_name)
+    address = VENUE_DATA['venues'].get(name) if name else None
     if not address or not all(address.get(k) for k in ('streetAddress', 'addressLocality', 'addressCountry')):
         print(f'경기장 확인 필요: {key}', file=sys.stderr)
         return None
