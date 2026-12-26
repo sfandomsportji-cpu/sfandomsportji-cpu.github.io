@@ -951,6 +951,8 @@ dash.calc('today', {
     const NAME = { alan: 'Alan', clue: 'Clue', luca: 'Luca', jemi: 'Gemi', piku: 'Piku', lali: 'Lali' };
     const flat = (s) => String(s).normalize('NFC').toLowerCase().replace(/[\s_]+/g, '');
     const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    // 일정과 다른 이름으로 남기는 기록: 루카는 숫자 점검을 "최종 숫자 점검"으로 기록한다.
+    const SAME = { luca: { '최종숫자점검': '점검결과' } };
     const used = new Set(), out = [];
     plan.items.forEach(([who, at, text], n) => {
       const id = ID[who];
@@ -968,7 +970,7 @@ dash.calc('today', {
         counts.forEach(([, kind, k]) => { const t = take((s) => new RegExp(`^${kind}\\d`).test(s)); hit.push(...t); need += Number(k); have += Math.min(Number(k), t.filter((x) => x[1] === 'done').length); });
         extra = `${have}/${need}`;
       } else if (names.length) {
-        hit = take((s) => names.includes(s)); need = names.length; have = hit.filter((x) => x[1] === 'done').length;
+        hit = take((s) => names.includes(s) || names.includes(flat((SAME[id] || {})[s] || ''))); need = names.length; have = hit.filter((x) => x[1] === 'done').length;
       } else if (/썸네일/.test(text)) {
         hit = take((s) => s.includes('썸네일')); have = hit.filter((x) => x[1] === 'done').length;
       } else if (/^시작/.test(text)) {
