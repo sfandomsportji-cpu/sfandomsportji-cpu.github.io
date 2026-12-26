@@ -2033,6 +2033,23 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
   .wrap.sec.board-grid [data-admin-mode]{order:8}
 }
 
+/* English sport hubs and Korean NHL/NFL hubs. Team marks stay square and uncropped. */
+.hub-sports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 12px}
+@media (max-width:900px){.hub-sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.hub-sports{grid-template-columns:1fr}}
+.tabs+.prose,.tabs+.hub-sports{margin-top:18px}
+.hub-sport{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border:1px solid var(--line,#2a2f3d);border-radius:18px;background:rgba(255,255,255,.03)}
+.hub-sport b{font-size:20px}
+.hub-sport span{font-size:14px;color:var(--text-3,#9aa3b5);line-height:1.5}
+.hub-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px;margin-top:8px}
+.hub-team{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;text-align:center}
+.hub-team span{font-size:13px;line-height:1.35;color:var(--text)}
+.hub-team .tlogo-wrap,.hub-team .tlogo-wrap.lg{width:56px;height:56px}
+.hub-lang{margin:10px 0 0;font-size:15px}
+.hub-lang a{text-decoration:underline;text-underline-offset:3px}
+.hub-links{display:flex;flex-wrap:wrap;gap:12px 18px;margin:16px 0 8px}
+.hub-links a{text-decoration:underline;text-underline-offset:3px}
+
 /* NBA page: fan board entry as an icon button (replaces the text "write" pill). */
 .fb-icon{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:84px;padding:14px 16px 10px;border-radius:18px;background:var(--green,#066b4f);color:#fff;text-decoration:none;font-size:13px;line-height:1}
 .fb-icon svg{display:block}

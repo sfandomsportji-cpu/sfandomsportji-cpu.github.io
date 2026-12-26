@@ -73,9 +73,11 @@
       const href = a.getAttribute('href') || '';
       const path = pathOf(href);
       const lang = pageLang();
-      if (path === '/en/' || path === '/en') {
+      const toEn = path === '/en' || path === '/en/' || path.indexOf('/en/') === 0;
+      const fromEn = lang === 'en' || location.pathname.indexOf('/en') === 0;
+      if (toEn && !fromEn) {
         sfGaEvent('lang_switch', { from_lang: lang, to_lang: 'en' });
-      } else if ((lang === 'en' || location.pathname.indexOf('/en') === 0) && (path === '/' || href === '/')) {
+      } else if (fromEn && path && path.indexOf('/en') !== 0) {
         sfGaEvent('lang_switch', { from_lang: 'en', to_lang: 'ko' });
       }
       if (a.matches('a[data-vid][data-inkey]')) {

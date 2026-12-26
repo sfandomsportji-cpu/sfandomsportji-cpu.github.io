@@ -87,6 +87,7 @@ body .search-bar{color:var(--text);background:white}
 #main .mint-intro .gtw{border:none;background:transparent;padding:0}
 #main .mint-intro .gtw-card{display:flex;flex-direction:column;align-items:center;padding:12px;border:1px solid var(--line);border-radius:17px;height:auto;color:var(--text)}
 #main .gtw-card small,#main .gtw-head,#main .gtw-hothead,#main .gtw-cols h4,#main .fan-creed__ko,#main .fan-creed__en,#main .ds-name,#main .ds-w,#main .when,#main .pb-mid span,#main .pb-val,#main .pb-panel h3,#main .byline,#main .pt-name,#main .prose p,#main .record h3,#main .prose h2,#main .article-head h1,#main .sm-head,#main .sm-kid{color:var(--text);text-shadow:none}
+#main .prose a,#main .hub-lang a,#main .hub-links a,#main .hub-team span{color:var(--text);text-decoration-color:#00694e}
 #main .gtw-card .gt-in,#main .m-talk,#main .pill:not(.ghost),.site-footer .m-ask{background:#00694e;color:white}
 #main :is(input,textarea,select){color:#063f31;background:white;border-color:#bcdace}
 #main .article-head h1{font:28px/1.25 var(--head);letter-spacing:0}

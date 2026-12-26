@@ -37,7 +37,7 @@ def av(rel: str) -> str:
     return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else VER
 
 # 빌더가 만드는 최상위 경로 (다시 빌드할 때 지우고 새로 씀)
-GENERATED_DIRS = ['news', 'special', 'mlb', 'kbo', 'nba', 'soccer', 'analysis', 'community', 'magazine',
+GENERATED_DIRS = ['news', 'special', 'mlb', 'kbo', 'nba', 'nhl', 'nfl', 'soccer', 'analysis', 'community', 'magazine',
                   'about', 'contact', 'sitemap', 'feed', 'weekly', 'privacy', 'terms', 'rules', 'legal', 'ads-cookies', 'search', 'games', 'links', 'en']
 
 esc = lambda s: html.escape(str(s or ''), quote=True)
@@ -49,6 +49,7 @@ import feeds  # noqa: E402  (RSS 피드 생성)
 import weekly  # noqa: E402  (주간 인기 글 스냅샷)
 from build_article_cards import card_name, is_match_card  # noqa: E402  (글별 공유 카드 파일명)
 from editorial_paths import related as editorial_related, index as editorial_index
+import intl_hubs  # noqa: E402  (영어 6종목 허브 · 한국어 NHL/NFL 허브)
 
 
 # ───────────────────────── 콘텐츠 읽기 ─────────────────────────
@@ -1490,7 +1491,8 @@ NAV = [('NEWS', '/news/'), ('NBA', '/nba/'), ('MLB', '/mlb/'), ('ANALYSIS', '/an
 NAV_TITLE = {'/analysis/': '스포츠 분석', '/magazine/': '스포츠 매거진', '/community/': '스포츠 커뮤니티'}
 ANALYSIS_TABS = [('전체', '/analysis/'), ('NBA', '/analysis/nba/'), ('축구', '/analysis/soccer/'),
                  ('KBL', '/analysis/kbl/'), ('WKBL', '/analysis/wkbl/'), ('V리그 남자', '/analysis/kovo_m/'),
-                 ('V리그 여자', '/analysis/kovo_w/'), ('MLB', '/analysis/mlb/'), ('복기 리포트', '/analysis/review/')]
+                 ('V리그 여자', '/analysis/kovo_w/'), ('MLB', '/analysis/mlb/'), ('NHL', '/analysis/nhl/'),
+                 ('NFL', '/analysis/nfl/'), ('복기 리포트', '/analysis/review/')]
 LEAGUE_HUBS = [
     {'key': 'NBA', 'slug': 'nba', 'label': 'NBA',
      'title': 'NBA 경기 분석·프리뷰 | 스포츠 분석 - SFANDOM',
@@ -1527,6 +1529,16 @@ LEAGUE_HUBS = [
      'h1': 'MLB <span class="accent">ANALYSIS</span>',
      'lede': '선발 매치업과 순위 경쟁을 중심으로 본 MLB 경기 프리뷰.',
      'desc': 'MLB 경기 프리뷰와 분석을 한국시간 기준으로 모았어요. 선발 매치업, 최근 흐름, 순위 경쟁을 경기마다 정리해요.'},
+    {'key': 'NHL', 'slug': 'nhl', 'label': 'NHL',
+     'title': 'NHL 경기 분석·프리뷰 | 스포츠 분석 - SFANDOM',
+     'h1': 'NHL <span class="accent">ANALYSIS</span>',
+     'lede': 'NHL 아이스하키 경기를 한국시간 기준으로 정리한 프리뷰.',
+     'desc': 'NHL 아이스하키 경기 분석과 프리뷰. 확인한 기록과 한국시간 일정을 바탕으로 정리해요.'},
+    {'key': 'NFL', 'slug': 'nfl', 'label': 'NFL',
+     'title': 'NFL 경기 분석·프리뷰 | 스포츠 분석 - SFANDOM',
+     'h1': 'NFL <span class="accent">ANALYSIS</span>',
+     'lede': 'NFL 미식축구 경기를 한국시간 기준으로 정리한 프리뷰.',
+     'desc': 'NFL 미식축구 경기 분석과 프리뷰. 확인한 기록과 한국시간 일정을 바탕으로 정리해요.'},
 ]
 HOME_TITLE = 'SFANDOM 스팬덤 | 스포츠 분석·스포츠 커뮤니티·스포츠 매거진'
 HOME_DESC = 'SFANDOM(스팬덤)은 NBA·KBL·축구·MLB 스포츠 분석을 제공하는 스포츠 커뮤니티이자 스포츠 매거진입니다. 경기 프리뷰, 데이터 인사이트, 팬 토론을 한곳에서 만나보세요.'
@@ -1537,37 +1549,62 @@ MAGAZINE_DESC = 'SFANDOM 스포츠 매거진. KBL·WKBL·축구·NBA 경기를 �
 COMMUNITY_TITLE = '스포츠 커뮤니티 | SFANDOM 팬 게시판'
 COMMUNITY_DESC = '가입 없이 참여하는 스포츠 커뮤니티. NBA·KBL·축구·야구 팬들이 경기 분석과 이야기를 나누는 SFANDOM 팬 게시판입니다.'
 EN_TITLE = 'SFANDOM | Sports Analysis, Sports Community & Sports Magazine'
-EN_DESC = 'SFANDOM is a Korean sports analysis, sports community and sports magazine covering NBA, KBL, football and MLB with data-driven previews and fan discussion.'
+EN_DESC = 'SFANDOM is a sports analysis, sports community and sports magazine covering soccer, basketball, baseball, volleyball, ice hockey and American football.'
 CUR = ' aria-current="page"'
 EXT = ' target="_blank" rel="noopener"'
 HOT = ' class="hot"'
 
 
+NAV_EN = [('SOCCER', '/en/soccer/'), ('NBA', '/en/nba/'), ('MLB', '/en/mlb/'),
+          ('NHL', '/en/nhl/'), ('NFL', '/en/nfl/'), ('ANALYSIS', '/en/analysis/')]
+
+
 def header(active: str, lang: str = 'ko') -> str:
+    items = NAV_EN if lang == 'en' else NAV
     nav = ''.join(
-        f'<a href="{u}"{CUR if active == u else ""}{HOT if l == "NBA" and active != u else ""}'
-        f'{f" title=\"{esc(NAV_TITLE[u])}\"" if u in NAV_TITLE else ""}>{l}</a>'
-        for l, u in NAV)
+        f'<a href="{u}"{CUR if active == u else ""}{HOT if lang != "en" and l == "NBA" and active != u else ""}'
+        f'{f" title=\"{esc(NAV_TITLE[u])}\"" if lang != "en" and u in NAV_TITLE else ""}>{l}</a>'
+        for l, u in items)
     skip = 'Skip to content' if lang == 'en' else '본문 바로가기'
+    home_href = '/en/' if lang == 'en' else '/'
     home_label = 'SFANDOM home' if lang == 'en' else 'SFANDOM 홈'
+    search_label = 'Search' if lang == 'en' else '검색'
+    search_ph = 'Find a team, player or match' if lang == 'en' else '팀, 선수, 경기로 찾기'
+    nav_label = 'Main menu' if lang == 'en' else '주 메뉴'
     return f'''<a class="skip" href="#main">{skip}</a>
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="logo" href="/" aria-label="{home_label}"><img src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="183" height="46"></a>
+    <a class="logo" href="{home_href}" aria-label="{home_label}"><img src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="183" height="46"></a>
     <span class="motto">{esc(SITE['motto'])}</span>
     <span class="mini-social"><a href="https://www.instagram.com/sportsfandom/" target="_blank" rel="noopener" aria-label="인스타그램 @sportsfandom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@sportsfandom" target="_blank" rel="noopener" aria-label="스레드 @sportsfandom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></a></span>
-    <nav class="nav" aria-label="주 메뉴">{nav}</nav>
+    <nav class="nav" aria-label="{nav_label}">{nav}</nav>
     <span class="spacer"></span>
-    <button type="button" class="icon-btn" id="searchBtn" aria-label="검색" aria-controls="searchBar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button type="button" class="icon-btn" id="searchBtn" aria-label="{search_label}" aria-controls="searchBar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <a class="all-btn" href="/sitemap/"{CUR if active == "/sitemap/" else ""}>SITEMAP</a>
   </div>
-  <div class="search-bar" id="searchBar" data-panel hidden><div class="wrap"><form action="/search/" role="search"><label class="sr-only" for="q">사이트 검색</label><input id="q" name="q" type="search" placeholder="팀, 선수, 경기로 찾기" autocomplete="off"><button class="pill" type="submit">검색</button></form></div></div>
+  <div class="search-bar" id="searchBar" data-panel hidden><div class="wrap"><form action="/search/" role="search"><label class="sr-only" for="q">{search_label}</label><input id="q" name="q" type="search" placeholder="{search_ph}" autocomplete="off"><button class="pill" type="submit">{search_label}</button></form></div></div>
 </header>'''
 
 
-def footer() -> str:
+def footer(lang: str = 'ko') -> str:
     weekly_link = '<a href="/weekly/">주간 베스트</a>' if WEEKLY_DIR.exists() and any(WEEKLY_DIR.glob('*.json')) else ''
     socials = ''.join(f'<a href="{s["url"]}" target="_blank" rel="noopener">{s["label"]}</a>' for s in SITE['socials'])
+    if lang == 'en':
+        return f'''<footer class="site-footer">
+  <div class="wrap">
+    <div class="m-foot"><a class="f-logo" href="/en/" aria-label="SFANDOM home"><img class="f-pc" src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="128" height="32" loading="lazy"><span class="f-mob"><img src="/assets/brand/sfandom-icon-192.png" alt="" width="40" height="40" loading="lazy"><b>SFANDOM</b></span></a><a class="m-ask" href="/contact/">Contact</a><p>Read sport through data, and share it with fans.</p><a class="m-privacy" href="/privacy/">Privacy</a></div>
+    <div class="footer-in">
+      <div><a class="logo f-logo" href="/en/" aria-label="SFANDOM home"><img class="f-pc" src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="223" height="56" loading="lazy"><span class="f-mob"><img src="/assets/brand/sfandom-icon-192.png" alt="" width="40" height="40" loading="lazy"><b>SFANDOM</b></span></a>
+        <p>{esc(SITE['motto'])} — <a href="/contact/">Contact</a></p>
+        <p>SFANDOM is a sports media site for information and fan discussion. It does not operate or broker games that involve money.</p></div>
+      <div class="footer-right">
+        <div class="socials">{socials}</div>
+        <nav class="footer-links" aria-label="Footer"><a href="/en/analysis/">Sports Analysis</a><a href="/community/">Sports Community</a><a href="/magazine/">Sports Magazine</a><a href="/">한국어</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/ads-cookies/">Ads and cookies</a><a href="/terms/">Terms</a><a href="/legal/">Legal notice</a></nav>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 SFANDOM. ALL RIGHTS RESERVED.</span><span>Sources · official league and club records</span></div>
+  </div>
+</footer>'''
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="m-foot"><a class="f-logo" href="/" aria-label="SFANDOM 홈"><img class="f-pc" src="/assets/brand/sfandom-logo.svg" alt="SFANDOM" width="128" height="32" loading="lazy"><span class="f-mob"><img src="/assets/brand/sfandom-icon-192.png" alt="" width="40" height="40" loading="lazy"><b>SFANDOM</b></span></a><a class="m-ask" href="/contact/">문의하기</a><p>스포츠를 데이터로 읽고, 팬과 함께 나눠요.</p><a class="m-privacy" href="/privacy/">개인정보처리방침</a></div>
@@ -1656,18 +1693,26 @@ def ga_page_meta(path: str, lang: str) -> dict:
         league = str(art.league or '').strip().lower()
     elif path in ('/', '/en/'):
         section, content_type = 'home', 'home'
-    elif path.startswith('/nba/'):
+    elif path.startswith('/nba/') or path.startswith('/en/nba/') or path.startswith('/en/basketball/'):
         section, content_type, league = 'nba', 'hub', 'nba'
-    elif path.startswith('/mlb/') or path.startswith('/special/'):
+    elif path.startswith('/mlb/') or path.startswith('/en/mlb/') or path.startswith('/en/baseball/') or path.startswith('/special/'):
         section, content_type, league = 'mlb', 'hub', 'mlb'
+    elif path.startswith('/nhl/') or path.startswith('/en/nhl/'):
+        section, content_type, league = 'nhl', 'hub', 'nhl'
+    elif path.startswith('/nfl/') or path.startswith('/en/nfl/'):
+        section, content_type, league = 'nfl', 'hub', 'nfl'
+    elif path.startswith('/en/soccer/'):
+        section, content_type, league = 'soccer', 'hub', 'soccer'
+    elif path.startswith('/en/volleyball/'):
+        section, content_type, league = 'volleyball', 'hub', 'kovo_m'
     elif path.startswith('/news/'):
         section = 'news'
         content_type = 'list' if path in ('/news/', '/news/morning/') else 'article'
-    elif path.startswith('/analysis/'):
+    elif path.startswith('/analysis/') or path == '/en/analysis/':
         section = 'analysis'
         m = re.match(r'^/analysis/([a-z0-9_]+)/', path)
         league = m.group(1) if m else ''
-        content_type = 'list' if path == '/analysis/' or (m and path == f'/analysis/{m.group(1)}/') or path in ('/analysis/review/', '/analysis/reading-paths/') else 'page'
+        content_type = 'list' if path in ('/analysis/', '/en/analysis/') or (m and path == f'/analysis/{m.group(1)}/') or path in ('/analysis/review/', '/analysis/reading-paths/') else 'page'
     elif path.startswith('/community/') or path.startswith('/weekly/'):
         section, content_type = 'community', 'list' if path in ('/community/', '/weekly/') else 'page'
     elif path.startswith('/games/'):
@@ -1754,12 +1799,16 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
                      if path == '/' else '')
     og_locale = 'en_US' if lang == 'en' else 'ko_KR'
     hreflang = ''
-    if path in ('/', '/en/'):
+    og_locale_alt = ''
+    pair = intl_hubs.HREFLANG_PAIRS.get(path)
+    if pair:
+        ko_url, en_url = pair
         hreflang = (
-            f'<link rel="alternate" hreflang="ko" href="{BASE}/" />\n'
-            f'<link rel="alternate" hreflang="en" href="{BASE}/en/" />\n'
-            f'<link rel="alternate" hreflang="x-default" href="{BASE}/" />\n'
+            f'<link rel="alternate" hreflang="ko" href="{BASE}{ko_url}" />\n'
+            f'<link rel="alternate" hreflang="en" href="{BASE}{en_url}" />\n'
+            f'<link rel="alternate" hreflang="x-default" href="{BASE}{ko_url}" />\n'
         )
+        og_locale_alt = f'<meta property="og:locale:alternate" content="{"ko_KR" if lang == "en" else "en_US"}">\n'
     return f'''<!doctype html>
 <html lang="{html_lang}">
 <head>
@@ -1777,7 +1826,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="SFANDOM">
 <meta property="og:locale" content="{og_locale}">
-<meta property="og:title" content="{esc(full_title)}">
+{og_locale_alt}<meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{esc(img)}">
@@ -1812,7 +1861,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 {mint_sections(path)}
 {body}
 </main>
-{footer()}
+{footer(html_lang)}
 {ga_js}<script src="/assets/js/site.js?v={av("/assets/js/site.js")}" defer></script>
 {thread_js}{news_comments_js}{vote_js}
 <script defer src="/src/mint.js?v={av('/src/mint.js')}"></script>
@@ -2528,10 +2577,11 @@ def build_lists():
         '<a href="/analysis/nba/">NBA</a>, <a href="/analysis/soccer/">축구</a>, '
         '<a href="/analysis/kbl/">KBL</a>, <a href="/analysis/wkbl/">WKBL</a>, '
         '<a href="/analysis/kovo_m/">V-리그 남자</a>, <a href="/analysis/kovo_w/">V-리그 여자</a>, '
-        '<a href="/analysis/mlb/">MLB</a> 경기를 최근 경기력과 라인업, 상대 전적, 일정 데이터로 읽고 '
+        '<a href="/analysis/mlb/">MLB</a>, <a href="/analysis/nhl/">NHL</a>, <a href="/analysis/nfl/">NFL</a> 경기를 최근 경기력과 라인업, 상대 전적, 일정 데이터로 읽고 '
         '경기 전 프리뷰와 경기 후 리뷰를 정리해요. 보고 싶은 경기는 리그 허브에서 골라 이어서 읽으면 돼요.</p></div>'
     )
     write('/analysis/', layout(ANALYSIS_TITLE, page_head('스포츠 분석 · ANALYSIS', ANALYSIS_DESC, [('ANALYSIS', '')], an_tabs)
+          + f'<div class="wrap">{intl_hubs.lang_switch_html("/analysis/", "ko")}</div>'
           + analysis_intro
           + preserved_component('analysis-cycle-guide') + two_col('<h2 class="sec-title" style="font-size:44px">LATEST <span class="kr">최근 경기 프리뷰</span></h2>' + item_list(an)
                     + f'<section id="method" class="sec"><h2 class="sec-title" style="font-size:56px">METHOD <span class="kr">분석은 이렇게 만듭니다</span></h2><div class="prose">{method}</div></section>',
@@ -2542,11 +2592,11 @@ def build_lists():
     for hub in LEAGUE_HUBS:
         hub_path = f'/analysis/{hub["slug"]}/'
         hub_items = [a for a in an if a.league == hub['key']]
-        if hub['key'] not in ('NBA', 'MLB') and not hub_items:
+        if hub['key'] not in ('NBA', 'MLB', 'NHL', 'NFL') and not hub_items:
             continue
         write(hub_path, layout(hub['title'], page_head(hub['h1'], hub['lede'], [('ANALYSIS', '/analysis/'), (hub['label'], '')],
               tabs(ANALYSIS_TABS, hub_path))
-              + two_col(item_list(hub_items), latest_box('analysis')),
+              + two_col(item_list(hub_items) if hub_items else '<p class="muted">아직 올라온 분석 글이 없어요. 확인된 경기가 정리되면 이 자리에 프리뷰를 올릴게요.</p>', latest_box('analysis')),
               path=hub_path, description=hub['desc'], active='/analysis/',
               ld=[collection_ld(hub['title'], hub_path, hub['desc'],
                                 about={'@type': 'Thing', 'name': SCHEMA_SPORT[hub['key']]} if hub['key'] in SCHEMA_SPORT else None),
@@ -2598,6 +2648,7 @@ def build_hubs():
                 + ''.join(lcs_card(d) for d in PS.get('lcs', [])) + '</div></section>')
     main = live_mlb + sec('news', 'NEWS', 'MLB 뉴스', 'news') + sec('analysis', 'ANALYSIS', '경기 프리뷰', 'analysis') + sec('magazine', 'MAGAZINE', '기획 · 스포트라이트', 'magazine')
     write('/mlb/', layout('MLB · 메이저리그', page_head('MLB<span class="accent">.</span> <span class="kr">메이저리그</span>', '포스트시즌, 모닝 에디션, 선발 매치업까지 — MLB 이야기는 여기서 시작해요.', [('MLB', '')], t)
+          + f'<div class="wrap">{intl_hubs.lang_switch_html("/mlb/", "ko")}</div>'
           + two_col(main, '<div class="aside-box" style="margin-top:24px"><h2>POSTSEASON</h2><a href="/special/postseason-2026/">2026 포스트시즌 대진표 · 일정 →</a><a href="/community/">경기 얘기는 팬 보드에서 →</a></div>'),
           path='/mlb/', description='MLB 뉴스와 경기 분석, 매거진을 한국시간 기준으로 모았어요. 메이저리그 이야기를 한곳에서 볼 수 있어요.', active='/mlb/'))
     # NBA 허브
@@ -2617,6 +2668,7 @@ def build_hubs():
     nba_description = ('2026-27 정규시즌이 한창이에요. 최신 경기 일정과 결과, 개막 주간 기록, 시즌 분석을 한국시간으로 볼 수 있어요.'
                        if opening_started else '새 시즌 개막까지 ' + nba_dday() + '. 개막 주간 일정과 프리뷰를 한국시간으로 미리 볼 수 있어요.')
     nba_body = (page_head('NBA <span class="accent">2026-27</span>', nba_description, [('NBA', '')], nba_tabs)
+                + f'<div class="wrap">{intl_hubs.lang_switch_html("/nba/", "ko")}</div>'
                 + f'''<div class="wrap">
 {art_tabs}
 <section class="sec" id="christmas"><div class="sec-head"><h2 class="sec-title">CHRISTMAS <span class="outline">DAY</span></h2><span class="muted">현지 12.25 · 한국시간 12.26</span></div><div class="nba-stage solo"><div class="nba-rail five">{nba_cards(NBA["christmas"])}</div></div></section>
@@ -2950,14 +3002,21 @@ def build_sitemap():
         ('MLB', '/mlb/', '포스트시즌 · 뉴스 · 분석 · 매거진',
          [k('포스트시즌 대진표', '/special/postseason-2026/'), k('디비전시리즈', '/special/postseason-2026/#division'), k('와일드카드 결과', '/special/postseason-2026/#wildcard'),
           *[k(lbl, '/mlb/#' + kd) for lbl, kd in (('MLB 뉴스', 'news'), ('MLB 분석', 'analysis'), ('MLB 매거진', 'magazine')) if any(a.league == 'MLB' and a.kind == kd for a in ARTICLES)]]),
+        ('NHL', '/nhl/', '아이스하키 구단 · 일정 · 분석',
+         [k('NHL 허브', '/nhl/'), k('NHL 분석', '/analysis/nhl/'), k('경기 일정', '/games/')]),
+        ('NFL', '/nfl/', '미식축구 구단 · 일정 · 분석',
+         [k('NFL 허브', '/nfl/'), k('NFL 분석', '/analysis/nfl/'), k('경기 일정', '/games/')]),
         ('ANALYSIS', '/analysis/', '경기 프리뷰 + 복기',
-         [k('분석 전체', '/analysis/'), k('NBA 분석', '/analysis/nba/'), k('축구 분석', '/analysis/soccer/'), k('KBL 분석', '/analysis/kbl/'), k('WKBL 분석', '/analysis/wkbl/'), k('V리그 남자 분석', '/analysis/kovo_m/'), k('V리그 여자 분석', '/analysis/kovo_w/'), k('MLB 분석', '/analysis/mlb/'), k('분석 원칙', '/analysis/#method'), k('복기 리포트', '/analysis/review/', True)]
+         [k('분석 전체', '/analysis/'), k('NBA 분석', '/analysis/nba/'), k('축구 분석', '/analysis/soccer/'), k('KBL 분석', '/analysis/kbl/'), k('WKBL 분석', '/analysis/wkbl/'), k('V리그 남자 분석', '/analysis/kovo_m/'), k('V리그 여자 분석', '/analysis/kovo_w/'), k('MLB 분석', '/analysis/mlb/'), k('NHL 분석', '/analysis/nhl/'), k('NFL 분석', '/analysis/nfl/'), k('분석 원칙', '/analysis/#method'), k('복기 리포트', '/analysis/review/', True)]
          + [k(f['kr'], f'/special/{f["id"]}/') for f in SPECIALS.get('features', []) if special_picks(f)[1]]),
         ('FAN BOARD', '/community/', '먼저 놀고. 가입 없이 쓰는 팬 게시판',
          [k('팬 보드', '/community/', True), k('글쓰기', '/community/#write', True), k('커뮤니티 규칙', '/rules/')]),
         ('BLOG', SITE['blogs']['google']['url'], '뉴스 · 볼거리는 구글 블로그에서', blog_kids),
         ('MAGAZINE · INFO', '/magazine/', '긴 글과 사이트 안내',
-         [k('매거진', '/magazine/'), k('English', '/en/'), k('소개', '/about/'), k('문의', '/contact/'), k('개인정보처리방침', '/privacy/'),
+         [k('매거진', '/magazine/'), k('English', '/en/'), k('English soccer', '/en/soccer/'), k('English basketball', '/en/basketball/'),
+          k('English NBA', '/en/nba/'), k('English baseball', '/en/baseball/'), k('English MLB', '/en/mlb/'),
+          k('English volleyball', '/en/volleyball/'), k('English NHL', '/en/nhl/'), k('English NFL', '/en/nfl/'),
+          k('English analysis', '/en/analysis/'), k('소개', '/about/'), k('문의', '/contact/'), k('개인정보처리방침', '/privacy/'),
           k('광고 · 쿠키 고지', '/ads-cookies/'), k('이용약관', '/terms/'), k('법률고지', '/legal/'), k('검색', '/search/')]),
     ]
     col_html = ''.join(
@@ -3137,8 +3196,23 @@ def write_indexnow_key():
 
 
 def build_meta_files():
-    urls = ''.join(f'  <url><loc>{BASE}{p["url"]}</loc><lastmod>{p["lastmod"]}</lastmod></url>\n' for p in sorted(PAGES, key=lambda p: p['url']))
-    (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
+    rows = []
+    for p in sorted(PAGES, key=lambda p: p['url']):
+        extra = ''
+        pair = intl_hubs.HREFLANG_PAIRS.get(p['url'])
+        if pair:
+            ko_url, en_url = pair
+            extra = (
+                f'<xhtml:link rel="alternate" hreflang="ko" href="{BASE}{ko_url}"/>'
+                f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}{en_url}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{ko_url}"/>'
+            )
+        rows.append(f'  <url><loc>{BASE}{p["url"]}</loc><lastmod>{p["lastmod"]}</lastmod>{extra}</url>\n')
+    urls = ''.join(rows)
+    (ROOT / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        f'{urls}</urlset>\n', encoding='utf-8')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nAllow: /src/mint.css\nAllow: /src/mint.js\nDisallow: /src/\nDisallow: /search/\nDisallow: /README.md\nDisallow: /CLAUDE.md\nDisallow: /AGENTS.md\nDisallow: /.github/\n\nSitemap: {BASE}/sitemap.xml\n', encoding='utf-8')
     (ROOT / 'search-index.json').write_text(json.dumps(sorted(SEARCH, key=lambda s: s['d'], reverse=True), ensure_ascii=False), encoding='utf-8')
     write_indexnow_key()
@@ -3663,24 +3737,15 @@ def build_specials():
 
 
 def build_en():
-    """영어 안내 페이지. 빌드 파이프라인에서 만들어 다음 빌드에도 남긴다."""
-    body = '''<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">HOME</a><span aria-hidden="true">/</span><span>English</span></nav>
-<h1>Sports Analysis, Sports Community &amp; Sports Magazine</h1>
-<p class="lede">SFANDOM is a Korean sports site for match previews, fan discussion, and longer magazine stories.</p></div>
-<div class="wrap sec" style="padding-top:36px;max-width:860px;margin-left:0"><div class="prose">
-<p>SFANDOM, also known in Korean as 스팬덤, is a sports site that brings three public rooms together: Sports Analysis, Sports Community, and Sports Magazine. The Korean homepage is the main front door. This English page is a short guide for readers who want to know what the site covers before they open a league hub, a match preview, or the fan board.</p>
-<p>Sports Analysis is the core of the daily work. Each preview starts with confirmed records: recent form, scoring and conceding patterns, head-to-head notes when they exist, lineup questions, and the Korea-time schedule. NBA coverage uses official English team names. When an NBA Cup game counts in the regular season, the preview treats it as a regular-season game. KBL and WKBL notes follow the same habit of placing the home team on the left. Football coverage includes the domestic and European matches that SFANDOM has written up, and MLB notes use the same preview format when those games are published. The analysis index links every league hub so a reader can move from NBA to football, KBL, WKBL, V-League, or MLB without hunting through the sitemap.</p>
-<p>After a game, readers can open the <a href="/analysis/review/">prediction review</a>. That page compares the pregame outlook with the final score and keeps both matched and unmatched games, so the public record stays complete. The review is a log of earlier notes, not a fresh forecast for the next tip-off.</p>
-<p>Sports Community is the fan board. Anyone can join a thread with a nickname and no account. NBA, KBL, football, and baseball fans use it to talk about a preview, a result, or a live game. House rules ask people to skip insults, spam, and gambling promotion. Article pages also carry a discussion box, and those comments appear on the fan board as well. The community is meant to feel like a neighborhood conversation after the numbers have been laid out.</p>
-<p>Sports Magazine is the longer read. Weekly stories look at KBL, WKBL, football, and NBA games with numbers and narrative together. Magazine pieces stay published after daily analysis pages rotate, because they are meant to be reread. Photos in the magazine are provided by SFANDOM, and captions say when an image is not a live-game photograph.</p>
-<p>If you want the Korean homepage, open <a href="/">SFANDOM home</a>. For match write-ups, start with <a href="/analysis/">Sports Analysis</a>. For conversation, open <a href="/community/">Sports Community</a>. For longer features, open <a href="/magazine/">Sports Magazine</a>. The prediction review remains the public log of pregame outlooks and later results.</p>
-</div></div>'''
+    """영어 안내 페이지와 6종목 허브. 빌드 파이프라인에서 만들어 다음 빌드에도 남긴다."""
+    body = intl_hubs.english_landing_body(sys.modules[__name__])
     ld = [
         {'@context': 'https://schema.org', '@type': 'WebPage', 'name': EN_TITLE, 'url': BASE + '/en/',
          'inLanguage': 'en', 'description': EN_DESC, 'isPartOf': {'@id': f'{BASE}/#website'},
          'publisher': {'@id': f'{BASE}/#organization'},
-         'keywords': 'NBA, KBL, WKBL, football, MLB, V-League',
-         'about': [{'@type': 'Thing', 'name': n} for n in ('Basketball', 'Soccer', 'Baseball', 'Volleyball')]},
+         'keywords': 'Premier League, Champions League, NBA, MLB, NHL, NFL, V-League, KBL, NPB, KBO',
+         'about': [{'@type': 'Thing', 'name': n} for n in (
+             'Soccer', 'Basketball', 'Baseball', 'Volleyball', 'Ice hockey', 'American football')]},
         {'@context': 'https://schema.org', '@type': 'Organization', '@id': f'{BASE}/#organization',
          'name': 'SFANDOM', 'alternateName': '스팬덤', 'url': BASE + '/',
          'logo': {'@type': 'ImageObject', 'url': f'{BASE}/assets/brand/sfandom-mark-512.png'},
@@ -3690,6 +3755,7 @@ def build_en():
                          lang='en', ld=ld, active=''),
           search={'u': '/en/', 't': EN_TITLE, 's': 'English', 'k': 'INFO', 'd': TODAY.replace('-', '.'),
                   'x': EN_DESC})
+    intl_hubs.build_english_hubs(sys.modules[__name__])
 
 
 def main():
@@ -3701,6 +3767,7 @@ def main():
         build_article(a)
     build_lists()
     build_hubs()
+    intl_hubs.build_korean_pro_hubs(sys.modules[__name__])
     build_specials()
     build_games()
     build_community()
