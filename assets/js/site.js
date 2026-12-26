@@ -134,7 +134,7 @@
         if (heroVideo.getAttribute('src')) heroVideo.play().catch(() => {});
         else if (heroVideo.dataset.src) {
           heroVideo.preload = 'metadata';
-          heroVideo.src = window.matchMedia('(max-width: 760px)').matches ? '/assets/main-background-m.mp4?v=20261221' : heroVideo.dataset.src;
+          heroVideo.src = window.matchMedia('(max-width: 760px)').matches ? '/assets/main-background-m.mp4?v=20261227' : heroVideo.dataset.src;
         }
       }
     };
@@ -166,7 +166,7 @@
     const startHeroVideo = () => {
       if (!heroVideo.getAttribute('src') && !landscapePhone.matches) {
         heroVideo.preload = 'metadata';
-        heroVideo.src = mobileHero ? '/assets/main-background-m.mp4?v=20261221' : heroVideo.dataset.src;
+        heroVideo.src = mobileHero ? '/assets/main-background-m.mp4?v=20261227' : heroVideo.dataset.src;
       }
       heroVideo.play().catch(() => {});
     };
@@ -217,7 +217,7 @@
 
     // 안정화: 소리는 사용자가 음소거 버튼을 직접 누를 때만 켭니다.
     // 외부 동영상 로딩 실패 시 저장소의 로컬 영상으로 전환합니다.
-    const backupHeroVideo = mobileHero ? '/assets/main-background-m.mp4?v=20261221' : '/assets/main-background.mp4?v=20261221';
+    const backupHeroVideo = mobileHero ? '/assets/main-background-m.mp4?v=20261227' : '/assets/main-background.mp4?v=20261221';
     let backupActive = false;
     const onVideoFailure = () => {
       heroVideo.classList.remove('on', 'dim');

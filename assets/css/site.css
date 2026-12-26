@@ -1875,7 +1875,7 @@ main>.m-mag{padding:0!important;margin:0!important;border:0!important;max-width:
  main:has(>.m-home){display:flex;flex-direction:column;background:linear-gradient(white,#ecfbf5 340px,#fafdfb);color:var(--mint-ink)}
  main:has(>.m-home)>.hero{height:auto!important;background:none;padding:0;margin:10px 0 0;width:100%}
  main:has(>.m-home)>.hero>:is(.hero-shade,button){display:none!important}
- main:has(>.m-home)>.hero>.hero-media{background:#05060b!important}
+ main:has(>.m-home)>.hero>.hero-media{background:#5d7038 url('/assets/main-background-m-poster.webp?v=20261227') center/cover no-repeat!important}
  main:has(>.m-home)>.hero>.hero-media .hero-video{object-position:center!important;transition:none!important}
  main:has(>.m-home)>.hero>.hero-media .hero-video.on,main:has(>.m-home)>.hero>.hero-media .hero-video.dim{opacity:1!important}
  main:has(>.m-home)>.hero>.hero-media .hero-art{display:none}

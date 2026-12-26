@@ -1850,7 +1850,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 <link rel="apple-touch-icon" href="/assets/brand/sfandom-mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Single+Day&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Single+Day&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
-{('<link rel="preload" as="image" href="' + esc((SITE.get('hero') or {}).get('video', {}).get('poster', '')) + '" type="image/webp" fetchpriority="high">' if path == '/' and (SITE.get('hero') or {}).get('video', {}).get('poster') else '')}
+{('<link rel="preload" as="image" href="/assets/main-background-m-poster.webp?v=20261227" type="image/webp" fetchpriority="high" media="(max-width:760px)">\n<link rel="preload" as="image" href="' + esc((SITE.get('hero') or {}).get('video', {}).get('poster', '')) + '" type="image/webp" fetchpriority="high" media="(min-width:761px)">' if path == '/' and (SITE.get('hero') or {}).get('video', {}).get('poster') else '')}
 <link rel="stylesheet" href="/assets/css/site.css?v={av("/assets/css/site.css")}">
 {('<link rel="stylesheet" href="/assets/css/brand-story.css?v=20261013-identity-polish-v2" media="screen and (min-width:761px) and (min-height:521px),screen and (min-width:761px) and (pointer:fine),screen and (min-width:761px) and (orientation:portrait)">' if path == '/' else '')}
 {('<link rel="stylesheet" href="/assets/css/about-page.css?v=20261013-purpose-v1">' if path == '/about/' else '')}
@@ -2160,8 +2160,9 @@ def build_home():
                        f' data-src="{esc(v.get("src", ""))}"></video>'
                        '<script>(function(){var v=document.currentScript.previousElementSibling;'
                        'if(!v||v.getAttribute("src")||matchMedia("screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;'
+                       'var m=matchMedia("(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches;if(m)v.poster="/assets/main-background-m-poster.webp?v=20261227";'
                        'var go=function(){if(v.getAttribute("src"))return;v.preload="metadata";'
-                       'v.src=matchMedia("(max-width:760px),screen and (pointer:coarse) and (orientation:landscape) and (max-height:520px)").matches?"/assets/main-background-m.mp4?v=20261221":v.dataset.src;'
+                       'v.src=m?"/assets/main-background-m.mp4?v=20261227":v.dataset.src;'
                        'v.play().catch(function(){});};'
                        'var p=v.getAttribute("poster");if(!p){requestAnimationFrame(go);return;}'
                        'var i=new Image();i.onload=i.onerror=function(){requestAnimationFrame(function(){requestAnimationFrame(go);});};i.src=p;})();</script>')
