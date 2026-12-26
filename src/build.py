@@ -451,6 +451,9 @@ def team_pair(a: Article) -> tuple:
     return tuple(getattr(a, s, '') for s in sides(a))
 
 
+READABLE_SINCE = '2026-12-26'  # 이날 글부터 KBL 포스터 로고와 휴대폰 순위표 글자색 보완(.pb-readable)을 쓴다. 이전 글은 담당자 확인 전이라 그대로 둔다
+
+
 def poster_hero(a: Article) -> str:
     """포스터형 글 상단: 팀 색 반반 + 엠블럼 + 큰 숫자. front matter `poster` = {colors:[왼쪽바탕,오른쪽바탕,왼쪽글자,오른쪽글자], big:[원정,홈], labels:[원정,홈], kick}."""
     p = a.poster
@@ -464,7 +467,7 @@ def poster_hero(a: Article) -> str:
         bigl, bigr, ll, lr, nl, nr = bigr, bigl, lr, ll, nr, nl
     if a.league == 'SOCCER':
         mk_l, mk_r = soccer_badge(first, 'lg'), soccer_badge(second, 'lg')
-    elif a.league == 'KBL':
+    elif a.league == 'KBL' and a.date >= READABLE_SINCE:
         mk_l, mk_r = ta_mark(a, first), ta_mark(a, second)
     elif a.league == 'TENNIS':  # 선수 이름은 포스터 글자로 이미 크게 보인다
         mk_l = mk_r = ''
@@ -2416,7 +2419,7 @@ def build_article(a: Article):
     {f'<p class="sub">{esc(a.subtitle)}</p>' if a.subtitle and not getattr(a, 'headline_logos', None) else ''}
     {venue_line(event)}<div class="byline"><span>글 <b>SFANDOM</b></span><time datetime="{a.date}">{a.date_dot} KST</time>{f'<span>{esc(a.meta)}</span>' if a.meta else ''}</div>
   </header>
-  <div class="article-grid">
+  <div class="article-grid{' pb-readable' if a.kind == 'analysis' and str(a.date) >= READABLE_SINCE else ''}">
     <article>
       {matchup_strip(a) if not getattr(a, 'headline_logos', None) and (a.kind == 'analysis' or (a.kind in ('news', 'magazine') and a.league == 'SOCCER' and getattr(a, 'away', '') and getattr(a, 'home', '') and not a.image)) else ''}
       {fig}
