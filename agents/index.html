@@ -7,574 +7,129 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://yyjjgxzbqvlpatccbpxm.supabase.co; base-uri 'none'; form-action 'none'">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#010315">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="에이전트">
 <title>에이전트 전체 대시보드 · SFANDOM</title>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/sfandom-mark.svg">
 <link rel="apple-touch-icon" href="/assets/brand/sfandom-mark-180.png">
 <style>
-:root{color-scheme:light dark;--color-fg:#1a1a1a;--color-fg-muted:#5c5c58;--color-bg:#faf9f5;--color-panel:#fff;--color-border-line:#e3e1d9;--color-bad:#b3261e;--font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-@media (prefers-color-scheme:dark){:root{--color-fg:#f2f2ef;--color-fg-muted:#a9a9a4;--color-bg:#1c1c1b;--color-panel:#262625;--color-border-line:#40403e;--color-bad:#ff8a8a}}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var(--font-anthropic-sans);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#room{max-width:1240px;margin:0 auto}
-.gate{max-width:30em;margin:20vh auto 0;font-size:17px;word-break:keep-all}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(barlow-condensed-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:italic;src:url(barlow-condensed-latin-700-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pretendard;font-weight:45 920;src:url(pretendard-ks.woff2) format("woff2");font-display:swap}
+:root{--navy:#010315;--red:#e4001f;--mute:#5d6274;--body:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--disp:"Barlow Condensed",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
-@font-face{font-family:"Black Han Sans";src:url("BlackHanSans.woff2") format("woff2");font-display:swap}
-.ag{--ink:#010315;--red:#e4001f;--disp:"Black Han Sans",var(--font-anthropic-sans),sans-serif;container-type:inline-size;font-family:var(--font-anthropic-sans);color:var(--color-fg);word-break:keep-all;overflow-wrap:anywhere}
-.ag p,.ag h1,.ag h2,.ag h3,.ag h4,.ag dl,.ag dd,.ag ol{margin:0;padding:0}
-.ag :focus-visible{outline:3px solid #5b9bff;outline-offset:2px}
-.ag [hidden]{display:none!important}
-
-/* 전광판 */
-.ag-board{background:var(--ink);color:#fff;border-radius:14px;overflow:hidden}
-.ag-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 24px 0}
-.ag-logo{height:34px;width:auto;display:block}
-.ag-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;padding:22px 24px 20px}
-.ag-title{font-family:var(--disp);font-weight:400;font-size:clamp(28px,5.4cqi,46px);line-height:1.08;letter-spacing:-.01em}
-.ag-live{margin-left:auto!important;font-size:14px;color:#b9c0d6;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
-.ag-live::before{content:"";width:9px;height:9px;border-radius:50%;background:#8b93ad;flex:none}
-.ag-live.is-on::before{background:#35d07f}
-.ag-live.is-late::before{background:#ffb020}
-.ag-tally{display:flex;gap:4px;margin-left:auto}
-.ag-tally div{min-width:74px;padding:8px 14px;background:#141a38;transform:skewX(-14deg);text-align:center}
-.ag-tally div>*{display:block;transform:skewX(14deg)}
-.ag-tally b{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
-.ag-tally span{font-size:12px;color:#b9c0d6;white-space:nowrap}
-.ag-tally .is-hot{background:var(--red)}.ag-tally .is-hot span{color:#fff}
-
-/* 레인 */
-.ag-lanes{list-style:none}
-.ag-lane{display:grid;grid-template-columns:44px 104px minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:0 18px;min-height:92px;padding:0 24px 0 0;border-top:2px solid #fff3}
-.ag-no{align-self:stretch;display:grid;place-items:center;background:var(--c);font-family:var(--disp);font-size:26px;color:#fff}
-.ag-who{color:#fff;text-decoration:none;display:block}
-.ag-who:hover b{text-decoration:underline;text-underline-offset:4px}
-.ag-who b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.15}
-.ag-who span{font-size:14px;color:#b9c0d6}
-.ag-now{padding:12px 0;min-width:0}
-.ag-state{font-size:13px;font-weight:700;color:#b9c0d6}
-.ag-task{font-size:18px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.ag-ago{font-size:13px;color:#b9c0d6;font-variant-numeric:tabular-nums}
-.ag-state[data-state=working]{color:#4fe092}.ag-state[data-state=check]{color:#ffc04d}.ag-state[data-state=stopped]{color:#ff8a94}
-.ag-lane .is-quiet{color:#b9c0d6;font-weight:500;font-size:16px}
-.ag-run{position:relative;height:46px;margin-right:12px}
-.ag-rail{position:absolute;inset:21px 0 auto;height:4px;background:#ffffff2e}
-.ag-fill{position:absolute;left:0;top:21px;height:4px;background:#fff}
-.ag-goal{position:absolute;right:-12px;top:3px;width:12px;height:40px;background:conic-gradient(#fff 25%,#010315 0 50%,#fff 0 75%,#010315 0) 0 0/12px 12px}
-.ag-runner{position:absolute;top:7px;height:32px;min-width:58px;padding:0 10px;display:grid;place-items:center;background:var(--c);box-shadow:0 0 0 2px #fff;transform:skewX(-14deg)}
-.ag-runner span{transform:skewX(14deg);font-family:var(--disp);font-size:17px;color:#fff;white-space:nowrap}
-.ag-runner.is-start{background:#141a38;box-shadow:0 0 0 2px #ffffff66}
-.ag-runner.is-start span{font-family:inherit;font-size:13px;color:#d5daea}
-
-.ag-race{min-width:0;padding:10px 0 8px}
-.ag-verdict{font-size:14px;font-weight:700;color:#b9c0d6}
-.ag-verdict[data-v=done]{color:#ffd84d}.ag-verdict[data-v=good]{color:#4fe092}.ag-verdict[data-v=slow]{color:#ffc04d}.ag-verdict[data-v=behind],.ag-verdict[data-v=over]{color:#ff8a94}
-.ag-pace{position:absolute;bottom:0;width:0;height:0;border:6px solid transparent;border-top:0;border-bottom:7px solid #ffd84d;transform:translateX(-6px)}
-.ag-alert{background:var(--red);color:#fff;padding:12px 24px;border-top:2px solid #fff3}
-.ag-alert h2{margin:0;font-size:17px;font-weight:700}
-.ag-alert ul{list-style:none;margin:2px 0 0;padding:0}
-.ag-alert a{color:#fff;font-size:16px;line-height:1.45;text-decoration:none;display:block;padding:9px 0}
-.ag-alert a:hover span{text-decoration:underline;text-underline-offset:4px}
-.ag-alert b{font-family:var(--disp);font-weight:400;font-size:19px;margin-right:8px}
-.ag-lane.is-bad{background:#4a0612;box-shadow:inset 0 0 0 2px #ff5a68}
-.ag-card.is-bad{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.ag-eval{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:12px 24px;border-top:2px solid #fff3;background:#0b1130}
-.ag-eval h2{margin:0;font-size:15px;font-weight:700;color:#fff}
-.ag-eval p{font-size:14px;color:#b9c0d6}
-.ag-eval b{font-family:var(--disp);font-weight:400;font-size:23px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;margin-right:5px}
-.ag-eval .ag-total{margin-left:auto!important}
-
-.ag-demo{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 0;font-size:14px;color:var(--color-fg-muted)}
-.ag-stamp{background:var(--red);color:#fff;font-weight:700;padding:5px 12px!important}
-.ag-link{font:inherit;color:var(--color-fg);background:none;border:0;min-height:44px;padding:6px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-
-/* 팀 */
-.ag-org{margin-top:22px}
-.ag-chief{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;box-sizing:border-box;margin:0 auto!important;padding:10px 26px!important;background:var(--red);color:#fff;transform:skewX(-14deg);font-size:14px}
-.ag-chief>*{transform:skewX(14deg)}
-.ag-chief b{font-family:var(--disp);font-weight:400;font-size:26px;line-height:1}
-.ag-stem{width:2px;height:18px;margin:0 auto;background:color-mix(in srgb,var(--color-fg) 45%,transparent)}
-.ag-teams{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.ag-team{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;overflow:hidden}
-.ag-lead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 16px;color:#fff;background:linear-gradient(104deg,var(--c) 0 58%,var(--ink) 58.3%)}
-.ag-lead h3{font-family:var(--disp);font-weight:400;font-size:25px;line-height:1.1}
-.ag-lead h3 small{display:block;font-family:var(--font-anthropic-sans);font-size:14px;font-weight:600}
-.ag-cap{background:#fff;color:#010315;font-size:13px;font-weight:700;padding:2px 10px}
-
-/* 선수 카드 */
-.ag-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:20px}
-.ag-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:12px}
-.ag-plate{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;padding:14px 16px;color:#fff;background:linear-gradient(104deg,var(--c) 0 62%,var(--ink) 62.3%)}
-.ag-big{font-family:var(--disp);font-size:58px;line-height:.9;transform:skewX(-14deg);min-width:36px;text-align:center}
-.ag-name{font-family:var(--disp);font-weight:400;font-size:27px;line-height:1.1}
-.ag-bot{font-size:14px;font-weight:600;color:#fff}
-.ag-pill{margin-left:auto!important;font-size:13px;font-weight:700;white-space:nowrap;color:#d5daea}
-.ag-pill[data-state=working]{color:#4fe092}.ag-pill[data-state=check]{color:#ffc04d}.ag-pill[data-state=stopped]{color:#ff8a94}
-.ag-front{padding:16px;display:flex;flex-direction:column;gap:16px;flex:1}
-.ag-role{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px}
-.ag-role b{font-weight:700}
-.ag-h{font-size:13px;font-weight:600;color:var(--color-fg-muted)}
-.ag-front .is-empty{color:var(--color-fg-muted);font-weight:400}
-.ag-box{border-left:4px solid var(--c);padding:2px 0 2px 12px}
-.ag-doing{font-size:18px;font-weight:700;line-height:1.4}
-.ag-doing.is-quiet{font-size:16px;font-weight:500;color:var(--color-fg-muted)}
-.ag-sub{font-size:13px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
-.ag-todo{font-size:15px;line-height:1.5;white-space:pre-line}
-.ag-kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:end;margin-top:auto}
-.ag-metric{font-size:15px;font-weight:600}
-.ag-pct{font-family:var(--disp);font-size:36px;line-height:1;transform:skewX(-10deg);font-variant-numeric:tabular-nums}
-.ag-judge{grid-column:1/-1;justify-self:start;font-size:15px;font-weight:700;padding:4px 12px!important;background:color-mix(in srgb,var(--color-fg) 9%,transparent)}
-.ag-judge[data-v=done]{background:#ffd84d;color:#010315}.ag-judge[data-v=good]{background:#12703f;color:#fff}.ag-judge[data-v=slow]{background:#ffc04d;color:#010315}.ag-judge[data-v=behind],.ag-judge[data-v=over]{background:#b3121f;color:#fff}
-.ag-parts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid var(--color-border-line);padding-top:10px!important}
-.ag-parts dt{font-size:12px;color:var(--color-fg-muted)}
-.ag-parts dd{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
-.ag-why{grid-column:1/-1;font-size:13px;color:var(--color-fg-muted)}
-.ag-rule{margin-top:20px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;padding:18px 20px}
-.ag-rule h2{margin:0;font-size:19px;font-weight:700}
-.ag-rule p{font-size:15px;line-height:1.6;margin-top:6px}
-.ag-rule .ag-btn{margin-top:14px}
-.ag-rules{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 28px;margin-top:14px!important}
-.ag-rules dt{font-size:15px;font-weight:700}
-.ag-rules dd{font-size:14px;line-height:1.5;color:var(--color-fg-muted)}
-.ag-bars{grid-column:1/-1;display:grid;gap:8px;min-height:74px}
-.ag-bar-t{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--color-fg-muted)}
-.ag-bar-t b{color:var(--color-fg);font-weight:600;font-variant-numeric:tabular-nums}
-.ag-bar{position:relative;height:10px;margin-top:3px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--color-panel) calc(25% - 1px) 25%),color-mix(in srgb,var(--color-fg) 12%,transparent)}
-.ag-bar i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
-.ag-bar .t{background:#e4001f}.ag-bar .g{background:#2f6fed}
-.ag-log{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 14px;border-top:1px solid var(--color-border-line);padding-top:12px!important}
-.ag-log dt{font-size:12px;color:var(--color-fg-muted)}
-.ag-log dd{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-.ag-note{font-size:14px;font-weight:600;color:var(--color-bad)}
-.ag-note:empty{display:none}
-.ag-btn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--color-fg);background:transparent;color:var(--color-fg);cursor:pointer}
-.ag-btn:hover{background:color-mix(in srgb,var(--color-fg) 8%,transparent)}
-.ag-btn:disabled{opacity:.6;cursor:default}
-
-@container (min-width:720px){.ag-rules{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-teams{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container (min-width:600px){.ag-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container (min-width:940px){.ag-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.ag-card{grid-column:span 2}}
-@container (max-width:719px){
-  .ag-top,.ag-head{padding-left:16px;padding-right:16px}
-  .ag-tally{margin-left:6px;flex-wrap:wrap}.ag-tally div{min-width:52px;padding:6px 9px}.ag-tally b{font-size:22px}
-  .ag-lane{grid-template-columns:36px minmax(0,1fr);gap:0 14px;padding:0 16px 0 0}
-  .ag-no{grid-row:1/4}
-  .ag-who{padding-top:12px;min-height:44px;box-sizing:border-box;display:flex;align-items:baseline;gap:8px}
-  .ag-now{padding:4px 0 4px}
-  .ag-race{padding:4px 0 12px}
-  .ag-alert{padding-left:16px;padding-right:16px}
-  .ag-eval{padding-left:16px;padding-right:16px}.ag-eval .ag-total{margin-left:0!important}
+html,body{height:100%}
+body{background:#fff;color:var(--navy);font:15px/1.35 var(--body);word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.gate{max-width:34em;margin:20vh auto 0;padding:0 24px;font-size:18px}
+#room{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.top svg{height:26px;width:auto;flex:none}
+.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.today{grid-row:2;padding:0 14px 9px;border-bottom:1px solid #d9dce5}
+.today header{display:flex;align-items:baseline;gap:10px;margin-bottom:5px}
+.today h2{font-size:17px;font-weight:800}
+.today ul{list-style:none;padding:0}
+.today header b{font:600 21px/1 var(--disp);font-variant-numeric:tabular-nums}
+#list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px 12px}
+#list li{display:grid;grid-template-columns:16px 34px minmax(0,1fr);gap:0 5px;align-items:center;font-size:13.5px;font-weight:600;line-height:20px}
+#list .k{font-size:15px}
+#list .tx{display:block;white-space:nowrap;text-overflow:ellipsis}
+#list .who{display:none}
+#list li[data-s=done]{color:var(--mute)}#list li[data-s=late] .k{color:#c2001a}
+#need{margin-bottom:6px;max-height:18vh;overflow:auto}
+#need li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;background:var(--red);color:#fff;font-weight:700;font-size:14.5px;padding:7px 10px;border-radius:8px}#need li+li{margin-top:4px}
+.bx{width:16px;height:16px;border:2px solid currentColor;border-radius:4px;display:block;position:relative;flex:none}
+.bx[data-s=done]{background:#12703f;border-color:#12703f}
+.bx[data-s=done]::after{content:"";position:absolute;left:28%;top:2%;width:30%;height:66%;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.bx[data-s=working]::after{content:"";position:absolute;inset:2px;background:currentColor;border-radius:1px}
+.bx[data-s=failed]{background:var(--red);border-color:var(--red)}
+.tile[data-s=blocked] .bx[data-s=failed]{background:#fff;border-color:#fff}
+.bx[data-s=failed]::after{content:"!";position:absolute;inset:0;font:800 12px/12px var(--body);text-align:center;color:#fff}
+.tile[data-s=blocked] .bx[data-s=failed]::after{color:var(--red)}
+.bx[data-s=late]{border-color:#c2001a}.bx[data-s=hold]{border-style:dashed}
+.board{grid-row:3;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:7px;padding:7px}
+.tile{display:flex;flex-direction:column;border-radius:13px;padding:10px 11px 8px;background:#e9ebf1;overflow:hidden}
+.tile[data-s=working]{background:var(--navy);color:#fff}
+.tile[data-s=blocked]{background:var(--red);color:#fff}
+.tile[data-s=rest]{background:#fff;box-shadow:inset 0 0 0 2px #d9dce5;color:var(--mute)}
+.hd{display:flex;align-items:baseline;gap:8px;flex:none}
+.nm{font:italic 700 27px/1 var(--disp)}
+.st{font-size:13px;font-weight:700;white-space:nowrap}
+.tile[data-s=late] .st{color:#c2001a}
+.ct{margin-left:auto;font:600 22px/1 var(--disp);font-variant-numeric:tabular-nums}
+.its{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;margin-top:8px;overflow:hidden}
+.it{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 7px;align-items:start;font-size:14px;line-height:1.28;flex:none}
+.k{font:600 16px/18px var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:600}
+.its.tight .tx{-webkit-line-clamp:1;word-break:break-all}
+.it .k{text-align:center}
+.it[data-s=working] .tx,.it[data-s=failed] .tx{font-weight:800}
+.dn{display:none}
+.foot{margin-left:auto;font-size:12.5px;line-height:1.25;color:var(--mute);text-align:right}
+.foot.bad{color:#c2001a;font-weight:700}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;border:0;border-radius:16px;padding:0;color:var(--navy);background:#fff}
+dialog::backdrop{background:rgba(1,3,21,.6)}
+.dl{padding:18px 20px 22px}
+.dl header{display:flex;align-items:center;gap:12px}
+.dl h2{font:italic 700 38px/1 var(--disp)}
+.dl header p{font-weight:700}
+.x{margin-left:auto;min-width:64px;height:44px;border-radius:10px;background:#e9ebf1;font-weight:700;text-align:center}
+.role{color:var(--mute);margin-top:8px}
+.dl ul{list-style:none;padding:0;margin-top:14px}
+.dl li{display:grid;grid-template-columns:20px 48px minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:10px 0;border-top:1px solid #d9dce5;font-size:16px}
+.dl li .k{font-size:19px}
+.dl li .bx{align-self:start;margin-top:3px}
+.dl li .g{font-size:14px;font-weight:700;white-space:nowrap;color:var(--mute)}
+.dl li[data-s=late] .g,.dl li[data-s=failed] .g{color:#c2001a}
+.dl li[data-s=working] .g{color:#1746c9}
+.dl dl{margin-top:6px;border-top:1px solid #d9dce5;padding-top:10px;display:grid;gap:8px}
+.dl dt{font-size:14px;color:var(--mute)}.dl dd{margin:0;font-weight:600}
+@media(min-width:760px){
+.top{padding:14px 24px}.top svg{height:30px}.foot{font-size:14px}
+.today{padding:0 24px 14px}.today h2{font-size:22px}.today header{margin-bottom:9px}.today header b{font-size:28px}
+#list{gap:5px 28px}#list li{grid-template-columns:20px 46px minmax(0,1fr) auto;gap:0 8px;font-size:16.5px;line-height:25px}#list .k{font-size:19px}
+#list .who{display:block;font:italic 700 18px/1 var(--disp);color:var(--mute)}
+#need li{font-size:17px;grid-template-columns:20px minmax(0,1fr)}.bx{width:20px;height:20px}.bx[data-s=failed]::after{font-size:15px;line-height:16px}
+.board{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.tile{padding:clamp(14px,2.4vh,26px) clamp(16px,1.6vw,28px) 12px;border-radius:16px}
+.nm{font-size:clamp(34px,6vh,60px)}.ct{font-size:clamp(28px,4.8vh,48px)}.st{font-size:clamp(15px,2.2vh,21px)}
+.its{margin-top:clamp(10px,2vh,22px);gap:clamp(5px,1vh,11px)}
+.it{grid-template-columns:20px minmax(0,1fr) auto;gap:0 10px;font-size:clamp(16px,2.4vh,24px)}
+.it .bx{margin-top:.12em}
+.k{font-size:clamp(20px,3.1vh,30px);line-height:1.12}
+.dn{display:block;font:600 clamp(17px,2.5vh,24px)/1.3 var(--disp)}
 }
-@media (prefers-reduced-motion:no-preference){
-  .ag-runner,.ag-fill{transition:left .7s var(--cds-ease-out,ease-out),width .7s var(--cds-ease-out,ease-out)}
-  .ag-live.is-on::before{animation:ag-beat 2s ease-in-out infinite}
-  @keyframes ag-beat{50%{opacity:.35}}
-}
-@media print{.ag-btn,.ag-link{display:none}.ag-board,.ag-plate,.ag-bar,.ag-bar i,.ag-runner,.ag-no{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-.ag-jump{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:48px;box-sizing:border-box;padding:8px 24px;background:#fff;color:#010315;font-size:15px;font-weight:600;text-decoration:none}
-.ag-jump b{font-family:var(--disp);font-weight:400;font-size:20px}.ag-jump i{margin-left:auto;font-style:normal;font-size:20px}
-.ag-jump:hover span{text-decoration:underline;text-underline-offset:4px}
-@container (max-width:719px){.ag-jump{padding:8px 16px}}
-.ag-plan{margin-top:14px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;overflow:hidden}
-.ag-plan header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:16px 20px 10px}
-.ag-plan h2{margin:0;font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.1}
-.ag-plan header p{font-size:15px;font-weight:600}
-.ag-plan ol,.ag-todo{list-style:none;margin:0!important;padding:0!important}
-.ag-plan li{display:grid;grid-template-columns:72px 104px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:3px 20px;min-height:44px;border-top:1px solid var(--color-border-line)}
-.ag-plan .who{grid-column:1;grid-row:1;font-family:var(--disp);font-size:18px;color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
-.ag-plan .who:hover{text-decoration:underline;text-underline-offset:4px}
-.ag-plan .at,.ag-todo .at{font-size:14px;font-weight:600;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
-.ag-plan .tx{font-size:16px;line-height:1.4}
-.ag-plan .st,.ag-todo .st{font-size:13px;font-weight:700;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--color-fg) 9%,transparent)}
-.ag li[data-s=done] .st{background:#12703f;color:#fff}.ag li[data-s=working] .st{background:#1d4ed8;color:#fff}.ag li[data-s=hold] .st{background:#8a4b00;color:#fff}.ag li[data-s=late] .st,.ag li[data-s=failed] .st{background:#b3121f;color:#fff}
-.ag-plan-note{font-size:13px;color:var(--color-fg-muted);padding:10px 20px 14px!important;border-top:1px solid var(--color-border-line)}
-.ag-todo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:7px 0;font-size:15px;line-height:1.45}
-.ag-todo li+li{border-top:1px solid var(--color-border-line)}
-.ag-todo .at{grid-column:1/-1;font-size:13px}
-@container (max-width:719px){.ag-plan li{grid-template-columns:62px minmax(0,1fr) auto;padding:4px 16px 10px}.ag-plan header,.ag-plan-note{padding-left:16px!important;padding-right:16px!important}.ag-plan .st{grid-column:3;grid-row:1}.ag-plan .tx{grid-column:1/-1}}
-.ag-need{background:#fff;color:#010315;padding:12px 24px;border-top:4px solid #ffb020}
-.ag-need h2{margin:0;font-size:17px;font-weight:700}
-.ag-need ul{list-style:none;margin:2px 0 0;padding:0}
-.ag-need a{color:inherit;font-size:16px;line-height:1.45;text-decoration:none;display:block;padding:11px 0}
-.ag-need a:hover span{text-decoration:underline;text-underline-offset:4px}
-.ag-need b{font-family:var(--disp);font-weight:400;font-size:19px;margin-right:8px}
-@container (max-width:719px){.ag-need{padding:12px 16px}}
-.ag-rep{margin:8px 0 0;display:grid;gap:6px}
-.ag-rep dt{font-size:13px;font-weight:600;color:var(--color-fg-muted)}
-.ag-rep dd{margin:0;font-size:15px;line-height:1.45}
-.ag-rep .is-hot dd{font-weight:700;color:var(--color-bad)}
+.tile:hover{filter:brightness(.97)}.tile[data-s=working]:hover{filter:brightness(1.6)}
+@media(max-width:759px) and (max-height:600px){#list{gap:1px 10px}#list li{line-height:18px;font-size:13px}.top{padding:6px 14px}.today{padding-bottom:6px}.today header{margin-bottom:2px}.tile{padding:8px 10px 6px}.its{margin-top:5px;gap:2px}.nm{font-size:23px}.ct{font-size:19px}}
+/* 휴대폰을 눕히면 높이가 모자라 이때만 아래로 넘긴다 */
+@media(min-width:560px) and (max-height:500px){#room{height:auto;min-height:620px;overflow:visible}html,body{height:auto}}
 </style>
 </head>
 <body>
 <p class="gate" id="gate">받은 링크를 그대로 열어야 대시보드가 보여요. 링크를 잃어버렸으면 클로드에게 다시 달라고 해 주세요.</p>
 <main id="room" hidden>
-<div class="ag" id="ag">
-<section class="ag-board" id="board" data-embeddable aria-label="지금 하는 일">
-  <div class="ag-top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2037 512" class="ag-logo" role="img" aria-label="SFANDOM"><rect width="512" height="512" rx="92" fill="#010315"/><path d="M298.5 209.38L298.5 209.75L299.12 210.75L301.75 213.62L307.0 220.50L308.88 223.50L312.12 229.50L315.62 238.12L317.88 245.88L318.38 249.25L318.88 251.25L319.75 261.75L319.62 268.75L319.25 271.25L319.25 273.00L319.5 273.50L320.12 273.75L376.12 273.62L382.12 272.75L386.25 271.75L391.75 269.75L395.62 267.88L400.5 264.88L404.88 261.50L409.75 256.88L413.62 252.25L417.75 246.25L419.88 242.25L425.5 232.75L427.25 229.38L429.88 225.12L434.12 217.50L436.62 213.50L438.5 210.00L438.5 209.50L438.0 209.12L298.88 209.12ZM348.12 101.25L347.38 100.88L200.38 100.88L194.0 101.25L187.38 102.25L180.12 104.12L173.62 106.25L167.5 108.88L161.38 112.00L155.75 115.38L149.25 120.00L142.38 125.75L136.0 132.00L131.25 137.38L125.25 145.25L121.38 151.25L118.25 156.62L115.0 163.25L113.75 166.50L113.12 167.62L110.12 175.88L108.12 183.12L107.88 185.12L107.12 188.12L106.12 196.88L106.12 204.62L107.12 214.25L108.25 220.12L110.0 226.12L112.12 232.00L115.12 238.25L118.25 243.38L121.75 248.12L124.0 250.75L128.38 255.12L130.0 256.50L135.38 260.50L138.62 262.50L144.88 265.62L151.0 267.88L158.5 269.75L164.38 270.62L168.88 271.00L216.12 271.00L219.88 272.00L221.88 273.00L223.75 274.38L225.62 276.25L227.12 278.88L227.88 280.88L228.38 283.62L228.38 286.25L228.0 288.62L226.88 291.88L224.88 295.50L221.88 299.25L219.0 301.88L216.25 303.88L212.0 306.12L209.12 307.12L205.12 308.00L91.88 308.25L91.12 308.88L87.25 315.38L85.75 318.25L83.0 322.62L80.88 326.62L79.12 329.25L77.75 332.00L75.38 335.75L67.88 349.00L66.25 351.50L61.75 359.62L61.0 360.62L58.75 364.75L56.12 369.00L54.88 371.50L52.25 375.75L51.88 376.75L52.0 377.25L52.38 377.50L210.25 377.50L217.5 376.88L223.5 375.75L231.38 373.50L238.0 370.88L244.88 367.50L249.75 364.62L255.5 360.75L259.5 357.75L265.0 353.00L271.0 347.00L276.75 340.38L281.5 334.12L286.75 326.12L291.62 317.38L294.75 310.88L296.25 306.88L297.62 303.88L300.75 294.50L302.75 286.62L304.25 278.12L305.0 270.38L305.12 262.50L304.75 256.50L303.75 250.25L302.75 246.25L300.75 240.25L298.62 235.50L295.88 230.75L293.88 227.75L290.12 223.25L287.38 220.50L283.12 217.12L278.38 214.12L272.25 211.38L268.88 210.25L262.38 208.88L256.5 208.25L192.0 208.25L189.88 207.88L188.0 207.25L186.0 206.25L183.62 204.38L182.0 202.50L180.88 200.62L180.0 198.38L179.25 194.25L179.25 192.38L180.0 188.38L181.12 185.12L183.0 181.62L185.5 178.25L188.5 175.25L191.38 173.00L193.88 171.38L198.25 169.25L201.62 168.12L206.12 167.25L220.38 167.00L309.38 167.12L310.62 166.75L314.75 160.00L317.12 155.50L320.62 149.75L328.12 136.38L333.62 127.12L336.0 122.62L337.62 120.12L340.12 115.50L343.75 109.50L344.88 107.25L347.62 102.88L348.12 101.88Z" fill="#fff"/><path d="M349.4 101.1H490L451.75 166.7H311.25Z" fill="#E4001F"/><path d="M762.7 185.7V217.5Q749.6 211.9 737.1 209.1Q724.7 206.3 713.6 206.3Q698.9 206.3 691.9 210.1Q684.8 214 684.8 222Q684.8 228 689.6 231.4Q694.3 234.8 706.8 237.2L724.2 240.5Q750.7 245.5 761.9 255.7Q773.1 266 773.1 284.9Q773.1 309.7 757.5 321.8Q741.9 333.9 709.8 333.9Q694.7 333.9 679.5 331.2Q664.3 328.5 649 323.2V290.5Q664.3 298.1 678.5 302Q692.7 305.9 705.9 305.9Q719.3 305.9 726.5 301.7Q733.6 297.4 733.6 289.6Q733.6 282.6 728.8 278.8Q723.9 274.9 709.4 271.9L693.6 268.6Q669.7 263.8 658.7 253.2Q647.7 242.7 647.7 224.8Q647.7 202.4 663 190.3Q678.3 178.3 707.1 178.3Q720.2 178.3 734 180.1Q747.9 182 762.7 185.7ZM835.1 181H945.8V210.2H876.1V238.2H941.6V267.4H876.1V331H835.1ZM1106.6 303.7H1042.5L1032.4 331H991.1L1050 181H1098.9L1157.8 331H1116.6ZM1052.7 275.8H1096.2L1074.5 216.2ZM1204.9 181H1250.7L1308.5 283.9V181H1347.4V331H1301.6L1243.8 228.1V331H1204.9ZM1454.4 210.2V301.8H1469.1Q1494.3 301.8 1507.5 290Q1520.8 278.3 1520.8 255.8Q1520.8 233.5 1507.6 221.9Q1494.4 210.2 1469.1 210.2ZM1413.4 181H1456.7Q1492.9 181 1510.6 185.9Q1528.3 190.7 1541 202.4Q1552.2 212.5 1557.6 225.8Q1563.1 239.1 1563.1 255.8Q1563.1 272.8 1557.6 286.1Q1552.2 299.5 1541 309.6Q1528.2 321.3 1510.3 326.1Q1492.4 331 1456.7 331H1413.4ZM1693.1 206.3Q1674.4 206.3 1664 219.4Q1653.7 232.4 1653.7 256.2Q1653.7 279.8 1664 292.8Q1674.4 305.9 1693.1 305.9Q1712 305.9 1722.3 292.8Q1732.6 279.8 1732.6 256.2Q1732.6 232.4 1722.3 219.4Q1712 206.3 1693.1 206.3ZM1693.1 178.3Q1731.4 178.3 1753.2 199Q1774.9 219.7 1774.9 256.2Q1774.9 292.5 1753.2 313.2Q1731.4 333.9 1693.1 333.9Q1654.9 333.9 1633.1 313.2Q1611.3 292.5 1611.3 256.2Q1611.3 219.7 1633.1 199Q1654.9 178.3 1693.1 178.3ZM1831.9 181H1884.1L1920.3 261.3L1956.7 181H2008.8V331H1970V221.3L1933.4 302.2H1907.4L1870.8 221.3V331H1831.9Z" fill="#fff"/></svg>
-<p class="ag-live" data-draw="beat" data-source="records">—</p></div>
-  <div class="ag-head">
-    <div>
-      <h1 class="ag-title" id="title">에이전트 전체 대시보드</h1>
-    </div>
-    <div class="ag-tally" id="tally">
-      <div class="is-hot"><b data-draw="tally" data-source="tally" data-field="working" data-row="0">—</b><span>진행 중</span></div>
-      <div><b data-draw="tally" data-source="tally" data-field="check" data-row="0">—</b><span>확인 필요</span></div>
-      <div><b data-draw="tally" data-source="tally" data-field="idle" data-row="0">—</b><span>대기</span></div>
-      <div><b data-draw="tally" data-source="tally" data-field="none" data-row="0">—</b><span>기록 없음</span></div>
-    </div>
-  </div>
-  <div class="ag-alert" id="alert" role="status" hidden>
-    <h2 id="alert-title">바로 봐야 할 일</h2>
-    <ul data-draw="alert" data-source="trouble"></ul>
-  </div>
-  <div class="ag-need" id="need" hidden>
-    <h2>Ji에게 필요한 것</h2>
-    <ul data-draw="need"></ul>
-  </div>
-  <div class="ag-eval" id="eval">
-    <h2 id="eval-title">오늘 목표 대비</h2>
-    <p><b data-draw="grade" data-source="grades" data-field="done" data-row="0">—</b>★ 목표 달성</p>
-    <p><b data-draw="grade" data-source="grades" data-field="good" data-row="0">—</b>▲ 순조로움</p>
-    <p><b data-draw="grade" data-source="grades" data-field="late" data-row="0">—</b>▼ 늦음</p>
-    <p><b data-draw="grade" data-source="grades" data-field="wait" data-row="0">—</b>○ 평가 전</p>
-    <p class="ag-total"><b data-draw="grade" data-source="grades" data-field="avg" data-row="0">—</b>평균 달성률</p>
-  </div>
-  <a class="ag-jump" href="#plan"><b>오늘 일정</b> <span data-draw="planhead">—</span><i aria-hidden="true">↓</i></a>
-  <ol class="ag-lanes" id="lanes">
-    <li class="ag-lane" data-agent="alan" style="--c:#2563eb">
-      <span class="ag-no" aria-hidden="true">1</span>
-      <a class="ag-who" href="#card-alan"><b lang="en">Alan</b><span lang="en">Grok</span></a>
-      <div class="ag-now">
-        <p class="ag-state" data-draw="state" data-source="live" data-field="state_text" data-where="id=alan">—</p>
-        <p class="ag-task" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-ago" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=alan">—</p>
-      </div>
-      <div class="ag-race">
-        <p class="ag-verdict" data-draw="verdict" data-source="score" data-field="verdict_text" data-where="id=alan">—</p>
-        <div class="ag-run" data-draw="run" data-source="score" data-field="today_pct" data-where="id=alan"></div>
-      </div>
-    </li>
-    <li class="ag-lane" data-agent="clue" style="--c:#0f766e">
-      <span class="ag-no" aria-hidden="true">2</span>
-      <a class="ag-who" href="#card-clue"><b lang="en">Clue</b><span lang="en">Claude</span></a>
-      <div class="ag-now">
-        <p class="ag-state" data-draw="state" data-source="live" data-field="state_text" data-where="id=clue">—</p>
-        <p class="ag-task" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-ago" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=clue">—</p>
-      </div>
-      <div class="ag-race">
-        <p class="ag-verdict" data-draw="verdict" data-source="score" data-field="verdict_text" data-where="id=clue">—</p>
-        <div class="ag-run" data-draw="run" data-source="score" data-field="today_pct" data-where="id=clue"></div>
-      </div>
-    </li>
-    <li class="ag-lane" data-agent="luca" style="--c:#7c3aed">
-      <span class="ag-no" aria-hidden="true">3</span>
-      <a class="ag-who" href="#card-luca"><b lang="en">Luca</b><span lang="en">GPT</span></a>
-      <div class="ag-now">
-        <p class="ag-state" data-draw="state" data-source="live" data-field="state_text" data-where="id=luca">—</p>
-        <p class="ag-task" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-ago" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=luca">—</p>
-      </div>
-      <div class="ag-race">
-        <p class="ag-verdict" data-draw="verdict" data-source="score" data-field="verdict_text" data-where="id=luca">—</p>
-        <div class="ag-run" data-draw="run" data-source="score" data-field="today_pct" data-where="id=luca"></div>
-      </div>
-    </li>
-    <li class="ag-lane" data-agent="jemi" style="--c:#b45309">
-      <span class="ag-no" aria-hidden="true">4</span>
-      <a class="ag-who" href="#card-jemi"><b lang="en">Gemi</b><span lang="en">Gemini</span></a>
-      <div class="ag-now">
-        <p class="ag-state" data-draw="state" data-source="live" data-field="state_text" data-where="id=jemi">—</p>
-        <p class="ag-task" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-ago" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=jemi">—</p>
-      </div>
-      <div class="ag-race">
-        <p class="ag-verdict" data-draw="verdict" data-source="score" data-field="verdict_text" data-where="id=jemi">—</p>
-        <div class="ag-run" data-draw="run" data-source="score" data-field="today_pct" data-where="id=jemi"></div>
-      </div>
-    </li>
-    <li class="ag-lane" data-agent="piku" style="--c:#be185d">
-      <span class="ag-no" aria-hidden="true">5</span>
-      <a class="ag-who" href="#card-piku"><b lang="en">Piku</b><span lang="en">Pickle</span></a>
-      <div class="ag-now">
-        <p class="ag-state" data-draw="state" data-source="live" data-field="state_text" data-where="id=piku">—</p>
-        <p class="ag-task" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-ago" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=piku">—</p>
-      </div>
-      <div class="ag-race">
-        <p class="ag-verdict" data-draw="verdict" data-source="score" data-field="verdict_text" data-where="id=piku">—</p>
-        <div class="ag-run" data-draw="run" data-source="score" data-field="today_pct" data-where="id=piku"></div>
-      </div>
-    </li>
-    <li class="ag-lane" data-agent="lali" style="--c:#4d7c0f">
-      <span class="ag-no" aria-hidden="true">6</span>
-      <a class="ag-who" href="#card-lali"><b lang="en">Lali</b><span lang="en">Muse</span></a>
-      <div class="ag-now">
-        <p class="ag-state" data-draw="state" data-source="live" data-field="state_text" data-where="id=lali">—</p>
-        <p class="ag-task" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-ago" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=lali">—</p>
-      </div>
-      <div class="ag-race">
-        <p class="ag-verdict" data-draw="verdict" data-source="score" data-field="verdict_text" data-where="id=lali">—</p>
-        <div class="ag-run" data-draw="run" data-source="score" data-field="today_pct" data-where="id=lali"></div>
-      </div>
-    </li>
-  </ol>
-</section>
-
-<section class="ag-plan" id="plan" aria-labelledby="plan-title">
-  <header><h2 id="plan-title">오늘 일정</h2><p data-draw="planhead">—</p></header>
-  <ol data-draw="plan"></ol>
-  <p class="ag-plan-note" data-draw="driveat"></p>
-  <p class="ag-plan-note">마감에서 10분이 지났는데 기록이 없으면 늦음이에요. 일을 했어도 기록이 안 들어오면 늦음으로 보여요.</p>
-</section>
-
-<div class="ag-demo" id="demo">
-  <p class="ag-stamp" id="demo-on" hidden>예시 화면이에요. 여기 보이는 업무와 숫자는 모두 지어낸 값이에요.</p>
-  <button type="button" class="ag-link" id="demo-show" data-act="demo">값이 채워진 모습 예시로 보기</button>
-  <button type="button" class="ag-link" id="demo-hide" data-act="real" hidden>실제 화면으로 돌아가기</button>
-</div>
-
-<section class="ag-org" id="org" aria-label="최종 승인자와 팀장">
-  <p class="ag-chief" id="chief"><span>최종 승인자</span><b>Ji</b></p>
-  <div class="ag-stem" aria-hidden="true"></div>
-  <div class="ag-teams">
-    <article class="ag-team" id="team-clue" data-agent="clue" data-embeddable style="--c:#0f766e">
-      <header class="ag-lead"><h3 id="lead-clue" lang="en">Clue<small lang="en">Claude</small></h3><span class="ag-cap">팀장</span></header>
-    </article>
-    <article class="ag-team" id="team-luca" data-agent="luca" data-embeddable style="--c:#7c3aed">
-      <header class="ag-lead"><h3 id="lead-luca" lang="en">Luca<small lang="en">GPT</small></h3><span class="ag-cap">팀장</span></header>
-    </article>
-  </div>
-</section>
-
-<section class="ag-cards" id="cards" aria-label="에이전트별 카드">
-  <article class="ag-card" id="card-alan" data-agent="alan" data-embeddable style="--c:#2563eb">
-    <header class="ag-plate">
-      <span class="ag-big" aria-hidden="true">1</span>
-      <div><h3 lang="en" class="ag-name" id="name-alan">Alan</h3><p class="ag-bot" lang="en">Grok</p></div>
-      <p class="ag-pill" data-draw="state" data-source="live" data-field="state_text" data-where="id=alan">—</p>
-    </header>
-    <div class="ag-front">
-      <p class="ag-role"><b data-draw="v" data-source="lineup" data-field="role" data-where="id=alan" data-empty="역할 미정">—</b><span data-draw="v" data-source="lineup" data-field="owner" data-where="id=alan" data-empty="담당 미정">—</span></p>
-      <section class="ag-box">
-        <h4 class="ag-h">지금 하는 일</h4>
-        <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=alan">—</p>
-        <dl class="ag-rep" data-draw="report"></dl>
-      </section>
-      <section>
-        <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <ul class="ag-todo" data-draw="todo"></ul>
-      </section>
-      <section class="ag-kpi">
-        <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=alan" data-empty="지표 미입력">—</p></div>
-        <p class="ag-pct" data-draw="pct" data-source="score" data-field="today_pct" data-where="id=alan">—</p>
-        <p class="ag-judge" data-draw="judge" data-source="score">—</p>
-        <div class="ag-bars" data-draw="bars" data-source="score"></div>
-        <dl class="ag-parts"><div><dt>완료율</dt><dd data-draw="part" data-source="score" data-field="done_pct" data-where="id=alan">—</dd></div><div><dt>정시율</dt><dd data-draw="part" data-source="score" data-field="ontime_pct" data-where="id=alan">—</dd></div><div><dt>정확도</dt><dd data-draw="part" data-source="score" data-field="clean_pct" data-where="id=alan">—</dd></div><div><dt>하루 점수</dt><dd data-draw="part" data-source="score" data-field="points" data-where="id=alan">—</dd></div></dl>
-        <p class="ag-why" data-draw="why" data-source="score">—</p>
-      </section>
-      <dl class="ag-log">
-        <div><dt>기록</dt><dd data-draw="count" data-source="live" data-field="records" data-where="id=alan">—</dd></div>
-        <div><dt>시작시간</dt><dd data-draw="v" data-source="live" data-field="first_at" data-where="id=alan" data-empty="미입력">—</dd></div>
-        <div><dt>마지막시간</dt><dd data-draw="v" data-source="live" data-field="last_at" data-where="id=alan" data-empty="미입력">—</dd></div>
-      </dl>
-      <p class="ag-note" data-draw="note" data-source="lineup" data-field="note" data-where="id=alan">—</p>
-    </div>
-  </article>
-  <article class="ag-card" id="card-clue" data-agent="clue" data-embeddable style="--c:#0f766e">
-    <header class="ag-plate">
-      <span class="ag-big" aria-hidden="true">2</span>
-      <div><h3 lang="en" class="ag-name" id="name-clue">Clue</h3><p class="ag-bot" lang="en">Claude</p></div>
-      <p class="ag-pill" data-draw="state" data-source="live" data-field="state_text" data-where="id=clue">—</p>
-    </header>
-    <div class="ag-front">
-      <p class="ag-role"><b data-draw="v" data-source="lineup" data-field="role" data-where="id=clue" data-empty="역할 미정">—</b><span data-draw="v" data-source="lineup" data-field="owner" data-where="id=clue" data-empty="담당 미정">—</span></p>
-      <section class="ag-box">
-        <h4 class="ag-h">지금 하는 일</h4>
-        <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=clue">—</p>
-        <dl class="ag-rep" data-draw="report"></dl>
-      </section>
-      <section>
-        <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <ul class="ag-todo" data-draw="todo"></ul>
-      </section>
-      <section class="ag-kpi">
-        <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=clue" data-empty="지표 미입력">—</p></div>
-        <p class="ag-pct" data-draw="pct" data-source="score" data-field="today_pct" data-where="id=clue">—</p>
-        <p class="ag-judge" data-draw="judge" data-source="score">—</p>
-        <div class="ag-bars" data-draw="bars" data-source="score"></div>
-        <dl class="ag-parts"><div><dt>완료율</dt><dd data-draw="part" data-source="score" data-field="done_pct" data-where="id=clue">—</dd></div><div><dt>정시율</dt><dd data-draw="part" data-source="score" data-field="ontime_pct" data-where="id=clue">—</dd></div><div><dt>정확도</dt><dd data-draw="part" data-source="score" data-field="clean_pct" data-where="id=clue">—</dd></div><div><dt>하루 점수</dt><dd data-draw="part" data-source="score" data-field="points" data-where="id=clue">—</dd></div></dl>
-        <p class="ag-why" data-draw="why" data-source="score">—</p>
-      </section>
-      <dl class="ag-log">
-        <div><dt>기록</dt><dd data-draw="count" data-source="live" data-field="records" data-where="id=clue">—</dd></div>
-        <div><dt>시작시간</dt><dd data-draw="v" data-source="live" data-field="first_at" data-where="id=clue" data-empty="미입력">—</dd></div>
-        <div><dt>마지막시간</dt><dd data-draw="v" data-source="live" data-field="last_at" data-where="id=clue" data-empty="미입력">—</dd></div>
-      </dl>
-      <p class="ag-note" data-draw="note" data-source="lineup" data-field="note" data-where="id=clue">—</p>
-    </div>
-  </article>
-  <article class="ag-card" id="card-luca" data-agent="luca" data-embeddable style="--c:#7c3aed">
-    <header class="ag-plate">
-      <span class="ag-big" aria-hidden="true">3</span>
-      <div><h3 lang="en" class="ag-name" id="name-luca">Luca</h3><p class="ag-bot" lang="en">GPT</p></div>
-      <p class="ag-pill" data-draw="state" data-source="live" data-field="state_text" data-where="id=luca">—</p>
-    </header>
-    <div class="ag-front">
-      <p class="ag-role"><b data-draw="v" data-source="lineup" data-field="role" data-where="id=luca" data-empty="역할 미정">—</b><span data-draw="v" data-source="lineup" data-field="owner" data-where="id=luca" data-empty="담당 미정">—</span></p>
-      <section class="ag-box">
-        <h4 class="ag-h">지금 하는 일</h4>
-        <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=luca">—</p>
-        <dl class="ag-rep" data-draw="report"></dl>
-      </section>
-      <section>
-        <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <ul class="ag-todo" data-draw="todo"></ul>
-      </section>
-      <section class="ag-kpi">
-        <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=luca" data-empty="지표 미입력">—</p></div>
-        <p class="ag-pct" data-draw="pct" data-source="score" data-field="today_pct" data-where="id=luca">—</p>
-        <p class="ag-judge" data-draw="judge" data-source="score">—</p>
-        <div class="ag-bars" data-draw="bars" data-source="score"></div>
-        <dl class="ag-parts"><div><dt>완료율</dt><dd data-draw="part" data-source="score" data-field="done_pct" data-where="id=luca">—</dd></div><div><dt>정시율</dt><dd data-draw="part" data-source="score" data-field="ontime_pct" data-where="id=luca">—</dd></div><div><dt>정확도</dt><dd data-draw="part" data-source="score" data-field="clean_pct" data-where="id=luca">—</dd></div><div><dt>하루 점수</dt><dd data-draw="part" data-source="score" data-field="points" data-where="id=luca">—</dd></div></dl>
-        <p class="ag-why" data-draw="why" data-source="score">—</p>
-      </section>
-      <dl class="ag-log">
-        <div><dt>기록</dt><dd data-draw="count" data-source="live" data-field="records" data-where="id=luca">—</dd></div>
-        <div><dt>시작시간</dt><dd data-draw="v" data-source="live" data-field="first_at" data-where="id=luca" data-empty="미입력">—</dd></div>
-        <div><dt>마지막시간</dt><dd data-draw="v" data-source="live" data-field="last_at" data-where="id=luca" data-empty="미입력">—</dd></div>
-      </dl>
-      <p class="ag-note" data-draw="note" data-source="lineup" data-field="note" data-where="id=luca">—</p>
-    </div>
-  </article>
-  <article class="ag-card" id="card-jemi" data-agent="jemi" data-embeddable style="--c:#b45309">
-    <header class="ag-plate">
-      <span class="ag-big" aria-hidden="true">4</span>
-      <div><h3 lang="en" class="ag-name" id="name-jemi">Gemi</h3><p class="ag-bot" lang="en">Gemini</p></div>
-      <p class="ag-pill" data-draw="state" data-source="live" data-field="state_text" data-where="id=jemi">—</p>
-    </header>
-    <div class="ag-front">
-      <p class="ag-role"><b data-draw="v" data-source="lineup" data-field="role" data-where="id=jemi" data-empty="역할 미정">—</b><span data-draw="v" data-source="lineup" data-field="owner" data-where="id=jemi" data-empty="담당 미정">—</span></p>
-      <section class="ag-box">
-        <h4 class="ag-h">지금 하는 일</h4>
-        <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=jemi">—</p>
-        <dl class="ag-rep" data-draw="report"></dl>
-      </section>
-      <section>
-        <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <ul class="ag-todo" data-draw="todo"></ul>
-      </section>
-      <section class="ag-kpi">
-        <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=jemi" data-empty="지표 미입력">—</p></div>
-        <p class="ag-pct" data-draw="pct" data-source="score" data-field="today_pct" data-where="id=jemi">—</p>
-        <p class="ag-judge" data-draw="judge" data-source="score">—</p>
-        <div class="ag-bars" data-draw="bars" data-source="score"></div>
-        <dl class="ag-parts"><div><dt>완료율</dt><dd data-draw="part" data-source="score" data-field="done_pct" data-where="id=jemi">—</dd></div><div><dt>정시율</dt><dd data-draw="part" data-source="score" data-field="ontime_pct" data-where="id=jemi">—</dd></div><div><dt>정확도</dt><dd data-draw="part" data-source="score" data-field="clean_pct" data-where="id=jemi">—</dd></div><div><dt>하루 점수</dt><dd data-draw="part" data-source="score" data-field="points" data-where="id=jemi">—</dd></div></dl>
-        <p class="ag-why" data-draw="why" data-source="score">—</p>
-      </section>
-      <dl class="ag-log">
-        <div><dt>기록</dt><dd data-draw="count" data-source="live" data-field="records" data-where="id=jemi">—</dd></div>
-        <div><dt>시작시간</dt><dd data-draw="v" data-source="live" data-field="first_at" data-where="id=jemi" data-empty="미입력">—</dd></div>
-        <div><dt>마지막시간</dt><dd data-draw="v" data-source="live" data-field="last_at" data-where="id=jemi" data-empty="미입력">—</dd></div>
-      </dl>
-      <p class="ag-note" data-draw="note" data-source="lineup" data-field="note" data-where="id=jemi">—</p>
-    </div>
-  </article>
-  <article class="ag-card" id="card-piku" data-agent="piku" data-embeddable style="--c:#be185d">
-    <header class="ag-plate">
-      <span class="ag-big" aria-hidden="true">5</span>
-      <div><h3 lang="en" class="ag-name" id="name-piku">Piku</h3><p class="ag-bot" lang="en">Pickle</p></div>
-      <p class="ag-pill" data-draw="state" data-source="live" data-field="state_text" data-where="id=piku">—</p>
-    </header>
-    <div class="ag-front">
-      <p class="ag-role"><b data-draw="v" data-source="lineup" data-field="role" data-where="id=piku" data-empty="역할 미정">—</b><span data-draw="v" data-source="lineup" data-field="owner" data-where="id=piku" data-empty="담당 미정">—</span></p>
-      <section class="ag-box">
-        <h4 class="ag-h">지금 하는 일</h4>
-        <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=piku">—</p>
-        <dl class="ag-rep" data-draw="report"></dl>
-      </section>
-      <section>
-        <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <ul class="ag-todo" data-draw="todo"></ul>
-      </section>
-      <section class="ag-kpi">
-        <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=piku" data-empty="지표 미입력">—</p></div>
-        <p class="ag-pct" data-draw="pct" data-source="score" data-field="today_pct" data-where="id=piku">—</p>
-        <p class="ag-judge" data-draw="judge" data-source="score">—</p>
-        <div class="ag-bars" data-draw="bars" data-source="score"></div>
-        <dl class="ag-parts"><div><dt>완료율</dt><dd data-draw="part" data-source="score" data-field="done_pct" data-where="id=piku">—</dd></div><div><dt>정시율</dt><dd data-draw="part" data-source="score" data-field="ontime_pct" data-where="id=piku">—</dd></div><div><dt>정확도</dt><dd data-draw="part" data-source="score" data-field="clean_pct" data-where="id=piku">—</dd></div><div><dt>하루 점수</dt><dd data-draw="part" data-source="score" data-field="points" data-where="id=piku">—</dd></div></dl>
-        <p class="ag-why" data-draw="why" data-source="score">—</p>
-      </section>
-      <dl class="ag-log">
-        <div><dt>기록</dt><dd data-draw="count" data-source="live" data-field="records" data-where="id=piku">—</dd></div>
-        <div><dt>시작시간</dt><dd data-draw="v" data-source="live" data-field="first_at" data-where="id=piku" data-empty="미입력">—</dd></div>
-        <div><dt>마지막시간</dt><dd data-draw="v" data-source="live" data-field="last_at" data-where="id=piku" data-empty="미입력">—</dd></div>
-      </dl>
-      <p class="ag-note" data-draw="note" data-source="lineup" data-field="note" data-where="id=piku">—</p>
-    </div>
-  </article>
-  <article class="ag-card" id="card-lali" data-agent="lali" data-embeddable style="--c:#4d7c0f">
-    <header class="ag-plate">
-      <span class="ag-big" aria-hidden="true">6</span>
-      <div><h3 lang="en" class="ag-name" id="name-lali">Lali</h3><p class="ag-bot" lang="en">Muse</p></div>
-      <p class="ag-pill" data-draw="state" data-source="live" data-field="state_text" data-where="id=lali">—</p>
-    </header>
-    <div class="ag-front">
-      <p class="ag-role"><b data-draw="v" data-source="lineup" data-field="role" data-where="id=lali" data-empty="역할 미정">—</b><span data-draw="v" data-source="lineup" data-field="owner" data-where="id=lali" data-empty="담당 미정">—</span></p>
-      <section class="ag-box">
-        <h4 class="ag-h">지금 하는 일</h4>
-        <p class="ag-doing" data-draw="now" data-source="live lineup">—</p>
-        <p class="ag-sub" data-draw="ago" data-source="live" data-field="mark_at" data-where="id=lali">—</p>
-        <dl class="ag-rep" data-draw="report"></dl>
-      </section>
-      <section>
-        <h4 class="ag-h">오늘 해야 할 업무</h4>
-        <ul class="ag-todo" data-draw="todo"></ul>
-      </section>
-      <section class="ag-kpi">
-        <div><h4 class="ag-h">성과지표</h4><p class="ag-metric" data-draw="v" data-source="lineup" data-field="metric" data-where="id=lali" data-empty="지표 미입력">—</p></div>
-        <p class="ag-pct" data-draw="pct" data-source="score" data-field="today_pct" data-where="id=lali">—</p>
-        <p class="ag-judge" data-draw="judge" data-source="score">—</p>
-        <div class="ag-bars" data-draw="bars" data-source="score"></div>
-        <dl class="ag-parts"><div><dt>완료율</dt><dd data-draw="part" data-source="score" data-field="done_pct" data-where="id=lali">—</dd></div><div><dt>정시율</dt><dd data-draw="part" data-source="score" data-field="ontime_pct" data-where="id=lali">—</dd></div><div><dt>정확도</dt><dd data-draw="part" data-source="score" data-field="clean_pct" data-where="id=lali">—</dd></div><div><dt>하루 점수</dt><dd data-draw="part" data-source="score" data-field="points" data-where="id=lali">—</dd></div></dl>
-        <p class="ag-why" data-draw="why" data-source="score">—</p>
-      </section>
-      <dl class="ag-log">
-        <div><dt>기록</dt><dd data-draw="count" data-source="live" data-field="records" data-where="id=lali">—</dd></div>
-        <div><dt>시작시간</dt><dd data-draw="v" data-source="live" data-field="first_at" data-where="id=lali" data-empty="미입력">—</dd></div>
-        <div><dt>마지막시간</dt><dd data-draw="v" data-source="live" data-field="last_at" data-where="id=lali" data-empty="미입력">—</dd></div>
-      </dl>
-      <p class="ag-note" data-draw="note" data-source="lineup" data-field="note" data-where="id=lali">—</p>
-    </div>
-  </article>
-</section>
-
-<section class="ag-rule" id="rule" aria-labelledby="rule-title">
-  <h2 id="rule-title">평가 기준</h2>
-  <p>Ji가 맡겨서 팀장 쪽에서 먼저 정한 기준이에요. 쓰면서 바꿀 수 있어요. 숫자는 에이전트가 남긴 오늘 기록에서 자동으로 세요.</p>
-  <dl class="ag-rules">
-    <div><dt>지금 평가</dt><dd>오전 5시부터 마감까지 일정한 속도로 한다고 보고, 지금쯤 되어 있어야 할 양과 비교해요. 마감을 안 적으면 밤 10시로 봐요. 노란 세모가 그 위치예요.</dd></div>
-    <div><dt>순조로움, 조금 늦음, 뒤처짐</dt><dd>있어야 할 양 이상이면 순조로움, 20%p 이내로 모자라면 조금 늦음, 더 모자라면 뒤처짐이에요. 마감이 지났는데 못 채우면 마감 넘김이에요.</dd></div>
-    <div><dt>완료율 40점</dt><dd>끝낸 건수 ÷ 하루 목표. 기준은 100%예요.</dd></div>
-    <div><dt>정시율 30점</dt><dd>마감 전에 끝낸 건수 ÷ 하루 목표. 기준은 90% 이상이에요.</dd></div>
-    <div><dt>정확도 30점</dt><dd>실패나 반려 기록 없이 끝낸 비율이에요. 기준은 90% 이상이에요. 반려를 기록하지 않으면 통과로 세요.</dd></div>
-    <div><dt>바로 봐야 할 일</dt><dd>멈춤, 2시간 넘게 끝 기록이 없음, 마감 넘김, 일정 시각이 지났는데 기록이 없으면 맨 위에 빨갛게 떠요.</dd></div>
-    <div><dt>하루 점수</dt><dd>세 가지를 더한 100점이에요. 목표를 다 채우거나 마감이 지나면 나와요. 기록이 없으면 0점이 아니라 기록 없음이에요.</dd></div>
-  </dl>
-  <p>하루 목표와 마감은 콘텐츠 실행표에서 가져왔어요. 바꾸고 싶으면 클로드에게 말해 주세요. 목표가 없는 에이전트는 오늘 일정을 몇 개 끝냈는지로 보여요. 목표에 맞는 이름의 업무만 세요: Piku는 토픽과 프리뷰, Clue는 프리뷰, Lali는 토픽, Alan은 네이버 블로그 글이에요.</p>
-</section>
+<header class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2037 512" width="2037" height="512" role="img" aria-label="SFANDOM"><title>SFANDOM</title><rect width="512" height="512" rx="92" fill="#010315"/><path d="M298.5 209.38L298.5 209.75L299.12 210.75L301.75 213.62L307.0 220.50L308.88 223.50L312.12 229.50L315.62 238.12L317.88 245.88L318.38 249.25L318.88 251.25L319.75 261.75L319.62 268.75L319.25 271.25L319.25 273.00L319.5 273.50L320.12 273.75L376.12 273.62L382.12 272.75L386.25 271.75L391.75 269.75L395.62 267.88L400.5 264.88L404.88 261.50L409.75 256.88L413.62 252.25L417.75 246.25L419.88 242.25L425.5 232.75L427.25 229.38L429.88 225.12L434.12 217.50L436.62 213.50L438.5 210.00L438.5 209.50L438.0 209.12L298.88 209.12ZM348.12 101.25L347.38 100.88L200.38 100.88L194.0 101.25L187.38 102.25L180.12 104.12L173.62 106.25L167.5 108.88L161.38 112.00L155.75 115.38L149.25 120.00L142.38 125.75L136.0 132.00L131.25 137.38L125.25 145.25L121.38 151.25L118.25 156.62L115.0 163.25L113.75 166.50L113.12 167.62L110.12 175.88L108.12 183.12L107.88 185.12L107.12 188.12L106.12 196.88L106.12 204.62L107.12 214.25L108.25 220.12L110.0 226.12L112.12 232.00L115.12 238.25L118.25 243.38L121.75 248.12L124.0 250.75L128.38 255.12L130.0 256.50L135.38 260.50L138.62 262.50L144.88 265.62L151.0 267.88L158.5 269.75L164.38 270.62L168.88 271.00L216.12 271.00L219.88 272.00L221.88 273.00L223.75 274.38L225.62 276.25L227.12 278.88L227.88 280.88L228.38 283.62L228.38 286.25L228.0 288.62L226.88 291.88L224.88 295.50L221.88 299.25L219.0 301.88L216.25 303.88L212.0 306.12L209.12 307.12L205.12 308.00L91.88 308.25L91.12 308.88L87.25 315.38L85.75 318.25L83.0 322.62L80.88 326.62L79.12 329.25L77.75 332.00L75.38 335.75L67.88 349.00L66.25 351.50L61.75 359.62L61.0 360.62L58.75 364.75L56.12 369.00L54.88 371.50L52.25 375.75L51.88 376.75L52.0 377.25L52.38 377.50L210.25 377.50L217.5 376.88L223.5 375.75L231.38 373.50L238.0 370.88L244.88 367.50L249.75 364.62L255.5 360.75L259.5 357.75L265.0 353.00L271.0 347.00L276.75 340.38L281.5 334.12L286.75 326.12L291.62 317.38L294.75 310.88L296.25 306.88L297.62 303.88L300.75 294.50L302.75 286.62L304.25 278.12L305.0 270.38L305.12 262.50L304.75 256.50L303.75 250.25L302.75 246.25L300.75 240.25L298.62 235.50L295.88 230.75L293.88 227.75L290.12 223.25L287.38 220.50L283.12 217.12L278.38 214.12L272.25 211.38L268.88 210.25L262.38 208.88L256.5 208.25L192.0 208.25L189.88 207.88L188.0 207.25L186.0 206.25L183.62 204.38L182.0 202.50L180.88 200.62L180.0 198.38L179.25 194.25L179.25 192.38L180.0 188.38L181.12 185.12L183.0 181.62L185.5 178.25L188.5 175.25L191.38 173.00L193.88 171.38L198.25 169.25L201.62 168.12L206.12 167.25L220.38 167.00L309.38 167.12L310.62 166.75L314.75 160.00L317.12 155.50L320.62 149.75L328.12 136.38L333.62 127.12L336.0 122.62L337.62 120.12L340.12 115.50L343.75 109.50L344.88 107.25L347.62 102.88L348.12 101.88Z" fill="#fff"/><path d="M349.4 101.1H490L451.75 166.7H311.25Z" fill="#E4001F"/><path d="M762.7 185.7V217.5Q749.6 211.9 737.1 209.1Q724.7 206.3 713.6 206.3Q698.9 206.3 691.9 210.1Q684.8 214 684.8 222Q684.8 228 689.6 231.4Q694.3 234.8 706.8 237.2L724.2 240.5Q750.7 245.5 761.9 255.7Q773.1 266 773.1 284.9Q773.1 309.7 757.5 321.8Q741.9 333.9 709.8 333.9Q694.7 333.9 679.5 331.2Q664.3 328.5 649 323.2V290.5Q664.3 298.1 678.5 302Q692.7 305.9 705.9 305.9Q719.3 305.9 726.5 301.7Q733.6 297.4 733.6 289.6Q733.6 282.6 728.8 278.8Q723.9 274.9 709.4 271.9L693.6 268.6Q669.7 263.8 658.7 253.2Q647.7 242.7 647.7 224.8Q647.7 202.4 663 190.3Q678.3 178.3 707.1 178.3Q720.2 178.3 734 180.1Q747.9 182 762.7 185.7ZM835.1 181H945.8V210.2H876.1V238.2H941.6V267.4H876.1V331H835.1ZM1106.6 303.7H1042.5L1032.4 331H991.1L1050 181H1098.9L1157.8 331H1116.6ZM1052.7 275.8H1096.2L1074.5 216.2ZM1204.9 181H1250.7L1308.5 283.9V181H1347.4V331H1301.6L1243.8 228.1V331H1204.9ZM1454.4 210.2V301.8H1469.1Q1494.3 301.8 1507.5 290Q1520.8 278.3 1520.8 255.8Q1520.8 233.5 1507.6 221.9Q1494.4 210.2 1469.1 210.2ZM1413.4 181H1456.7Q1492.9 181 1510.6 185.9Q1528.3 190.7 1541 202.4Q1552.2 212.5 1557.6 225.8Q1563.1 239.1 1563.1 255.8Q1563.1 272.8 1557.6 286.1Q1552.2 299.5 1541 309.6Q1528.2 321.3 1510.3 326.1Q1492.4 331 1456.7 331H1413.4ZM1693.1 206.3Q1674.4 206.3 1664 219.4Q1653.7 232.4 1653.7 256.2Q1653.7 279.8 1664 292.8Q1674.4 305.9 1693.1 305.9Q1712 305.9 1722.3 292.8Q1732.6 279.8 1732.6 256.2Q1732.6 232.4 1722.3 219.4Q1712 206.3 1693.1 206.3ZM1693.1 178.3Q1731.4 178.3 1753.2 199Q1774.9 219.7 1774.9 256.2Q1774.9 292.5 1753.2 313.2Q1731.4 333.9 1693.1 333.9Q1654.9 333.9 1633.1 313.2Q1611.3 292.5 1611.3 256.2Q1611.3 219.7 1633.1 199Q1654.9 178.3 1693.1 178.3ZM1831.9 181H1884.1L1920.3 261.3L1956.7 181H2008.8V331H1970V221.3L1933.4 302.2H1907.4L1870.8 221.3V331H1831.9Z" fill="#010315"/></svg><h1>에이전트 전체 대시보드</h1><p class="foot" id="foot" role="status">읽는 중이에요</p></header>
+<section class="today" aria-labelledby="today-h"><header><h2 id="today-h">오늘 해야 할 일</h2><b id="sum">–</b></header><ul id="need" hidden></ul><ul id="list"></ul></section>
+<div class="board">
+<button type="button" class="tile" id="t-clue" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Clue</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
+<button type="button" class="tile" id="t-luca" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Luca</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
+<button type="button" class="tile" id="t-alan" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Alan</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
+<button type="button" class="tile" id="t-jemi" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Gemi</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
+<button type="button" class="tile" id="t-piku" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Piku</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
+<button type="button" class="tile" id="t-lali" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Lali</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
 </div>
 </main>
-<script src="d3.min.js"></script>
+<dialog id="detail" aria-labelledby="d-name"><div class="dl">
+<header><h2 id="d-name" lang="en"></h2><p id="d-state"></p><button type="button" class="x">닫기</button></header>
+<p class="role" id="d-role"></p>
+<ul id="d-list"></ul>
+<dl id="d-facts" hidden></dl>
+</div></dialog>
 <script>
 (() => {
 // ── 화면 바탕: 값(calc)을 계산하고 그림(draw)을 다시 그리는 작은 틀 ──
@@ -780,559 +335,225 @@ const dash = (() => {
   };
 })();
 
-dash.calc('live', {
-  title: '지금 하는 일',
-  description: '시작 기록만 있고 끝난 기록이 없는 일은 2시간까지 진행 중, 그 뒤 24시간까지는 확인 필요로 봅니다.',
-  inputs: ['records'],
-  fn: (records) => {
-    const LABEL = { working: '진행 중', check: '확인 필요', stopped: '멈춤', idle: '대기', none: '기록 없음' };
-    const END = { done: '완료', failed: '실패', waiting: '대기', skipped: '건너뜀', started: '시작' };
-    let rows = records;
-    if (dash.params().demo) {
-      const now = Date.now() / 1000;
-      const kst = (s) => new Date((s + 32400) * 1000).toISOString().slice(0, 16).replace('T', ' ').replace(/-/g, '.');
-      const sample = [
-        ['alan', 'working', 12, '인스타그램 카드 5장 제작', 2, 754, ''],
-        ['clue', 'working', 9, '대시보드 화면 점검', 1, 2310, ''],
-        ['luca', 'idle', 18, '프리뷰 5건 납품', 0, 1260, 'done'],
-        ['jemi', 'check', 3, '경기 일정 조사', 1, 9400, ''],
-        ['piku', 'stopped', 6, '전날 스포츠 TOP10 업로드', 0, 3000, 'failed'],
-        ['lali', 'working', 7, '쓰레드 글 3건 쓰기', 1, 420, '']
-      ];
-      const did = { alan: [4, 3, 3, 3, '420,560,800'], clue: [5, 4, 4, 4, '430,520,640,790'], luca: [5, 5, 4, 5, '400,450,500,560,610'], jemi: [2, 1, 1, 1, '600'], piku: [4, 3, 3, 4, '400,470,520'], lali: [3, 3, 3, 3, '500,560,700'] };
-      rows = sample.map(([id, state, n, work, open, ago, end]) => ({
-        today_tasks: did[id][0], today_done: did[id][1], today_clean: did[id][2], today_judged: did[id][3], today_mins: did[id][4], today_list: id === 'piku' ? [['토픽 01', 'done', 400], ['프리뷰 1', 'done', 470]] : id === 'clue' ? [['확인본', 'done', 540]] : id === 'luca' ? [['사이트 일일점검', 'done', 481]] : [],
-        id, state, records: n, open_work: open ? work : null, open_count: open, open_epoch: open ? now - ago : null,
-        last_work: work, last_status: end || 'started', last_note: end === 'failed' ? '이미지 2장이 열리지 않음' : '', last_epoch: now - ago, first_at: kst(now - ago - 5400), last_at: kst(now - ago), server_epoch: now
-      }));
+// ── 여섯 칸 화면 ──
+const TEAM = [['clue', 'Clue', '클루'], ['luca', 'Luca', '루카'], ['alan', 'Alan', '앨런'], ['jemi', 'Gemi', '제미'], ['piku', 'Piku', '피쿠'], ['lali', 'Lali', '랄리']];
+const ID = Object.fromEntries(TEAM.map(([id, , ko]) => [ko, id]));
+// 일정과 다른 이름으로 남기는 기록: 루카는 숫자 점검을 "최종 숫자 점검"으로 기록했다.
+const SAME = { luca: { '최종숫자점검': '점검결과' } };
+const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const isRest = (text) => /대기$/.test(text);
+const brief = (text) => {
+  const counts = [...text.matchAll(/(토픽|프리뷰)[^0-9,]{0,4}(\d+)건/g)].map((m) => `${m[1]} ${m[2]}건`);
+  if (counts.length > 1) return counts.join(', ');
+  const names = [...text.matchAll(/["“]([^"”]+)["”]/g)].map((m) => m[1].replace(/_(클루|루카|앨런|제미|피쿠|랄리)$/, ''));
+  return names.length ? names.join(', ') : text.replace(/_/g, ' ').split('. ')[0];
+};
+const TAG = { failed: '막힘', working: '진행 중', late: '기록 없음', hold: '보류', plan: '예정', wait: '예정', done: '완료' };
+const ORDER = ['failed', 'working', 'late', 'hold', 'plan', 'wait', 'done'];
+
+// 한 사람이 오늘 맡은 일: 오늘할일 일정을 기록과 맞추고, 일정에 없던 기록과 어제부터 이어진 일을 더한다.
+function jobs(id, plan, row, now, seenTo) {
+  const list = row.today_list || [], used = new Set(), out = [];
+  const known = (s) => (SAME[id] || {})[s] || s;
+  const dones = (hit) => hit.filter((t) => t[1] === 'done').length;
+  plan.filter(([who, , text]) => ID[who] === id && !isRest(text)).forEach(([, at, text, short]) => {
+    const take = (f) => list.filter(([task]) => f(flatName(task))).map((t) => { used.add(t[0]); return t; });
+    const due = /^\d\d:\d\d$/.test(at) ? Number(at.slice(0, 2)) * 60 + Number(at.slice(3)) : null;
+    const counts = [...text.matchAll(/(토픽|프리뷰)[^0-9,]{0,4}(\d+)건/g)], names = [...text.matchAll(/["“]([^"”]+)["”]/g)].map((m) => flatName(m[1]));
+    let hit = [], need = 1, have = 0, part = '';
+    if (/공개$/.test(text)) {
+      // 원고를 끝낸 기록과 헷갈리지 않게 "프리뷰 공개"처럼 공개했다는 기록만 센다.
+      hit = take((s) => s.includes('공개')); have = dones(hit);
+    } else if (counts.length) {
+      need = 0;
+      counts.forEach(([, kind, k]) => { const t = take((s) => new RegExp(`^${kind}\\d`).test(s)); hit.push(...t); need += Number(k); have += Math.min(Number(k), dones(t)); });
+      part = have ? `${have}/${need}` : '';
+    } else if (names.length) {
+      hit = take((s) => names.includes(s) || names.includes(flatName(known(s)))); need = names.length; have = dones(hit);
+    } else if (/썸네일/.test(text)) {
+      hit = take((s) => s.includes('썸네일')); have = dones(hit);
+    } else if (/^시작/.test(text)) {
+      // 시작했는지는 그날 남긴 첫 기록으로 안다.
+      hit = list.length ? [list[0]] : []; have = hit.length;
+    } else {
+      hit = take((s) => s.length > 2 && flatName(text).includes(s)); have = dones(hit);
     }
-    return rows.map((r) => {
-      const open = r.state === 'working' || r.state === 'check';
-      return {
-        id: r.id, state: r.state, state_text: LABEL[r.state] || r.state, records: r.records,
-        work: (open && r.open_work ? r.open_work : r.last_work) || '', extra_open: open ? Math.max(0, r.open_count - 1) : 0,
-        mark_epoch: open && r.open_epoch ? r.open_epoch : r.last_epoch, mark_at: r.last_at || '', end_text: END[r.last_status] || '',
-        first_at: r.first_at || '', last_at: r.last_at || '', last_note: r.last_note || '',
-        today_tasks: r.today_tasks || 0, today_done: r.today_done || 0, today_clean: r.today_clean || 0, today_judged: r.today_judged || 0, today_mins: r.today_mins || '', today_list: r.today_list || [], report: r.report || null
-      };
-    });
-  }
-});
-
-dash.calc('tally', {
-  title: '상태별 인원',
-  description: '모든 에이전트를 상태별로 셉니다. 멈춤은 확인 필요에 함께 넣습니다.',
-  inputs: ['live'],
-  fn: (live) => {
-    const n = (...s) => live.filter((r) => s.includes(r.state)).length;
-    return [{ working: n('working'), check: n('check', 'stopped'), idle: n('idle'), none: n('none') }];
-  }
-});
-
-dash.calc('lineup', {
-  title: '역할, 업무, 달성률',
-  description: '카드에 입력한 내용과 달성률(성과 ÷ 목표)입니다. 오늘 업무와 오늘 성과는 입력한 날에만 보입니다.',
-  inputs: ['agents'],
-  fn: (agents) => {
-    const { demo, day } = dash.params();
-    const num = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
-    const pct = (a, b) => (a === null || !b ? null : Math.round((a / b) * 100));
-    const NAME = { alan: ['Alan', 'Grok'], clue: ['Clue', 'Claude'], luca: ['Luca', 'GPT'], jemi: ['Gemi', 'Gemini'], piku: ['Piku', 'Pickle'], lali: ['Lali', 'Muse'] };
-    const TEAM = { alan: 'clue', piku: 'clue', jemi: 'luca', lali: 'luca' };
-    const sample = {
-      alan: ['', '인스타그램 · 스레드', '카드뉴스 5장 제작 후 게시', '게시물', '건', 3, 5, 41, 60],
-      clue: ['팀장', '사이트 운영 · 코딩', '대시보드 첫 화면 완성\n주간 보고서 점검', '완료한 작업', '건', 4, 5, 52, 80],
-      luca: ['팀장', '분석 · 통계', '프리뷰 5건 납품', '프리뷰', '건', 5, 5, 88, 120],
-      jemi: ['', '자료 조사', '이번 주 경기 일정 정리', '조사 자료', '건', 1, 4, 9, 40],
-      piku: ['', '콘텐츠 업로드', '전날 스포츠 TOP10 올리기', '업로드', '건', 2, 6, 30, 90],
-      lali: ['', '인스타그램 · 스레드', '짧은 영상 1개, 글 3건', '게시물', '건', 3, 5, 25, 60]
-    };
-    return ['alan', 'clue', 'luca', 'jemi', 'piku', 'lali'].map((id) => {
-      let r = agents.find((a) => a.id === id) || {};
-      if (demo) {
-        const [role, owner, todo, metric, unit, , today_goal, goal_done, goal] = sample[id];
-        r = { team: TEAM[id], role, owner, todo, metric, unit, today_done: null, today_goal, goal_done, goal, day, due: id === 'luca' ? '10:30' : '22:00' };
-      }
-      const fresh = !!r.day && r.day === day;
-      const td = fresh ? num(r.today_done) : null, tg = num(r.today_goal), gd = num(r.goal_done), g = num(r.goal);
-      return {
-        id, name: NAME[id][0], agent: NAME[id][1], team: ['clue', 'luca'].includes(id) ? 'lead' : r.team || '',
-        role: r.role || '', owner: r.owner || '', now: fresh ? r.now || '' : '', todo: fresh ? r.todo || '' : '',
-        metric: r.metric || '', unit: r.unit || '', note: r.note || '', due: /^\d\d:\d\d/.test(r.due || '') ? r.due.slice(0, 5) : '',
-        today_done: td, today_goal: tg, today_pct: pct(td, tg), goal_done: gd, goal: g, goal_pct: pct(gd, g)
-      };
-    });
-  }
-});
-
-dash.calc('score', {
-  title: '목표 대비 평가',
-  description: '완료율 40, 정시율 30, 정확도 30을 더한 100점이고, 지금 평가는 오전 5시부터 마감까지 일정한 속도로 한다고 보고 비교합니다.',
-  inputs: ['lineup', 'live'],
-  fn: (lineup, live) => {
-    const { demo, clock } = dash.params();
-    const TEXT = { done: '★ 목표 달성', good: '▲ 순조로움', slow: '◆ 조금 늦음', behind: '▼ 뒤처짐', over: '■ 마감 넘김', before: '○ 시작 전', nogoal: '○ 목표 미입력', norec: '○ 오늘 기록 없음' };
-    const START = 300, END = 1320;
-    const now = demo ? 912 : Number(clock) || 0;
-    const rate = (a, b) => Math.round((Math.min(a, b) / b) * 100);
-    return lineup.map((r) => {
-      const l = live.find((x) => x.id === r.id) || {};
-      const due = r.due ? Number(r.due.slice(0, 2)) * 60 + Number(r.due.slice(3, 5)) : null;
-      // 건수로 세는 지표일 때만 기록에서 자동으로 센다. 손으로 적은 값이 있으면 그 값을 쓴다.
-      const byHand = r.today_done !== null;
-      const counts = ['', '건', '개', '편', '장'].includes(r.unit) && l.today_tasks > 0;
-      const done = byHand ? r.today_done : counts ? l.today_done : null;
-      const goal = r.today_goal || null, pct = done === null || !goal ? null : Math.round((done / goal) * 100);
-      const end = due === null ? END : due, over = now > end;
-      const pace = end <= START ? (over ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (now - START) / (end - START))) * 100);
-      let verdict;
-      if (!goal) verdict = 'nogoal';
-      else if (done !== null && done >= goal) verdict = 'done';
-      else if (now < START && !done) verdict = 'before';
-      else if (done === null) verdict = 'norec';
-      else if (over && due !== null) verdict = 'over';
-      else if (pct >= pace) verdict = 'good';
-      else verdict = pace - pct <= 20 ? 'slow' : 'behind';
-      // 정시율과 정확도는 기록으로만 잴 수 있다.
-      const auto = !byHand && counts && !!goal, closed = over || (done !== null && !!goal && done >= goal);
-      const inTime = auto && due !== null ? l.today_mins.split(',').filter((m) => m !== '' && Number(m) <= due).length : null;
-      const ontime = inTime === null || (!closed && !done) ? null : rate(inTime, closed ? goal : done);
-      const clean = auto && l.today_judged ? rate(l.today_clean, l.today_judged) : null;
-      const cap = pct === null ? null : Math.min(100, pct);
-      const points = closed && cap !== null && ontime !== null && clean !== null ? Math.round((cap * 0.4 + ontime * 0.3 + clean * 0.3) * 10) / 10 : null;
-      let why = '';
-      if (points === null) {
-        if (!goal) why = '하루 목표를 정하면 평가가 시작돼요';
-        else if (done === null) why = '오늘 기록이 들어오면 바로 평가해요';
-        else if (byHand) why = '직접 적은 성과라 정시율과 정확도는 잴 수 없어요';
-        else if (due === null) why = '마감 시각을 정하면 하루 점수가 나와요';
-        else if (!closed) why = `하루 점수는 ${r.due} 마감 뒤에 나와요`;
-        else why = '끝낸 기록이 없어 점수를 낼 수 없어요';
-      }
-      return {
-        id: r.id, name: r.name, agent: r.agent, team: r.team, metric: r.metric, unit: r.unit, due: r.due,
-        today_done: done, today_goal: r.today_goal, today_pct: pct, goal_done: r.goal_done, goal: r.goal, goal_pct: r.goal_pct,
-        pace: goal ? pace : null, verdict, verdict_text: TEXT[verdict], done_pct: pct, ontime_pct: ontime, clean_pct: clean, points, why,
-        silent: verdict === 'norec' && over && due !== null && l.records > 0
-      };
-    });
-  }
-});
-
-dash.calc('today', {
-  title: '오늘 일정과 상태',
-  description: '드라이브의 오늘할일 문서에 있는 일정을 기록과 맞춰 봅니다. 일정에 없던 오늘 기록도 끝에 함께 보여 줍니다.',
-  inputs: ['plan', 'live'],
-  fn: (plan, live) => {
-    const { demo } = dash.params(), d = new Date(Date.now() + 32400000), now = demo ? 912 : d.getUTCHours() * 60 + d.getUTCMinutes();
-    const ID = { '앨런': 'alan', '클루': 'clue', '루카': 'luca', '제미': 'jemi', '피쿠': 'piku', '랄리': 'lali' };
-    const NAME = { alan: 'Alan', clue: 'Clue', luca: 'Luca', jemi: 'Gemi', piku: 'Piku', lali: 'Lali' };
-    const flat = (s) => String(s).normalize('NFC').toLowerCase().replace(/[\s_]+/g, '');
-    const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    // 일정과 다른 이름으로 남기는 기록: 루카는 숫자 점검을 "최종 숫자 점검"으로 기록한다.
-    const SAME = { luca: { '최종숫자점검': '점검결과' } };
-    const used = new Set(), out = [];
-    plan.items.forEach(([who, at, text], n) => {
-      const id = ID[who];
-      if (!id) return;
-      const list = (live.find((r) => r.id === id) || {}).today_list || [];
-      const take = (f) => list.filter(([task]) => f(flat(task))).map((t) => { used.add(id + t[0]); return t; });
-      const due = /^\d\d:\d\d$/.test(at) ? Number(at.slice(0, 2)) * 60 + Number(at.slice(3)) : null;
-      const counts = [...text.matchAll(/(토픽|프리뷰)[^0-9,]{0,4}(\d+)건/g)], names = [...text.matchAll(/["“]([^"”]+)["”]/g)].map((m) => flat(m[1]));
-      let hit = [], need = 1, have = 0, extra = '', by = '';
-      if (/공개$/.test(text)) {
-        // 원고를 끝낸 기록과 헷갈리지 않게 "프리뷰 공개"처럼 공개했다는 기록만 센다.
-        hit = take((s) => s.includes('공개')); have = hit.filter((x) => x[1] === 'done').length;
-      } else if (counts.length) {
-        need = 0;
-        counts.forEach(([, kind, k]) => { const t = take((s) => new RegExp(`^${kind}\\d`).test(s)); hit.push(...t); need += Number(k); have += Math.min(Number(k), t.filter((x) => x[1] === 'done').length); });
-        extra = `${have}/${need}`;
-      } else if (names.length) {
-        hit = take((s) => names.includes(s) || names.includes(flat((SAME[id] || {})[s] || ''))); need = names.length; have = hit.filter((x) => x[1] === 'done').length; by = (hit.find((x) => x[1] === 'done' && x[3]) || [])[3] || '';
-      } else if (/썸네일/.test(text)) {
-        hit = take((s) => s.includes('썸네일')); have = hit.filter((x) => x[1] === 'done').length;
-      } else if (/^시작/.test(text)) {
-        // 시작했는지는 그날 남긴 첫 기록으로 안다.
-        hit = list.length ? [list[0]] : []; have = hit.length;
-      } else {
-        hit = take((s) => s.length > 2 && flat(text).includes(s)); have = hit.filter((x) => x[1] === 'done').length;
-      }
-      const last = hit.reduce((a, t) => Math.max(a, t[2]), 0);
-      const state = have >= need ? 'done' : hit.some((t) => t[1] === 'failed') ? 'failed'
-        : hit.some((t) => t[1] === 'started') ? 'working' : hit.some((t) => t[1] === 'waiting') ? 'hold' : due !== null && now >= due + 10 ? 'late' : hit.some((t) => ['started', 'done'].includes(t[1])) ? 'working' : due === null ? 'wait' : 'plan';
-      const tag = { done: '완료', failed: '실패', late: '늦음', working: '진행 중', hold: '보류', wait: '대기', plan: '예정' }[state];
-      out.push({ key: `p${n}`, id, name: NAME[id], at, sort: due === null ? 5000 + n : due, text, state, tag, more: state === 'done' ? hm(last) + (by ? ` · ${by}` : '') : have ? extra : '', planned: true });
-    });
-    live.forEach((r) => (r.today_list || []).forEach(([task, status, min, by]) => {
-      if (used.has(r.id + task)) return;
-      const state = { done: 'done', failed: 'failed', started: 'working', waiting: 'hold' }[status] || 'wait';
-      out.push({ key: r.id + task, id: r.id, name: NAME[r.id], at: hm(min), sort: min, text: task, state, tag: { done: '완료', failed: '실패', working: '진행 중', hold: '보류', wait: '대기' }[state], more: state === 'done' ? hm(min) + (by ? ` · ${by}` : '') : '', planned: false });
-    }));
-    return out.sort((a, b) => a.sort - b.sort || (a.key < b.key ? -1 : 1));
-  }
-});
-
-dash.calc('trouble', {
-  title: '바로 봐야 할 일',
-  description: '멈춤, 끝 기록 없음, 마감 넘김, 뒤처짐인 에이전트와 그 이유입니다. 일정 시각이 지났는데 기록이 없는 일도 넣습니다.',
-  inputs: ['score', 'live', 'today'],
-  fn: (score, live, today) => score.map((r) => {
-    const l = live.find((x) => x.id === r.id) || {}, why = [];
-    if (l.state === 'stopped') why.push(`멈춤: ${l.work}${l.last_note ? ` (${l.last_note})` : ''}`);
-    if (l.state === 'check') why.push(l.report && l.report.leads ? `막힘: ${l.report.blocked || l.report.need}` : `2시간 넘게 끝 기록이 없음: ${l.work}`);
-    if (r.verdict === 'over') why.push(`${r.due} 마감을 넘겼는데 ${r.today_pct}%`);
-    if (r.verdict === 'behind' && today.some((t) => t.id === r.id && t.state === 'late')) why.push(`뒤처짐: 지금쯤 ${r.pace}%여야 하는데 ${r.today_pct}%`);
-    if (r.silent) why.push(`${r.due} 마감이 지났는데 오늘 기록이 없음`);
-    const late = today.filter((t) => t.id === r.id && t.state === 'late' && !(['over'].includes(r.verdict) || r.silent ? t.at === r.due : false));
-    if (late.length) why.push(`기록이 없음: ${late[0].at} ${late[0].text}${late.length > 1 ? ` 외 ${late.length - 1}건` : ''}`);
-    return { id: r.id, name: r.name, reason: why.join(' · ') };
-  }).filter((r) => r.reason)
-});
-
-dash.calc('grades', {
-  title: '목표 대비 평가 요약',
-  description: '모든 에이전트를 지금 평가별로 셉니다. 평균 달성률은 달성률이 나온 에이전트만으로 계산합니다.',
-  inputs: ['score'],
-  fn: (score) => {
-    const n = (...s) => score.filter((r) => s.includes(r.verdict)).length;
-    const got = score.filter((r) => r.today_pct !== null).map((r) => r.today_pct);
-    return [{
-      done: n('done'), good: n('good'), late: n('slow', 'behind', 'over'), wait: n('before', 'nogoal', 'norec'),
-      avg: got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length) : null
-    }];
-  }
-});
-
-// ── 실시간: 화면이 보이는 동안 5초마다 기록을 다시 읽는다 ──
-// 30분 동안 만지지도 않고 새 기록도 없으면 15초마다로 늦췄다가, 둘 중 하나라도 생기면 바로 5초로 돌아온다.
-const EVERY = 5000, RESTING = 15000, SLOWEST = 60000;
-const kstDay = () => new Date(Date.now() + 32400000).toISOString().slice(0, 10);
-const beat = { stamp: null, okAt: 0, skew: 0, askedAt: 0, waiting: false, fails: 0 };
-
-// 5분마다 한 번 "지금쯤 되어 있어야 할 양"을 다시 계산한다.
-const kstClock = () => { const d = new Date(Date.now() + 32400000); return d.getUTCHours() * 60 + Math.floor(d.getUTCMinutes() / 5) * 5; };
-function tick() {
-  const p = dash.params(), day = kstDay(), clock = kstClock();
-  if (p.day !== day || p.clock !== clock) dash.setParams({ day, clock });
+    const has = (s) => hit.some((t) => t[1] === s);
+    const state = have >= need ? 'done' : has('failed') ? 'failed' : has('started') ? 'working' : has('waiting') ? 'hold'
+      : due !== null && seenTo >= due + 10 ? 'late' : have ? 'working' : due === null ? 'wait' : 'plan';
+    const by = (hit.find((t) => t[1] === 'done' && t[3]) || [])[3];
+    out.push({ planned: true, state, text: short || brief(text), full: text, at: due === null ? '' : at, sort: due === null ? 5000 : due, part: state === 'done' ? '' : part, done: state === 'done' ? hm(hit.reduce((a, t) => Math.max(a, t[2]), 0)) : '', by });
+  });
+  list.forEach(([task, status, min, by]) => {
+    // 보고 문서와 연결 시험은 맡은 일로 세지 않는다.
+    if (used.has(task) || status === 'skipped' || /현황 ?보고|연결 ?시험/.test(task)) return;
+    const state = { done: 'done', failed: 'failed', started: 'working', waiting: 'hold' }[status] || 'wait';
+    out.push({ state, text: brief(task), full: task, at: '', sort: min, part: '', done: state === 'done' ? hm(min) : '', by });
+  });
+  // 어제 멈췄거나 아직 열려 있는 일은 새 기록이 올 때까지 남겨 둔다.
+  const midnight = Date.now() / 1000 - now * 60 - 60, old = (task, state) => out.push({ state, text: brief(task), full: task, at: '', sort: -1, part: '', done: '', by: '', when: '어제부터' });
+  if (row.last_status === 'failed' && row.last_epoch < midnight) old(row.last_work, 'failed');
+  if (row.open_work && row.open_epoch < midnight) old(row.open_work, 'working');
+  return out.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state) || a.sort - b.sort);
 }
-tick();
 
-// 새 답이 왔는지는 서버 시각이 바뀌었는지로만 판단한다. 그래서 실패를 성공으로 잘못 세지 않는다.
-dash.onData(() => {
-  const live = dash.data('live');
-  document.getElementById('need').hidden = !(live.status === 'ok' && !dash.params().demo && live.data.some((r) => r.report && r.report.need));
-  const d = dash.data('records');
-  const stamp = d.data && d.data.length ? Number(d.data[0].server_epoch) : null;
-  if (stamp && stamp !== beat.stamp) {
-    // 화면을 열자마자 보이는 건 지난번 답일 수 있다. 우리가 새로 물어본 답일 때만 "방금"으로 친다.
-    const now = Date.now(), old = !beat.waiting && now - stamp * 1000 > 15000;
-    beat.stamp = stamp;
-    beat.okAt = old ? stamp * 1000 : now;
-    beat.skew = old ? 0 : now - stamp * 1000;
-    beat.waiting = false;
-    beat.fails = 0;
+function board() {
+  const rec = dash.data('records'), plan = dash.data('plan');
+  if (rec.status !== 'ok' || plan.status !== 'ok') return null;
+  const d = new Date(Date.now() + 32400000), now = d.getUTCHours() * 60 + d.getUTCMinutes();
+  // 드라이브를 읽은 시각까지만 늦었다고 판단한다. 루카는 표에 바로 쓰므로 지금 시각으로 본다.
+  const { at } = dash.driveState(), read = at ? kstParts(at) : null, driveTo = read && read.day === d.toISOString().slice(0, 10) ? read.min : -1;
+  return TEAM.map(([id, name]) => {
+    const row = rec.data.find((r) => r.id === id) || { today_list: [] }, items = jobs(id, plan.data.items, row, now, id === 'luca' ? now : driveTo);
+    const rep = row.report, said = rep && rep.leads && rep.blocked ? rep.blocked : '';
+    const has = (s) => items.some((i) => i.state === s);
+    const state = row.last_status === 'failed' || said ? 'blocked' : has('working') ? 'working' : has('late') ? 'late'
+      : !items.length ? 'rest' : items.every((i) => i.state === 'done') ? 'done' : 'wait';
+    // 두 시간이 넘도록 끝 기록이 없으면 일하는 중이라고 단정하지 않는다.
+    const stale = state === 'working' && !(row.open_epoch > Date.now() / 1000 - 7200);
+    const label = stale ? '끝 기록 없음' : { blocked: '막힘', working: '일하는 중', late: '늦음', rest: '쉼', done: '끝', wait: '대기' }[state];
+    return { id, name, items, state: stale ? 'late' : state, label, done: items.filter((i) => i.state === 'done').length,
+      why: said || (row.last_status === 'failed' ? row.last_note || '' : ''), need: rep ? rep.need : '', when: rep ? rep.when : '' };
+  });
+}
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const SAY = { done: '끝냄', failed: '막힘', working: '하는 중', late: '늦음', hold: '보류' };
+// 체크 칸은 기록을 보고 저절로 바뀐다. 소리로 읽을 때는 상태를 말로 읽는다.
+const box = (state) => { const b = el('span', 'bx'); b.dataset.s = state; b.setAttribute('role', 'img'); b.setAttribute('aria-label', SAY[state] || '아직 안 함'); return b; };
+const line = (i) => {
+  const e = el('span', 'it');
+  e.dataset.s = i.state;
+  e.append(box(i.state), el('span', 'tx', i.text + (i.part ? ` ${i.part}` : '')), el('span', 'dn', i.done || i.at));
+  return e;
+};
+// 칸이 좁으면 글을 한 줄로 줄이고, 그래도 넘치면 끝낸 일부터 한 줄로 묶는다. 전체는 칸을 누르면 보인다.
+function fit(area, items) {
+  const over = () => area.scrollHeight > area.clientHeight + 1;
+  area.classList.remove('tight');
+  area.replaceChildren(...items.map(line));
+  if (!over()) return;
+  area.classList.add('tight');
+  for (let n = items.length - 1; n > 0 && over(); n -= 1) {
+    const rest = items.slice(n), all = rest.every((i) => i.state === 'done');
+    const more = el('span', 'it');
+    more.dataset.s = 'done';
+    more.append(all ? box('done') : el('span', 'k', '+'), el('span', 'tx', all ? `끝낸 일 ${rest.length}개` : `외 ${rest.length}개`));
+    area.replaceChildren(...items.slice(0, n).map(line), more);
   }
-  const demo = !!dash.params().demo;
-  document.querySelectorAll('#demo-on, #demo-hide').forEach((e) => { e.hidden = !demo; });
-  document.querySelectorAll('#demo-show').forEach((e) => { e.hidden = demo; });
-  const bad = dash.data('trouble'), ids = bad.status === 'ok' ? bad.data.map((r) => r.id) : [];
-  document.querySelectorAll('#alert').forEach((e) => { e.hidden = !ids.length; });
-  document.querySelectorAll('.ag-lane, .ag-card').forEach((e) => { e.classList.toggle('is-bad', ids.includes(e.getAttribute('data-agent'))); });
-});
+}
 
+// 맨 위 체크리스트: 팀 전체의 오늘 일정을 시각 순서로, Ji가 할 일은 맨 앞에 따로 보여 준다.
+function today(all) {
+  const wide = innerWidth >= 760, cols = wide ? 4 : 2, most = cols * 6;
+  let rows = all.flatMap((t) => t.items.filter((i) => i.planned).map((i) => ({ ...i, who: t.name }))).sort((a, b) => a.sort - b.sort);
+  const done = rows.filter((i) => i.state === 'done').length, total = rows.length;
+  let folded = 0;
+  while (rows.length + (folded ? 1 : 0) > most) {
+    const k = rows.findIndex((i) => i.state === 'done');
+    if (k < 0) break;
+    rows.splice(k, 1); folded += 1;
+  }
+  const list = rows.map((i) => {
+    const li = el('li');
+    li.dataset.s = i.state;
+    li.append(box(i.state), el('span', 'k', i.at || '–'), el('span', 'tx', i.text + (i.part ? ` ${i.part}` : '')), el('span', 'who', i.who));
+    return li;
+  });
+  if (folded) { const li = el('li'); li.dataset.s = 'done'; li.append(box('done'), el('span', 'k', ''), el('span', 'tx', `끝낸 일 ${folded}개`)); list.unshift(li); }
+  $('list').style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)},auto)`;
+  $('list').replaceChildren(...list);
+  $('sum').textContent = `${done}/${total}`;
+  const need = all.filter((t) => t.need);
+  $('need').hidden = !need.length;
+  $('need').replaceChildren(...need.map((t) => { const li = el('li'); li.append(box('ji'), el('span', '', `Ji가 할 일: ${t.need} (${t.name}, ${t.when})`)); return li; }));
+}
+
+let shown = '', openId = '';
+function detail(t) {
+  const role = ((dash.data('agents').data || []).find((a) => a.id === t.id) || {}).role;
+  $('d-name').textContent = t.name;
+  $('d-state').textContent = `${t.label}${t.items.length ? ` · ${t.done}/${t.items.length} 완료` : ''}`;
+  $('d-role').textContent = role || '';
+  $('d-list').replaceChildren(...t.items.map((i) => {
+    const li = el('li');
+    li.dataset.s = i.state;
+    li.append(box(i.state), el('span', 'k', i.at || i.done || '–'), el('span', '', i.full), el('span', 'g', [i.when, TAG[i.state], i.part || i.done, i.by].filter(Boolean).join(' ')));
+    return li;
+  }));
+  if (!t.items.length) $('d-list').append(el('li', '', '오늘 맡은 일이 없어요'));
+  const facts = [['막힌 이유', t.why], ['Ji가 할 일', t.need]].filter((f) => f[1]);
+  $('d-facts').hidden = !facts.length;
+  $('d-facts').replaceChildren(...facts.map(([k, v]) => { const x = el('div'); x.append(el('dt', '', k), el('dd', '', v)); return x; }));
+}
+function render(force) {
+  const all = board();
+  const size = `${innerWidth}x${innerHeight}`, now = JSON.stringify([all, size]);
+  if (!all || (!force && now === shown)) return;
+  shown = now;
+  today(all);
+  all.forEach((t) => {
+    const tile = $(`t-${t.id}`);
+    tile.dataset.s = t.state;
+    tile.querySelector('.st').textContent = t.label;
+    tile.querySelector('.ct').textContent = t.items.length ? `${t.done}/${t.items.length}` : '';
+  });
+  all.forEach((t) => fit($(`t-${t.id}`).querySelector('.its'), t.items));
+  if (openId) detail(all.find((t) => t.id === openId));
+}
+TEAM.forEach(([id]) => $(`t-${id}`).addEventListener('click', () => {
+  const all = board();
+  if (!all) return;
+  openId = id;
+  detail(all.find((t) => t.id === id));
+  $('detail').showModal();
+}));
+$('detail').addEventListener('close', () => { openId = ''; });
+$('detail').addEventListener('click', (e) => { if (e.target === $('detail') || e.target.closest('.x')) $('detail').close(); });
+
+// ── 실시간: 화면이 보이는 동안 5초마다 읽고, 30분 동안 만지지도 않고 새 기록도 없으면 15초마다 읽는다 ──
+const EVERY = 5000, RESTING = 15000, SLOWEST = 60000;
+let stamp = 0, okAt = 0, askedAt = 0, waiting = false, fails = 0;
+dash.onData(() => {
+  const d = dash.data('records'), s = d.data && d.data.length ? Number(d.data[0].server_epoch) : 0;
+  if (s && s !== stamp) { stamp = s; okAt = Date.now(); waiting = false; fails = 0; }
+  if (d.status === 'denied') { shown = ''; TEAM.forEach(([id]) => { const t = $(`t-${id}`); t.dataset.s = 'wait'; t.querySelector('.its').replaceChildren(); t.querySelector('.st').textContent = ''; t.querySelector('.ct').textContent = ''; }); $('sum').textContent = '–'; $('need').hidden = true; $('list').replaceChildren(); if (openId) $('detail').close(); }
+  render();
+  foot();
+});
+// 낮 동안 세 시간 넘게 드라이브를 새로 읽지 않았으면 알린다.
+const now3h = (at) => new Date(Date.now() + 32400000).getUTCHours() >= 9 && Date.now() / 1000 - at > 10800;
+function foot() {
+  const d = dash.data('records'), f = $('foot'), { at, bad } = dash.driveState();
+  const age = okAt ? Math.floor((Date.now() - okAt) / 1000) : 0;
+  const p = at ? kstParts(at) : null;
+  const day = p && p.day !== kstParts(Date.now() / 1000).day ? `${Number(p.day.slice(5, 7))}월 ${Number(p.day.slice(8))}일 ` : '';
+  const drive = bad ? '드라이브 기록을 읽지 못했어요' : p ? `드라이브 기록 ${day}${p.text.slice(11)} 기준` : '드라이브 기록 읽는 중';
+  let text = `실시간 · ${drive}`, warn = bad;
+  if (d.status === 'denied') { text = '주소의 열쇠가 맞지 않아요. 받은 링크를 그대로 열어 주세요'; warn = true; }
+  else if (d.status === 'error') { text = '기록을 읽지 못했어요. 자동으로 다시 읽어요'; warn = true; }
+  else if (d.status !== 'ok') { text = '읽는 중이에요'; warn = false; }
+  else if (p && !bad && now3h(at)) { text = `${drive}. 새로 옮긴 기록이 없어요`; warn = true; }
+  if (d.status === 'ok' && age > 45) { text = `갱신이 늦어지고 있어요. ${age < 60 ? `${age}초` : `${Math.floor(age / 60)}분`} 전 기록이에요`; warn = true; }
+  if (f.textContent !== text) f.textContent = text;
+  f.classList.toggle('bad', warn);
+}
 function pulse(force) {
   if (document.hidden) return;
-  tick();
   const d = dash.data('records'), now = Date.now();
   // 열쇠가 틀렸으면 다시 묻지 않는다.
   if (d.status !== 'ok' && d.status !== 'error') return;
-  if (d.refreshing && now - beat.askedAt < 120000) return;
-  if (beat.waiting && d.refreshing === false && now - beat.askedAt > 1500) { beat.waiting = false; beat.fails += 1; }
-  const gap = Math.min(SLOWEST, (now - dash.busyAt() > 1800000 ? RESTING : EVERY) * 2 ** Math.min(beat.fails, 3));
-  if (now - Math.max(beat.askedAt, beat.okAt) < (force ? 2000 : gap)) return;
-  beat.askedAt = now;
-  beat.waiting = true;
-  dash.refresh('records');
+  if (d.refreshing) return;
+  if (waiting && now - askedAt > 1500) { waiting = false; fails += 1; }
+  const gap = Math.min(SLOWEST, (now - dash.busyAt() > 1800000 ? RESTING : EVERY) * 2 ** Math.min(fails, 3));
+  if (force || now - askedAt >= gap) { askedAt = now; waiting = true; dash.refresh(); }
 }
-setInterval(() => {
-  if (!document.hidden) { pulse(false); dash.draw('beat'); dash.draw('ago'); }
-}, 1000);
+setInterval(() => { pulse(false); render(); foot(); }, 1000);
 document.addEventListener('visibilitychange', () => pulse(true));
 window.addEventListener('online', () => pulse(true));
-
-// ── 그리기 ──
-const agentOf = (el) => { const h = el.closest('[data-agent]'); return h ? h.getAttribute('data-agent') : ''; };
-function rowOf(source, el) {
-  const d = dash.data(source);
-  if (d.status !== 'ok' || !Array.isArray(d.data)) return { status: d.status, row: null };
-  return { status: 'ok', row: d.data.find((r) => r.id === agentOf(el)) || null };
-}
-const off = (el, status) => { el.textContent = status === 'error' ? '읽지 못했어요' : '—'; };
-
-function span(sec) {
-  const s = Math.max(0, Math.floor(sec)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
-  if (h >= 48) return `${Math.floor(h / 24)}일`;
-  if (h) return m ? `${h}시간 ${m}분` : `${h}시간`;
-  return m ? `${m}분` : `${s}초`;
-}
-
-dash.draw('v', (el) => {
-  const { status, row } = rowOf(el.getAttribute('data-source'), el);
-  if (!row) { el.classList.remove('is-empty'); return off(el, status); }
-  const v = row[el.getAttribute('data-field')];
-  el.classList.toggle('is-empty', !v);
-  el.textContent = v || el.getAttribute('data-empty');
-});
-
-dash.draw('state', (el) => {
-  const { status, row } = rowOf('live', el);
-  el.dataset.state = row ? row.state : '';
-  if (!row) return off(el, status);
-  const icon = { working: '▶', check: '!', stopped: '■', idle: '●', none: '○' }[row.state] || '●';
-  el.textContent = `${icon} ${row.state_text}`;
-});
-
-dash.draw('now', (el) => {
-  const { status, row } = rowOf('live', el), typed = rowOf('lineup', el).row;
-  const said = row && row.report && row.report.leads ? row.report.now : '';
-  if (said) { el.classList.toggle('is-quiet', row.state === 'idle'); el.textContent = said; return; }
-  const busy = !!row && (row.state === 'working' || row.state === 'check');
-  const manual = !busy && typed ? typed.now : '';
-  el.classList.toggle('is-quiet', !busy && !manual);
-  if (busy) el.textContent = row.work + (row.extra_open ? ` 외 ${row.extra_open}건` : '');
-  else if (manual) el.textContent = `${manual} (직접 입력)`;
-  else if (!row) off(el, status);
-  else {
-    const t = dash.data('today'), next = t.status === 'ok' ? t.data.find((x) => x.id === row.id && x.planned && ['late', 'plan', 'wait'].includes(x.state)) : null;
-    el.textContent = next ? `${next.state === 'late' ? '늦음' : '다음'}: ${next.at} ${next.text}` : row.state === 'none' ? '아직 비어 있어요' : '지금 하는 일이 없어요';
-  }
-});
-
-dash.draw('ago', (el) => {
-  const { status, row } = rowOf('live', el);
-  let text = '—';
-  if (row && !row.mark_epoch) text = '작업 기록이 아직 한 번도 안 들어왔어요';
-  else if (row) {
-    const skew = dash.params().demo ? 0 : beat.skew;
-    const past = span((Date.now() - skew) / 1000 - row.mark_epoch);
-    if (row.report && row.report.leads) text = `${row.report.when} 현황 보고`;
-    else if (row.state === 'working') text = `시작한 지 ${past}`;
-    else if (row.state === 'check') text = `${past} 전에 시작했는데 끝났다는 기록이 없어요`;
-    else text = `마지막: ${row.work} · ${past} 전 ${row.end_text}`;
-  } else if (status === 'error') text = '';
-  if (el.textContent !== text) el.textContent = text;
-});
-
-dash.draw('beat', (el) => {
-  const d = dash.data('records'), age = beat.okAt ? Math.floor((Date.now() - beat.okAt) / 1000) : null;
-  const late = age !== null && age > 40;
-  let text;
-  if (dash.params().demo) text = '예시 화면';
-  else if (d.status === 'denied') text = '주소의 열쇠가 맞지 않아요. 받은 링크를 그대로 열어 주세요';
-  else if (age === null) text = d.status === 'error' ? '기록을 읽지 못해 다시 시도하고 있어요' : '기록을 불러오는 중';
-  else if (late) text = `갱신이 늦어지고 있어요. ${span(age)} 전 기록이에요`;
-  else text = `실시간 · ${age < 2 ? '방금' : `${age}초 전`} 확인`;
-  el.classList.toggle('is-on', !dash.params().demo && age !== null && !late && d.status === 'ok');
-  el.classList.toggle('is-late', late || d.status === 'error' || d.status === 'denied');
-  if (el.textContent !== text) el.textContent = text;
-});
-
-dash.draw('tally', (el) => {
-  const d = dash.data('tally');
-  el.textContent = d.status === 'ok' && d.data[0] ? d.data[0][el.getAttribute('data-field')] : '—';
-});
-
-// 기록을 아직 못 읽어도 손으로 적은 성과와 목표는 보여 준다.
-function evalOf(el) {
-  const got = rowOf('score', el);
-  if (got.row) return got;
-  const typed = rowOf('lineup', el).row;
-  return { status: got.status, row: typed ? { ...typed, pace: null, verdict: '', verdict_text: '○ 기록 연결 뒤 평가', why: '기록이 연결되면 평가가 시작돼요' } : null };
-}
-
-dash.draw('alert', (el) => {
-  const d = dash.data('trouble');
-  const items = d3.select(el).selectAll('li').data(d.status === 'ok' ? d.data : [], (r) => r.id).join((enter) => {
-    const a = enter.append('li').append('a').attr('href', (r) => `#card-${r.id}`);
-    a.append('b').attr('lang', 'en').text((r) => r.name);
-    a.append('span');
-    return a.select(function () { return this.parentNode; });
-  });
-  items.select('span').text((r) => r.reason);
-});
-
-// 막힌 것과 Ji에게 필요한 것. 보고가 없으면 없다고 적는다.
-dash.draw('report', (el) => {
-  const { row } = rowOf('live', el);
-  const rep = row && row.report, demo = dash.params().demo;
-  const lines = !row || demo ? [] : rep ? [['막힌 것', rep.blocked || '없음', !!rep.blocked], ['Ji에게 필요한 것', rep.need || '없음', !!rep.need]] : [['현황 보고', '오늘 보고가 아직 없어요', false]];
-  if (rep && !rep.today) lines.unshift(['보고 시각', rep.when, false]);
-  const div = d3.select(el).selectAll('div').data(lines, (d) => d[0]).join((enter) => { const x = enter.append('div'); x.append('dt').text((d) => d[0]); x.append('dd'); return x; }).order();
-  div.classed('is-hot', (d) => d[2]).select('dd').text((d) => d[1]);
-});
-
-dash.draw('need', (el) => {
-  const d = dash.data('live'), rows = d.status === 'ok' && !dash.params().demo ? d.data.filter((r) => r.report && r.report.need) : [];
-  const NAME = { alan: 'Alan', clue: 'Clue', luca: 'Luca', jemi: 'Gemi', piku: 'Piku', lali: 'Lali' };
-  const items = d3.select(el).selectAll('li').data(rows, (r) => r.id).join((enter) => {
-    const a = enter.append('li').append('a').attr('href', (r) => `#card-${r.id}`);
-    a.append('b').attr('lang', 'en').text((r) => NAME[r.id]);
-    a.append('span');
-    return a.select(function () { return this.parentNode; });
-  });
-  items.select('span').text((r) => `${r.report.need} (${r.report.when} 보고)`);
-});
-
-dash.draw('driveat', (el) => {
-  const { at, bad } = dash.driveState();
-  const p = at ? kstParts(at) : null, now = p && p.day === kstParts(Date.now() / 1000).day;
-  el.textContent = p ? `드라이브 기록은 ${now ? '오늘' : p.day.slice(5).replace('-', '월 ') + '일'} ${p.text.slice(11)} 기준이에요.${bad ? ' 지금은 새로 읽지 못하고 있어요.' : ''}` : bad ? '드라이브 기록을 읽지 못했어요. 1분 뒤에 다시 읽어요.' : '드라이브 기록을 읽고 있어요.';
-});
-
-// 하루 건수 목표가 없는 에이전트는 일정을 몇 개 끝냈는지로 보여 준다.
-function planCount(id) {
-  const t = dash.data('today'), mine = t.status === 'ok' ? t.data.filter((x) => x.id === id && x.planned && !/대기$/.test(x.text)) : [];
-  return mine.length ? `${mine.filter((x) => x.state === 'done').length}/${mine.length}` : '';
-}
-function planText(id) {
-  const t = dash.data('today'), n = planCount(id), more = t.status === 'ok' ? t.data.filter((x) => x.id === id && !x.planned && x.state === 'done').length : 0;
-  const rest = t.status === 'ok' && t.data.some((x) => x.id === id && x.planned) && !n;
-  return [n ? `오늘 일정 ${n} 완료` : rest ? '오늘은 대기하는 날' : '', more ? `다른 일 ${more}건 완료` : ''].filter(Boolean).join(' · ');
-}
-function row_(item) {
-  item.append('span').attr('class', 'at').text((r) => r.at);
-  item.append('span').attr('class', 'tx');
-  item.append('span').attr('class', 'st');
-}
-const fillRow = (items) => {
-  items.attr('data-s', (r) => r.state);
-  items.select('.at').text((r) => r.at);
-  items.select('.tx').text((r) => r.text);
-  items.select('.st').text((r) => r.tag + (r.more ? ` ${r.more}` : ''));
-};
-
-dash.draw('plan', (el) => {
-  const d = dash.data('today');
-  const items = d3.select(el).selectAll('li').data(d.status === 'ok' ? d.data : [], (r) => r.key).join((enter) => {
-    const li = enter.append('li').attr('data-agent', (r) => r.id);
-    li.append('a').attr('class', 'who').attr('lang', 'en').attr('href', (r) => `#card-${r.id}`).text((r) => r.name);
-    row_(li);
-    return li;
-  });
-  fillRow(items);
-  items.order();
-});
-
-dash.draw('planhead', (el) => {
-  const d = dash.data('today'), p = dash.data('plan');
-  if (d.status !== 'ok') { el.textContent = '—'; return; }
-  const mine = d.data.filter((r) => r.planned && !/대기$/.test(r.text)), n = (s) => mine.filter((r) => r.state === s).length;
-  el.textContent = `${mine.length}개 중 ${n('done')}개 완료${n('late') ? ` · ${n('late')}개 늦음` : ''}${p.data.from === 'base' ? ' · 오늘할일 문서가 아직 안 들어와 매일 하는 일만 보여요' : ''}`;
-});
-
-dash.draw('todo', (el) => {
-  const d = dash.data('today'), id = agentOf(el);
-  const mine = d.status === 'ok' ? d.data.filter((r) => r.id === id) : [];
-  // 토픽 01처럼 여러 건인 기록은 일정 한 줄로 모인다.
-  fillRow(d3.select(el).selectAll('li').data(mine, (r) => r.key).join((enter) => { const li = enter.append('li'); row_(li); return li; }).order());
-});
-
-dash.draw('verdict', (el) => {
-  const { status, row } = evalOf(el);
-  el.dataset.v = row ? row.verdict : '';
-  if (!row) return off(el, status);
-  const n = row.verdict === 'nogoal' ? planText(row.id) : '';
-  el.textContent = n || row.verdict_text;
-});
-
-dash.draw('judge', (el) => {
-  const { status, row } = evalOf(el);
-  el.dataset.v = row ? row.verdict : '';
-  if (!row) return off(el, status);
-  const pacing = ['good', 'slow', 'behind'].includes(row.verdict);
-  el.textContent = row.verdict_text + (pacing ? ` · 지금쯤 ${row.pace}%면 제때` : '');
-});
-
-dash.draw('part', (el) => {
-  const { row } = evalOf(el), k = el.getAttribute('data-field'), v = row ? row[k] : null;
-  const has = v !== null && v !== undefined, low = has && v < (k === 'done_pct' ? 100 : 90);
-  el.classList.toggle('is-empty', !has);
-  el.textContent = !has ? '–' : k === 'points' ? `${v}점` : `${v}%${low ? '' : ' ✓'}`;
-});
-
-dash.draw('why', (el) => {
-  const { row } = evalOf(el);
-  el.textContent = row ? row.why : '';
-});
-
-dash.draw('grade', (el) => {
-  const d = dash.data('grades'), k = el.getAttribute('data-field');
-  const v = d.status === 'ok' && d.data[0] ? d.data[0][k] : null;
-  el.textContent = v === null ? '–' : k === 'avg' ? `${v}%` : v;
-});
-
-dash.draw('pct', (el) => {
-  const { row } = evalOf(el);
-  el.textContent = !row ? '—' : row.today_pct === null ? '–%' : `${row.today_pct}%`;
-});
-
-dash.draw('count', (el) => {
-  const { row } = rowOf('live', el);
-  el.textContent = row ? `${row.records}건` : '—';
-});
-
-dash.draw('note', (el) => {
-  const { row } = rowOf('lineup', el);
-  el.textContent = row && row.note ? `확인: ${row.note}` : '';
-});
-
-dash.draw('run', {
-  mount: (el) => {
-    const box = d3.select(el);
-    box.append('div').attr('class', 'ag-rail');
-    const fill = box.append('div').attr('class', 'ag-fill').style('width', '0%');
-    box.append('div').attr('class', 'ag-goal');
-    const runner = box.append('div').attr('class', 'ag-runner').style('left', '0%');
-    const pace = box.append('div').attr('class', 'ag-pace').attr('aria-hidden', 'true');
-    return { fill, runner, pace, label: runner.append('span') };
-  },
-  update: (el, { fill, runner, pace, label }) => {
-    const { row } = evalOf(el);
-    const p = row ? row.today_pct : null, at = Math.max(0, Math.min(100, p || 0));
-    label.text(!row ? '—' : p === null ? (row.today_goal ? '출발 전' : planCount(row.id) || '대기') : `${p}%`);
-    runner.classed('is-start', p === null);
-    const room = Math.max(0, el.clientWidth - runner.node().offsetWidth - 6);
-    runner.style('left', `${3 + (room * at) / 100}px`);
-    fill.style('width', `${(room * at) / 100}px`);
-    const mark = row && p !== null && row.verdict !== 'done' ? row.pace : null;
-    pace.style('display', mark === null ? 'none' : null).style('left', `${9 + (room * (mark || 0)) / 100}px`);
-  }
-});
-
-dash.draw('bars', (el) => {
-  const { row } = evalOf(el);
-  const n = d3.format(',~f'), of = (a, b, u) => (a === null && b === null ? '미입력' : `${a === null ? '–' : n(a)} / ${b === null ? '–' : n(b)}${u}`);
-  const data = row ? [
-    { k: '오늘 성과', c: 't', p: row.today_pct, t: of(row.today_done, row.today_goal, row.unit) },
-    { k: '전체 목표', c: 'g', p: row.goal_pct, t: of(row.goal_done, row.goal, row.unit) }
-  ] : [];
-  const items = d3.select(el).selectAll('.ag-item').data(data, (d) => d.k).join((enter) => {
-    const it = enter.append('div').attr('class', 'ag-item');
-    const top = it.append('div').attr('class', 'ag-bar-t');
-    top.append('span').text((d) => d.k);
-    top.append('b');
-    it.append('div').attr('class', 'ag-bar').append('i').attr('class', (d) => d.c);
-    return it;
-  });
-  items.select('b').text((d) => d.t + (d.p === null ? '' : ` · ${d.p}%`));
-  items.select('i').style('width', (d) => `${Math.max(0, Math.min(100, d.p || 0))}%`);
-});
-
-const pctText = (p) => (p === null ? '미입력' : `${p}%`);
-
-
-document.querySelectorAll('[data-act="demo"]').forEach((b) => b.addEventListener('click', () => dash.setParams({ demo: '1' })));
-document.querySelectorAll('[data-act="real"]').forEach((b) => b.addEventListener('click', () => dash.setParams({ demo: '' })));
+window.addEventListener('focus', () => pulse(false));
+document.fonts.ready.then(() => render(true));
 
 dash.start();
 })();
