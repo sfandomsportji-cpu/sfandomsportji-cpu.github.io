@@ -582,7 +582,10 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
 // ── 화면 바탕: 값(calc)을 계산하고 그림(draw)을 다시 그리는 작은 틀 ──
 const SOURCE = 'https://yyjjgxzbqvlpatccbpxm.supabase.co/functions/v1/agent-dashboard';
 // 열쇠는 주소의 # 뒤에만 있다. # 뒤는 웹 서버로 전송되지 않는다.
-const keyNow = () => (/[#&]k=([\w-]{20,})/.exec(location.hash) || [])[1] || '';
+// 한 번 맞게 연 기기는 열쇠를 기억해서, 다음부터는 열쇠 없는 주소로 열어도 보인다.
+const SAVED = 'sf-agents-key';
+const memo = (v) => { try { if (v === null) localStorage.removeItem(SAVED); else if (v) localStorage.setItem(SAVED, v); return localStorage.getItem(SAVED) || ''; } catch { return ''; } };
+const keyNow = () => (/[#&]k=([\w-]{20,})/.exec(location.hash) || [])[1] || memo();
 
 const dash = (() => {
   const params = { demo: '', day: '', clock: 0 }, calcs = {}, draws = {}, listeners = [], mounted = new WeakMap();
@@ -623,12 +626,14 @@ const dash = (() => {
     try {
       const res = await fetch(SOURCE, { method: 'POST', body: key, signal: stop.signal, cache: 'no-store', credentials: 'omit' });
       if (res.status === 401) {
+        if (memo() === key) memo(null);
         records = { status: 'denied', data: null, refreshing: false };
         agents = { status: 'denied', data: null };
         plan = { status: 'denied', data: null };
       } else {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const got = await res.json();
+        memo(key);
         if (!Array.isArray(got.rows) || !got.rows.length || !Array.isArray(got.agents)) throw new Error('빈 답');
         const now = JSON.stringify(got.rows.map((r) => [r.id, r.records, r.last_epoch, r.state]));
         if (now !== seen) { seen = now; busy = Date.now(); }
