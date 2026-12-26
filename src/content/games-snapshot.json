@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-26T23:13+09:00",
+  "updated_at": "2026-12-27T03:51+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-26T23:13+09:00",
+      "checked_at": "2026-12-27T03:51+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-26T23:13+09:00",
+      "checked_at": "2026-12-27T03:51+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -92,10 +92,10 @@
           "away_name": "Portland Trail Blazers",
           "venue_name": "Capital One Arena",
           "home_name": "Washington Wizards",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910187/trail-blazers-wizards"
+          "status": "live",
+          "away_score": 31,
+          "home_score": 40,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910187"
         },
         {
           "id": "NBA-401910188",
@@ -422,7 +422,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-26T23:13+09:00",
+      "checked_at": "2026-12-27T03:51+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -639,7 +639,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-26T23:13+09:00",
+      "checked_at": "2026-12-27T03:51+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
