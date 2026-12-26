@@ -9,6 +9,7 @@ on:
     paths:
       - "src/**"
       - "assets/css/site.css"
+      - "assets/js/**"
       - ".github/workflows/site-build.yml"
       - "!src/content/games-snapshot.json" # bot-updated snapshot must not recursively retrigger
   workflow_dispatch:

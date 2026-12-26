@@ -291,6 +291,7 @@
         await fetch(endpoint, { method: 'POST', mode: 'no-cors',
           body: new URLSearchParams({ nick: v('name').slice(0, 40), email: v('reply').slice(0, 120), message, website: '', page: location.pathname }) });
         cf.reset(); cf.classList.add('sent'); say('쪽지가 전달됐습니다. 확인 후 필요한 경우 회신드리겠습니다.');
+        try { window.sfGaEvent && window.sfGaEvent('contact_submit', { form_name: 'contact' }); } catch (_) {}
       } catch (err) {
         btn.disabled = false; say('전송하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
       }
@@ -583,6 +584,7 @@
       try {
         await sendPost(nickname, title, body);
         stamp();
+        try { window.sfGaEvent && window.sfGaEvent('community_post', { channel: ch || '자유' }); } catch (_) {}
         const keep = sel ? sel.value : '';
         form.reset(); if (sel && keep) sel.value = keep; { const bn = form.querySelector('[name=nickname]'); if (bn) bn.value = myNick(); }
         page = 1; status.textContent = '게시되었습니다.';
@@ -641,7 +643,7 @@
       if (throttled()) { qStatus.textContent = '연속 등록 방지를 위해 잠시 후 다시 작성해 주세요.'; return; }
       qBusy = true; qStatus.textContent = '등록 중입니다…';
       const btn = qForm.querySelector('button'); if (btn) btn.disabled = true;
-      try { await sendPost(myNick(fd.get('nickname')), `[${QUICK}] ${text}`, text); stamp(); qForm.reset(); { const qn = qForm.querySelector('[name=nickname]'); if (qn) qn.value = myNick(); } qStatus.textContent = '등록되었습니다.'; await qLoad(); }
+      try { await sendPost(myNick(fd.get('nickname')), `[${QUICK}] ${text}`, text); stamp(); try { window.sfGaEvent && window.sfGaEvent('community_quick', {}); } catch (_) {} qForm.reset(); { const qn = qForm.querySelector('[name=nickname]'); if (qn) qn.value = myNick(); } qStatus.textContent = '등록되었습니다.'; await qLoad(); }
       catch (err) { qStatus.textContent = postError(err); }
       finally { qBusy = false; if (btn) btn.disabled = false; }
     });
@@ -666,6 +668,7 @@
         await fetch(mf.dataset.endpoint, { method: 'POST', mode: 'no-cors',
           body: new URLSearchParams({ nick: v('name').slice(0, 40), email: v('reply').slice(0, 120), message: ('[홈 쪽지] ' + v('body')).slice(0, 1000), website: '', page: location.pathname }) });
         mf.reset(); mSay('쪽지가 전달됐습니다. 확인 후 필요한 경우 회신드리겠습니다.');
+        try { window.sfGaEvent && window.sfGaEvent('message_submit', { form_name: 'home_message' }); } catch (_) {}
       } catch (err) { mSay('전송하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true); }
       finally { mBtn.disabled = false; }
     });

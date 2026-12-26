@@ -136,6 +136,7 @@ def load_articles() -> list[Article]:
 
 ARTICLES = load_articles()
 ARTICLE_URLS = {a.url for a in ARTICLES}  # 기사 바로 밑 토론(댓글·답글)이 붙는 페이지
+ARTICLE_BY_URL = {a.url: a for a in ARTICLES}
 EDITIONS = json.loads((CONTENT / 'editions.json').read_text(encoding='utf-8'))
 SPECIALS = json.loads((CONTENT / 'specials.json').read_text(encoding='utf-8'))
 FEATURED = json.loads((CONTENT / 'featured.json').read_text(encoding='utf-8'))
@@ -1494,6 +1495,71 @@ def mint_sections(path: str) -> str:
     return '<div class="mint-only mint-intro" hidden>' + ''.join(parts) + '</div>' if parts else ''
 
 
+def ga_measurement_id() -> str:
+    return str((SITE.get('analytics') or {}).get('measurement_id') or '').strip()
+
+
+def ga_page_meta(path: str, lang: str) -> dict:
+    """페이지마다 GA4에 붙일 언어·섹션·리그. /en/ 만 page_lang=en 이고 나머지는 ko."""
+    page_lang = 'en' if lang == 'en' or path == '/en/' or path.startswith('/en/') else 'ko'
+    art = ARTICLE_BY_URL.get(path)
+    league = ''
+    if art:
+        section = {'news': 'news', 'analysis': 'analysis', 'magazine': 'magazine'}.get(art.kind, 'other')
+        content_type = 'article'
+        league = str(art.league or '').strip().lower()
+    elif path in ('/', '/en/'):
+        section, content_type = 'home', 'home'
+    elif path.startswith('/nba/'):
+        section, content_type, league = 'nba', 'hub', 'nba'
+    elif path.startswith('/mlb/') or path.startswith('/special/'):
+        section, content_type, league = 'mlb', 'hub', 'mlb'
+    elif path.startswith('/news/'):
+        section = 'news'
+        content_type = 'list' if path in ('/news/', '/news/morning/') else 'article'
+    elif path.startswith('/analysis/'):
+        section = 'analysis'
+        m = re.match(r'^/analysis/([a-z0-9_]+)/', path)
+        league = m.group(1) if m else ''
+        content_type = 'list' if path == '/analysis/' or (m and path == f'/analysis/{m.group(1)}/') or path in ('/analysis/review/', '/analysis/reading-paths/') else 'page'
+    elif path.startswith('/community/') or path.startswith('/weekly/'):
+        section, content_type = 'community', 'list' if path in ('/community/', '/weekly/') else 'page'
+    elif path.startswith('/games/'):
+        section, content_type = 'games', 'list'
+    elif path.startswith('/magazine/'):
+        section, content_type = 'magazine', 'list' if path == '/magazine/' else 'article'
+    elif path.startswith('/feed/'):
+        section, content_type = 'feed', 'list'
+    elif path.startswith('/search/'):
+        section, content_type = 'search', 'page'
+    elif path in ('/about/', '/contact/', '/privacy/', '/ads-cookies/', '/terms/', '/rules/', '/legal/', '/sitemap/', '/links/'):
+        section, content_type = 'info', 'page'
+    else:
+        section, content_type = 'other', 'page'
+    meta = {'page_lang': page_lang, 'content_section': section, 'content_type': content_type}
+    if league:
+        meta['league'] = league
+    return meta
+
+
+def ga_head(path: str, lang: str) -> str:
+    mid = ga_measurement_id()
+    if not re.fullmatch(r'G-[A-Z0-9]+', mid):
+        return ''
+    meta = ga_page_meta(path, lang)
+    return (
+        '<!-- Google tag (gtag.js) -->\n'
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(mid)}"></script>\n'
+        '<script>\n'
+        'window.dataLayer=window.dataLayer||[];\n'
+        'function gtag(){dataLayer.push(arguments);}\n'
+        "gtag('js',new Date());\n"
+        f"gtag('set',{json.dumps(meta, ensure_ascii=False)});\n"
+        f"gtag('config',{json.dumps(mid)},{json.dumps(meta, ensure_ascii=False)});\n"
+        '</script>\n'
+    )
+
+
 def layout(title: str, body: str, *, path: str, description: str = '', image: str = '', ld: list | None = None,
            noindex: bool = False, active: str = '', og_type: str = 'website', lang: str = 'ko',
            clip_meta: bool = True) -> str:
@@ -1510,7 +1576,12 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
         '<meta property="og:image:height" content="630">\n'
         if social_card else ''
     )
-    cfg = {'root': '/', 'supabase': SITE['supabase']}
+    html_lang = 'en' if lang == 'en' else 'ko'
+    ga_meta = ga_page_meta(path, html_lang)
+    cfg = {'root': '/', 'supabase': SITE['supabase'], 'ga': ga_meta}
+    ga_tag = ga_head(path, html_lang)
+    ga_js = (f'<script src="/assets/js/analytics.js?v={av("/assets/js/analytics.js")}" defer></script>'
+             if ga_measurement_id() else '')
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     robots = 'noindex,follow' if noindex else 'index,follow,max-image-preview:large'
     on_board = path == '/community/'
@@ -1528,7 +1599,6 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
     # Google Search Console 소유 확인. 홈(/)에만 넣고 다른 페이지는 그대로 둔다.
     google_verify = ('<meta name="google-site-verification" content="Iv2aeIsCOG_jo94agA6EJj4sx_E8UvK_UjfvsneGkYQ" />\n'
                      if path == '/' else '')
-    html_lang = 'en' if lang == 'en' else 'ko'
     og_locale = 'en_US' if lang == 'en' else 'ko_KR'
     hreflang = ''
     if path in ('/', '/en/'):
@@ -1540,7 +1610,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
     return f'''<!doctype html>
 <html lang="{html_lang}">
 <head>
-<meta charset="utf-8">
+{ga_tag}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 {naver_verify}{google_verify}<meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1590,7 +1660,7 @@ def layout(title: str, body: str, *, path: str, description: str = '', image: st
 {body}
 </main>
 {footer()}
-<script src="/assets/js/site.js?v={av("/assets/js/site.js")}" defer></script>
+{ga_js}<script src="/assets/js/site.js?v={av("/assets/js/site.js")}" defer></script>
 {thread_js}{news_comments_js}{vote_js}
 <script defer src="/src/mint.js?v={av('/src/mint.js')}"></script>
 </body>
@@ -2869,6 +2939,9 @@ def build_static():
     cookies = '''<div class="wrap sec" style="padding-top:36px;max-width:960px;margin-left:0"><div class="prose">
 <h2>광고 게재</h2>
 <p>SFANDOM은 현재 Google AdSense 심사 중이며 광고를 게재하지 않습니다. 광고 배치 및 송출 기능은 비활성화되어 있습니다. 승인 이후 광고를 운영할 경우 별도로 안내합니다.</p>
+<h2>사이트 이용 통계(Google Analytics)</h2>
+<p>SFANDOM은 Google Analytics 4로 방문 페이지, 유입 경로, 기기·브라우저, 대략적 지역, 사이트 안 주요 이용 기록을 통계로 확인합니다. 한국어 페이지와 영어 안내 페이지(/en/)에 같은 측정 ID가 들어가며, 페이지 언어(page_lang)도 함께 기록됩니다. 게시글 본문, 닉네임, 이메일은 보내지 않습니다.</p>
+<p>이 과정에서 Google이 쿠키(_ga 등)를 설정할 수 있습니다. 이용자는 브라우저에서 쿠키를 차단하거나, <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics 차단 브라우저 부가기능</a>으로 수집을 거부할 수 있습니다. Google의 개인정보 처리 방식은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>에서 확인할 수 있습니다.</p>
 <h2>Google과 제3자 쿠키</h2>
 <p>Google을 포함한 제3자 광고 파트너는 쿠키(Google의 DART 쿠키 등)를 사용하여 이용자가 SFANDOM 및 인터넷상의 다른 사이트를 방문한 기록을 바탕으로 맞춤형 광고를 게재할 수 있습니다.</p>
 <ul><li><a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고를 끌 수 있습니다.</li>
@@ -2878,8 +2951,8 @@ def build_static():
 <p>SFANDOM은 연속 게시 방지를 위해 브라우저 저장공간(localStorage)에 최소한의 값만 저장합니다. 이 값은 광고 타기팅이나 이용자 프로파일링에 쓰지 않으며, 브라우저 설정에서 사이트 데이터를 삭제하면 초기화됩니다.</p>
 <p>자세한 내용은 <a href="/privacy/">개인정보처리방침</a>을 참고해 주세요.</p>
 </div></div>'''
-    write('/ads-cookies/', layout('광고·쿠키 고지', page_head('ADS &amp; COOKIES<span class="accent">.</span> <span class="kr">광고·쿠키 고지</span>', 'SFANDOM에 게재되는 광고와 쿠키 사용에 대한 안내입니다.', [('광고·쿠키 고지', '')]) + cookies,
-          path='/ads-cookies/', description='SFANDOM 광고(Google AdSense) 및 쿠키 사용 안내'))
+    write('/ads-cookies/', layout('광고·쿠키 고지', page_head('ADS &amp; COOKIES<span class="accent">.</span> <span class="kr">광고·쿠키 고지</span>', 'SFANDOM에 게재되는 광고, Google Analytics, 쿠키 사용에 대한 안내입니다.', [('광고·쿠키 고지', '')]) + cookies,
+          path='/ads-cookies/', description='SFANDOM 광고(Google AdSense), Google Analytics 및 쿠키 사용 안내'))
 
     search = (page_head('SEARCH<span class="accent">.</span> <span class="kr">검색</span>', '', [('검색', '')])
               + '<div class="wrap sec" style="padding-top:28px"><form action="/search/" role="search" style="display:flex;gap:10px;max-width:720px"><label class="sr-only" for="searchPageInput">검색어</label><input id="searchPageInput" name="q" type="search" style="flex:1;height:52px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);padding:0 22px"><button class="pill" type="submit" style="height:52px">검색</button></form>'

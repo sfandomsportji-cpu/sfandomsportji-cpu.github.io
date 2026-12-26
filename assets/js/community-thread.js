@@ -137,6 +137,7 @@ const myNick = typed => {
         try {
           await send({ action:"comment", post_id:id, parent_id:target || null,
             nickname:myNick(nick.value), body:text });
+          try { window.sfGaEvent && window.sfGaEvent("community_comment", { comment_type: target ? "reply" : "comment" }); } catch (_) {}
           say("댓글이 저장되었습니다. 목록을 확인하고 있어요.");
           loaded=false;
           const visible = await load(1);

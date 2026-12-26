@@ -39,6 +39,9 @@
   "ads": {
     "client": "ca-pub-7606551466588787"
   },
+  "analytics": {
+    "measurement_id": "G-24Y4SDBY48"
+  },
   "supabase": {
     "url": "https://yyjjgxzbqvlpatccbpxm.supabase.co",
     "key": "sb_publishable_ABoOVvaUzGuVPBryIpY02w_tTcdt-Q4"

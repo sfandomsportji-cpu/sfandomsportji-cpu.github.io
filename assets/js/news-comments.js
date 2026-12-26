@@ -98,6 +98,7 @@ const myNick = typed => {
           await post("community-interact", { action: "comment", post_id: id, parent_id: null, nickname, body: text });
         }
         say("댓글이 저장되었습니다.");
+        try { window.sfGaEvent && window.sfGaEvent("article_comment", { article_kind: kind }); } catch (_) {}
         const id = await findAnchor();
         if (id) showThread(id);
         else say("댓글은 저장되었습니다. 목록 조회가 지연되고 있습니다. 새로고침으로 확인해 주세요.");
