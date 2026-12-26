@@ -60,6 +60,7 @@
             body: JSON.stringify({ game_id: id, side, voter }) });
         } catch (err) { /* 이미 투표했거나 일시 오류: 집계만 보여 준다 */ }
         store.set(key, side);
+        try { window.sfGaEvent && window.sfGaEvent("game_vote", { vote_side: side, game_id: id }); } catch (_) {}
         try { paint(box, await counts(id), side); } catch (err) { box.hidden = true; }
       }));
     } catch (e) { box.hidden = true; }

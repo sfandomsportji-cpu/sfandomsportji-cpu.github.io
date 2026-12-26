@@ -22,7 +22,7 @@
   names.forEach(n => {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.team = n; b.textContent = n;
-    b.addEventListener("click", () => { const next = get() === n ? "" : n; put(next); apply(next); });
+    b.addEventListener("click", () => { const next = get() === n ? "" : n; put(next); apply(next); try { window.sfGaEvent && window.sfGaEvent("my_team_select", { team_name: next || "none" }); } catch (_) {} });
     chips.append(b);
   });
   bar.hidden = false;
