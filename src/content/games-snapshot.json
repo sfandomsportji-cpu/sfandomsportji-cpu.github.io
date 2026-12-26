@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-27T05:22+09:00",
+  "updated_at": "2026-12-27T07:46+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-27T05:22+09:00",
+      "checked_at": "2026-12-27T07:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-27T05:22+09:00",
+      "checked_at": "2026-12-27T07:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -92,10 +92,10 @@
           "away_name": "Portland Trail Blazers",
           "venue_name": "Capital One Arena",
           "home_name": "Washington Wizards",
-          "status": "live",
-          "away_score": 105,
-          "home_score": 116,
-          "source_url": "https://www.espn.com/nba/game?gameId=401910187"
+          "status": "final",
+          "away_score": 113,
+          "home_score": 123,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910187/trail-blazers-wizards"
         },
         {
           "id": "NBA-401910188",
@@ -106,10 +106,10 @@
           "away_name": "Charlotte Hornets",
           "venue_name": "State Farm Arena",
           "home_name": "Atlanta Hawks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910188/hornets-hawks"
+          "status": "live",
+          "away_score": 108,
+          "home_score": 107,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910188"
         },
         {
           "id": "NBA-401910189",
@@ -120,10 +120,10 @@
           "away_name": "Indiana Pacers",
           "venue_name": "Delta Center",
           "home_name": "Utah Jazz",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910189/pacers-jazz"
+          "status": "live",
+          "away_score": 38,
+          "home_score": 22,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910189"
         },
         {
           "id": "NBA-401910190",
@@ -422,7 +422,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-27T05:22+09:00",
+      "checked_at": "2026-12-27T07:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -477,10 +477,10 @@
           "away_name": "Cincinnati Bengals",
           "venue_name": "Lucas Oil Stadium",
           "home_name": "Indianapolis Colts",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873145/bengals-colts"
+          "status": "live",
+          "away_score": 20,
+          "home_score": 13,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873145"
         },
         {
           "id": "NFL-401873147",
@@ -639,7 +639,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-27T05:22+09:00",
+      "checked_at": "2026-12-27T07:46+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
