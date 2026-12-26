@@ -848,7 +848,7 @@ dash.calc('today', {
         hit = take((s) => names.includes(s)); need = names.length; have = hit.filter((x) => x[1] === 'done').length;
       } else if (/썸네일/.test(text)) {
         hit = take((s) => s.includes('썸네일')); have = hit.filter((x) => x[1] === 'done').length;
-      } else if (/^시작|준비$/.test(text)) {
+      } else if (/^시작/.test(text)) {
         // 시작했는지는 그날 남긴 첫 기록으로 안다.
         hit = list.length ? [list[0]] : []; have = hit.length;
       } else {
@@ -856,7 +856,7 @@ dash.calc('today', {
       }
       const last = hit.reduce((a, t) => Math.max(a, t[2]), 0);
       const state = have >= need ? 'done' : hit.some((t) => t[1] === 'failed') ? 'failed'
-        : due !== null && now >= due + 10 ? 'late' : hit.some((t) => ['started', 'done'].includes(t[1])) ? 'working' : due === null ? 'wait' : 'plan';
+        : hit.some((t) => t[1] === 'started') ? 'working' : due !== null && now >= due + 10 ? 'late' : hit.some((t) => ['started', 'done'].includes(t[1])) ? 'working' : due === null ? 'wait' : 'plan';
       const tag = { done: '완료', failed: '실패', late: '늦음', working: '진행 중', wait: '대기', plan: '예정' }[state];
       out.push({ key: `p${n}`, id, name: NAME[id], at, sort: due === null ? 5000 + n : due, text, state, tag, more: state === 'done' ? hm(last) : have ? extra : '', planned: true });
     });
