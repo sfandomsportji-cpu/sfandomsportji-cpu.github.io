@@ -20,7 +20,7 @@ COLORS = {  # 어두운 배경에서 잘 보이게 맞춘 팀 색 (같은 경기
     "베티스": "#35B36B", "코모": "#4C8DFF", "슬로반": "#55B7F0", "샤흐타르": "#F28C28", "아스널": "#F0455A", "레알 마드리드": WHITE,
     "도르트문트": "#F2D24E", "인테르": "#4A7BE0", "LASK": WHITE, "페네르바체": "#F2C94E", "리버풀": "#E8384F", "포르투": "#4C8DFF",
     "PSV": "#F0455A", "AT마드리드": "#5B8DEF", "랑스": "#F25C54", "보되/글림트": "#F2D24E", "슈투트가르트": WHITE, "릴": "#F0455A",
-    "바르셀로나": "#D4457A", "맨시티": "#4A9BD9",
+    "바르셀로나": "#D4457A", "맨시티": "#4A9BD9", "첼시": "#4C7DFF", "코번트리": "#7CC8F2",
 }
 LOGOS = json.loads((ROOT / "src/content/soccer_logos.json").read_text(encoding="utf-8"))
 UEFA_DIRS = ("conference-league/", "champions-league/", "europa-league/", "euro/", "네이션스리그/", "친선경기/")

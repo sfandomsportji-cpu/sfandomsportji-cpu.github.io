@@ -47,6 +47,7 @@ TEAM_COLORS = {
     # KBL·V리그 (2026-12-26)
     "DB": "#3FBF7F", "정관장": "#F0545F", "KT": "#F0545F", "KCC": "#5AA2FF",
     "현대캐피탈": "#5AA2FF", "한국전력": "#F0743C", "한국도로공사": "#3FBF7F", "IBK기업은행": "#5AA2FF",
+    "SK": "#F0545F", "모비스": "#3FBF7F", "삼성": "#5AA2FF", "가스공사": "#F2C94E", "KB스타즈": "#F2C14E", "신한은행": "#5AA2FF",
     # NBA (글 머리말의 영문 팀 이름)
     "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
     "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
@@ -58,7 +59,7 @@ TEAM_COLORS = {
     "Brooklyn Nets": WHITE, "Golden State Warriors": "#F2C14E", "New Orleans Pelicans": "#F0545F",
     "Boston Celtics": "#3FBF7F", "Atlanta Hawks": "#F0455A", "San Antonio Spurs": "#C9D1D9",
 }
-NBA = False  # build_one 이 농구(NBA·KBL) 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
+NBA = False  # build_one 이 농구(NBA·KBL·WKBL) 글에서 켠다(무승부 없음, 평균 득점·실점, 승 누적)
 MIXED = False  # 머리말 mixed: true면 켠다
 VOLLEY = False  # 배구 글(KOVO_M·KOVO_W)이면 켠다(점수 = 세트, 승점 대신 승리 수)
 DEFAULT_AWAY, DEFAULT_HOME = WHITE, "#4C8DFF"
@@ -189,7 +190,7 @@ def build_one(path, out):
     global NBA, MIXED, VOLLEY
     meta, forms, text = read_article(path)
     MIXED = bool(meta.get("mixed"))
-    NBA = meta.get("league") in ("NBA", "KBL")  # 농구는 평균 득점·실점으로 그린다
+    NBA = meta.get("league") in ("NBA", "KBL", "WKBL")  # 농구는 평균 득점·실점으로 그린다
     VOLLEY = meta.get("league") in ("KOVO_M", "KOVO_W")
     away, home = meta["away"], meta["home"]
     am, hm = forms["l"][1], forms["r"][1]
