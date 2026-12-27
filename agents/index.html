@@ -66,6 +66,7 @@ button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer}
 .it{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 7px;align-items:start;font-size:14px;line-height:1.28;flex:none}
 .k{font:600 16px/18px var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:600}
+.tile#t-luca .its{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .its.tight .tx{-webkit-line-clamp:1;word-break:break-all}
 .it .k{text-align:center}
 .it[data-s=working] .tx,.it[data-s=failed] .tx{font-weight:800}
@@ -164,7 +165,9 @@ function withDrive(rows, drive) {
   if (!drive) return rows;
   const nowSec = Date.now() / 1000, today = kstParts(nowSec).day;
   return rows.map((row) => {
-    const r = { ...row, today_list: (row.today_list || []).map((t) => [...t]) }, mine = drive.recs.filter((x) => x[0] === r.id);
+    const r = { ...row, today_list: (row.today_list || []).map((t) => [...t]) };
+    // 루카의 업무 기록은 Supabase가 원본이다. 드라이브의 현황 보고는 아래에서 별도로 합친다.
+    const mine = r.id === 'luca' ? [] : drive.recs.filter((x) => x[0] === r.id);
     const mins = r.today_mins ? r.today_mins.split(',') : [];
     mine.forEach(([, task, status, at, by]) => {
       const p = kstParts(at), same = r.today_list.find((t) => flatName(t[0]) === flatName(task));
@@ -199,7 +202,7 @@ function withDrive(rows, drive) {
       if (!r.open_epoch || x.at > r.open_epoch) { r.open_work = x.task; r.open_epoch = x.at; }
     });
     if (!r.open_epoch) r.open_count = 0;
-    r.state = r.open_epoch && r.open_epoch > nowSec - 7200 ? 'working' : r.last_status === 'failed' ? 'stopped' : r.open_epoch ? 'check' : r.records ? 'idle' : 'none';
+    if (r.id !== 'luca') r.state = r.open_epoch && r.open_epoch > nowSec - 7200 ? 'working' : r.last_status === 'failed' ? 'stopped' : r.open_epoch ? 'check' : r.records ? 'idle' : 'none';
     const rep = drive.reports[r.id];
     if (rep) {
       const p = kstParts(rep.at);
@@ -382,7 +385,8 @@ function jobs(id, plan, row, now, seenTo) {
     const state = have >= need ? 'done' : has('failed') ? 'failed' : has('started') ? 'working' : has('waiting') ? 'hold'
       : due !== null && seenTo >= due + 10 ? 'late' : have ? 'working' : due === null ? 'wait' : 'plan';
     const by = (hit.find((t) => t[1] === 'done' && t[3]) || [])[3];
-    out.push({ planned: true, state, text: short || brief(text), full: text, at: due === null ? '' : at, sort: due === null ? 5000 : due, part: state === 'done' ? '' : part, done: state === 'done' ? hm(hit.reduce((a, t) => Math.max(a, t[2]), 0)) : '', by });
+    const recordText = id === 'luca' && hit.length === 1 ? hit[0][0] : '';
+    out.push({ planned: true, state, recordText, text: short || brief(text), full: recordText && recordText !== text ? `${text} · 실제 기록: ${recordText}` : text, at: due === null ? '' : at, sort: due === null ? 5000 : due, part: state === 'done' ? '' : part, done: state === 'done' ? hm(hit.reduce((a, t) => Math.max(a, t[2]), 0)) : '', by });
   });
   list.forEach(([task, status, min, by]) => {
     // 보고 문서와 연결 시험은 맡은 일로 세지 않는다.
@@ -425,14 +429,16 @@ const box = (state) => { const b = el('span', 'bx'); b.dataset.s = state; b.setA
 const line = (i) => {
   const e = el('span', 'it');
   e.dataset.s = i.state;
-  e.append(box(i.state), el('span', 'tx', i.text + (i.part ? ` ${i.part}` : '')), el('span', 'dn', i.done || i.at));
+  e.append(box(i.state), el('span', 'tx', (i.recordText || i.text) + (i.part ? ` ${i.part}` : '')), el('span', 'dn', i.done || i.at));
   return e;
 };
 // 칸이 좁으면 글을 한 줄로 줄이고, 그래도 넘치면 끝낸 일부터 한 줄로 묶는다. 전체는 칸을 누르면 보인다.
-function fit(area, items) {
+function fit(area, items, keepAll = false) {
   const over = () => area.scrollHeight > area.clientHeight + 1;
   area.classList.remove('tight');
   area.replaceChildren(...items.map(line));
+  // 루카는 계획 외 업무도 직접 기록하므로 접지 않고 스크롤로 모두 보여 준다.
+  if (keepAll) return;
   if (!over()) return;
   area.classList.add('tight');
   for (let n = items.length - 1; n > 0 && over(); n -= 1) {
@@ -499,7 +505,7 @@ function render(force) {
     tile.querySelector('.st').textContent = t.label;
     tile.querySelector('.ct').textContent = t.items.length ? `${t.done}/${t.items.length}` : '';
   });
-  all.forEach((t) => fit($(`t-${t.id}`).querySelector('.its'), t.items));
+  all.forEach((t) => fit($(`t-${t.id}`).querySelector('.its'), t.items, t.id === 'luca'));
   if (openId) detail(all.find((t) => t.id === openId));
 }
 TEAM.forEach(([id]) => $(`t-${id}`).addEventListener('click', () => {
