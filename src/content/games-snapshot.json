@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-28T01:08+09:00",
+  "updated_at": "2026-12-28T05:39+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-28T01:08+09:00",
+      "checked_at": "2026-12-28T05:39+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-28T01:08+09:00",
+      "checked_at": "2026-12-28T05:39+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -478,7 +478,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-28T01:08+09:00",
+      "checked_at": "2026-12-28T05:39+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -519,10 +519,10 @@
           "away_name": "Carolina Panthers",
           "venue_name": "Acrisure Stadium",
           "home_name": "Pittsburgh Steelers",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873144/panthers-steelers"
+          "status": "live",
+          "away_score": 10,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873144"
         },
         {
           "id": "NFL-401873146",
@@ -533,10 +533,10 @@
           "away_name": "Tampa Bay Buccaneers",
           "venue_name": "Mercedes-Benz Stadium",
           "home_name": "Atlanta Falcons",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873146/buccaneers-falcons"
+          "status": "live",
+          "away_score": 23,
+          "home_score": 9,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873146"
         },
         {
           "id": "NFL-401873148",
@@ -547,10 +547,10 @@
           "away_name": "Arizona Cardinals",
           "venue_name": "Caesars Superdome",
           "home_name": "New Orleans Saints",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873148/cardinals-saints"
+          "status": "live",
+          "away_score": 16,
+          "home_score": 37,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873148"
         },
         {
           "id": "NFL-401873149",
@@ -561,10 +561,10 @@
           "away_name": "Cleveland Browns",
           "venue_name": "M&T Bank Stadium",
           "home_name": "Baltimore Ravens",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873149/browns-ravens"
+          "status": "live",
+          "away_score": 6,
+          "home_score": 20,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873149"
         },
         {
           "id": "NFL-401873150",
@@ -575,10 +575,10 @@
           "away_name": "Los Angeles Chargers",
           "venue_name": "Hard Rock Stadium",
           "home_name": "Miami Dolphins",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873150/chargers-dolphins"
+          "status": "live",
+          "away_score": 19,
+          "home_score": 13,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873150"
         },
         {
           "id": "NFL-401873151",
@@ -589,10 +589,10 @@
           "away_name": "New England Patriots",
           "venue_name": "MetLife Stadium",
           "home_name": "New York Jets",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873151/patriots-jets"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 31,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873151"
         },
         {
           "id": "NFL-401873152",
@@ -653,7 +653,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-28T01:08+09:00",
+      "checked_at": "2026-12-28T05:39+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -820,10 +820,10 @@
           "away_name": "Philadelphia Flyers",
           "venue_name": "United Center",
           "home_name": "Chicago Blackhawks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893005/flyers-blackhawks"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893005"
         },
         {
           "id": "NHL-401893007",
