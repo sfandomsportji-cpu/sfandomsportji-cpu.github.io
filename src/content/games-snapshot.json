@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-29T05:43+09:00",
+  "updated_at": "2026-12-29T07:07+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-29T05:43+09:00",
+      "checked_at": "2026-12-29T07:07+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-29T05:43+09:00",
+      "checked_at": "2026-12-29T07:07+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -450,7 +450,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-29T05:43+09:00",
+      "checked_at": "2026-12-29T07:07+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -597,7 +597,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-29T05:43+09:00",
+      "checked_at": "2026-12-29T07:07+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -708,10 +708,10 @@
           "away_name": "Vegas Golden Knights",
           "venue_name": "Grand Casino Arena",
           "home_name": "Minnesota Wild",
-          "status": "live",
-          "away_score": 1,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893012"
+          "status": "final",
+          "away_score": 3,
+          "home_score": 4,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893012/golden-knights-wild"
         },
         {
           "id": "NHL-401893013",
