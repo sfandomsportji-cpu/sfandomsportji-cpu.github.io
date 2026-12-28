@@ -2423,7 +2423,7 @@ def build_article(a: Article):
   </header>
   <div class="article-grid{' pb-readable' if a.kind == 'analysis' and str(a.date) >= READABLE_SINCE else ''}">
     <article>
-      {matchup_strip(a) if not getattr(a, 'headline_logos', None) and (a.kind == 'analysis' or (a.kind in ('news', 'magazine') and a.league == 'SOCCER' and getattr(a, 'away', '') and getattr(a, 'home', '') and not a.image)) else ''}
+      {matchup_strip(a) if not getattr(a, 'headline_logos', None) and (a.kind == 'analysis' or ((a.kind in ('news', 'magazine') and a.league == 'SOCCER' or a.kind == 'news' and a.league == 'NBA') and getattr(a, 'away', '') and getattr(a, 'home', '') and not a.image)) else ''}
       {fig}
       <div class="prose">{render_body(a)}</div>
       {verdict_html}

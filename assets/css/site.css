@@ -2057,3 +2057,9 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
 
 /* 2026-12-29 일정 예비 카드: 앞 경기가 시작되면 site.js가 꺼내 쓴다 */
 [data-kst][hidden],[data-kst-day][hidden]{display:none!important}
+
+/* 2026-12-29 사진 없는 뉴스의 로고 띠: 휴대폰 밝은 화면에서도 팀 이름이 보이게 */
+@media(max-width:760px){
+  .mc-stage.in-article{background:#e3f7ee}
+  .mc-stage.in-article .mc-team,.mc-stage.in-article .mc-team *{color:#06382b}
+}
