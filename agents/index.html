@@ -405,10 +405,10 @@ function board() {
   const rec = dash.data('records'), plan = dash.data('plan');
   if (rec.status !== 'ok' || plan.status !== 'ok') return null;
   const d = new Date(Date.now() + 32400000), now = d.getUTCHours() * 60 + d.getUTCMinutes();
-  // 드라이브를 읽은 시각까지만 늦었다고 판단한다. 루카는 표에 바로 쓰므로 지금 시각으로 본다.
+  // 팀원 기록은 1~2분 안에 들어오므로 지금 시각으로 늦음을 판단한다. 클루의 확인본과 공개는 매시간 옮기므로 드라이브를 읽은 시각까지만 본다.
   const { at } = dash.driveState(), read = at ? kstParts(at) : null, driveTo = read && read.day === d.toISOString().slice(0, 10) ? read.min : -1;
   return TEAM.map(([id, name]) => {
-    const row = rec.data.find((r) => r.id === id) || { today_list: [] }, items = jobs(id, plan.data.items, row, now, id === 'luca' ? now : driveTo);
+    const row = rec.data.find((r) => r.id === id) || { today_list: [] }, items = jobs(id, plan.data.items, row, now, id === 'clue' ? driveTo : now);
     const rep = row.report, said = rep && rep.leads && rep.blocked ? rep.blocked : '';
     const has = (s) => items.some((i) => i.state === s);
     const state = row.last_status === 'failed' || said ? 'blocked' : has('working') ? 'working' : has('late') ? 'late'
@@ -535,12 +535,12 @@ function foot() {
   const age = okAt ? Math.floor((Date.now() - okAt) / 1000) : 0;
   const p = at ? kstParts(at) : null;
   const day = p && p.day !== kstParts(Date.now() / 1000).day ? `${Number(p.day.slice(5, 7))}월 ${Number(p.day.slice(8))}일 ` : '';
-  const drive = bad ? '드라이브 기록을 읽지 못했어요' : p ? `드라이브 기록 ${day}${p.text.slice(11)} 기준` : '드라이브 기록 읽는 중';
+  const drive = bad ? '드라이브 기록을 읽지 못했어요' : p ? `보고와 일정은 ${day}${p.text.slice(11)} 기준` : '드라이브 기록 읽는 중';
   let text = `실시간 · ${drive}`, warn = bad;
   if (d.status === 'denied') { text = '주소의 열쇠가 맞지 않아요. 받은 링크를 그대로 열어 주세요'; warn = true; }
   else if (d.status === 'error') { text = '기록을 읽지 못했어요. 자동으로 다시 읽어요'; warn = true; }
   else if (d.status !== 'ok') { text = '읽는 중이에요'; warn = false; }
-  else if (p && !bad && now3h(at)) { text = `${drive}. 새로 옮긴 기록이 없어요`; warn = true; }
+  else if (p && !bad && now3h(at)) { text = `${drive}. 새로 읽은 보고가 없어요`; warn = true; }
   if (d.status === 'ok' && age > 45) { text = `갱신이 늦어지고 있어요. ${age < 60 ? `${age}초` : `${Math.floor(age / 60)}분`} 전 기록이에요`; warn = true; }
   if (f.textContent !== text) f.textContent = text;
   f.classList.toggle('bad', warn);
