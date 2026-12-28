@@ -7,16 +7,16 @@ subtitle: "샌안토니오가 애틀랜타를 132–96으로 꺾고 5연승을 �
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
 meta: "2026.12.28 09:00 KST · SAN ANTONIO SPURS vs ATLANTA HAWKS · 경기 결과"
 league: "NBA"
-image: ""
-image_alt: ""
-credit: ""
+image: "/assets/editorial/nba-20261228-sas-harper.jpg"
+image_alt: "스퍼스 2번 유니폼을 입고 드리블하는 딜런 하퍼"
+credit: "PHOTO · 2026년 5월 서부 결승 자료사진 · Petsbikes · CC BY-SA 4.0"
 slug: "atl-sas-20261228"
 brief: "샌안토니오 132–96 대승, 5연승"
 away: "Atlanta Hawks"
 home: "San Antonio Spurs"
 kst: "12.28 09:00"
 summary: ["샌안토니오 132–96 애틀랜타 · 5연승, 28승 6패로 서부 1위", "하퍼 26점 8어시스트, 캐슬 24점, 브라이언트 21점", "애틀랜타는 슛 93개 중 32개 성공, 34.4%에 묶였어요"]
-sources: [{"label": "ESPN · 샌안토니오 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/sa"}, {"label": "ESPN · 애틀랜타 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/atl"}, {"label": "블리처리포트 · 웸반야마 부상 소식", "url": "https://bleacherreport.com/articles/25548981-victor-wembanyama-injury-latest-updates-spurs-stars-ankle-and-earliest-date-return"}]
+sources: [{"label": "ESPN · 샌안토니오 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/sa"}, {"label": "ESPN · 애틀랜타 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/atl"}, {"label": "블리처리포트 · 웸반야마 부상 소식", "url": "https://bleacherreport.com/articles/25548981-victor-wembanyama-injury-latest-updates-spurs-stars-ankle-and-earliest-date-return"}, {"label": "표지 사진 원본 · Petsbikes · CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Dylan_Harper_in_2026_Western_Conference_Finals.jpg"}]
 question: "샌안토니오에서 웸반야마 다음으로 가장 믿음직한 선수는 누구일까요?"
 ---
 
@@ -43,6 +43,16 @@ question: "샌안토니오에서 웸반야마 다음으로 가장 믿음직한 �
 :::
 
 던진 횟수는 거의 같았어요. 92개와 93개예요. 그런데 샌안토니오는 47개, 애틀랜타는 32개를 넣었죠. 3점슛만 봐도 22개 대 9개라 39점 차이가 나요. 공을 돌려서 편한 자리를 만든 팀과 그러지 못한 팀의 차이로 보여요.
+
+::: photo
+src: /assets/editorial/nba-20261228-atl-defense.jpg
+alt: 애틀랜타 20번 에지오포와 5번 다이슨 대니얼스가 워싱턴 선수의 슛을 막는 장면
+caption: 수비하는 애틀랜타의 에지오포(20번)와 다이슨 대니얼스(5번)예요. 사진은 2026년 11월 4일(현지) 워싱턴 원정 때예요.
+credit: PHOTO · All-Pro Reels
+source: https://www.flickr.com/photos/joeglo/55683525058/
+license: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+:::
 
 ## 이 선수들이 눈에 띄었어요
 

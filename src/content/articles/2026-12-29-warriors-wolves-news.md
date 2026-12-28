@@ -7,16 +7,16 @@ subtitle: "골든스테이트가 미네소타를 105–104로 이겼어요. 렌�
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
 meta: "2026.12.28 10:30 KST · GOLDEN STATE WARRIORS vs MINNESOTA TIMBERWOLVES · 경기 결과"
 league: "NBA"
-image: ""
-image_alt: ""
-credit: ""
+image: "/assets/editorial/nba-20261228-gsw-curry.jpg"
+image_alt: "미국 대표팀 4번 유니폼을 입은 스테픈 커리"
+credit: "PHOTO · 2024년 8월 올림픽 자료사진 · Clément Bardot · CC BY-SA 4.0"
 slug: "min-gsw-20261228"
 brief: "골든스테이트 105–104, 한 점 차 승리"
 away: "Minnesota Timberwolves"
 home: "Golden State Warriors"
 kst: "12.28 10:30"
 summary: ["골든스테이트 105–104 미네소타 · 16승 16패로 5할 복귀", "렌드보그 28점 11리바운드, 커리 23점 8리바운드", "미네소타는 턴오버 20개, 자유투 19개 중 12개 성공이 아쉬웠어요"]
-sources: [{"label": "ESPN · 골든스테이트 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/gs"}, {"label": "ESPN · 미네소타 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/min"}, {"label": "KFAN · 미네소타 부상 보고", "url": "https://kfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"}]
+sources: [{"label": "ESPN · 골든스테이트 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/gs"}, {"label": "ESPN · 미네소타 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/min"}, {"label": "KFAN · 미네소타 부상 보고", "url": "https://kfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"}, {"label": "표지 사진 원본 · Clément Bardot · CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Stephen_Curry,_Olympic_Games_2024.jpg"}]
 question: "20점 차를 거의 다 따라잡힌 골든스테이트, 이긴 게 더 클까요, 쫓긴 게 더 클까요?"
 ---
 
@@ -51,6 +51,16 @@ question: "20점 차를 거의 다 따라잡힌 골든스테이트, 이긴 게 �
 약셀 렌드보그가 28점 11리바운드로 가장 빛났어요. 슛 16개 중 9개, 3점슛 7개 중 4개, 자유투 6개를 모두 넣었어요. 스테픈 커리는 슛 21개 중 7개로 고전했지만 3점슛 5개를 섞어 23점 8리바운드를 만들었고요. 구이 산토스도 14점 10리바운드로 제 몫을 했어요.
 
 미네소타에서는 제이든 맥대니얼스가 22점, 루디 고베르가 17점 14리바운드였어요. 라멜로 볼은 15점 6어시스트에 턴오버 4개를 했고요. 조너선 쿠밍가는 11점을 넣었지만 오른쪽 어깨를 다쳐 17분만 뛰었어요.
+
+::: photo
+src: /assets/editorial/nba-20261228-min-edwards.jpg
+alt: 미네소타 1번 유니폼을 입고 코트를 달리는 앤서니 에드워즈
+caption: 무릎 부상으로 이날 뛰지 못한 미네소타의 앤서니 에드워즈예요. 2021년 12월 자료사진이에요.
+credit: PHOTO · All-Pro Reels
+source: https://commons.wikimedia.org/wiki/File:Anthony_Edwards_Kentavious_Caldwell-Pope_(51734745028)_(cropped).jpg
+license: CC BY-SA 2.0
+license_url: https://creativecommons.org/licenses/by-sa/2.0/
+:::
 
 ## 다음 경기는요
 

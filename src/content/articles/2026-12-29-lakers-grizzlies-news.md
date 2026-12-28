@@ -7,16 +7,17 @@ subtitle: "전반을 8점 뒤진 레이커스가 3쿼터에 36–16으로 뒤집
 kicker: "SFANDOM · NBA 2026-27 REGULAR SEASON"
 meta: "2026.12.28 11:00 KST · LOS ANGELES LAKERS vs MEMPHIS GRIZZLIES · 경기 결과"
 league: "NBA"
-image: ""
-image_alt: ""
-credit: ""
+image: "/assets/editorial/nba-20261228-lal-reaves.jpg"
+home_image: "/assets/editorial/nba-20261228-lal-reaves-home.jpg"
+image_alt: "노란 레이커스 15번 유니폼을 입은 오스틴 리브스"
+credit: "PHOTO · 2022년 3월 자료사진 · Erik Drost · CC BY 2.0"
 slug: "mem-lal-20261228"
 brief: "리브스 40점, 레이커스 110–98 승"
 away: "Memphis Grizzlies"
 home: "Los Angeles Lakers"
 kst: "12.28 11:00"
 summary: ["레이커스 110–98 멤피스 · 레이커스는 2연패를 끊고 24승 8패", "리브스 40점 9어시스트 · 슛 22개 중 14개 성공", "전반 49–57로 뒤졌지만 3쿼터를 36–16으로 가져왔어요"]
-sources: [{"label": "ESPN · 레이커스 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/lal"}, {"label": "ESPN · 멤피스 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/mem"}, {"label": "ESPN · NBA 부상 소식", "url": "https://www.espn.com/nba/injuries"}]
+sources: [{"label": "ESPN · 레이커스 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/lal"}, {"label": "ESPN · 멤피스 시즌 경기 결과", "url": "https://www.espn.com/nba/team/schedule/_/name/mem"}, {"label": "ESPN · NBA 부상 소식", "url": "https://www.espn.com/nba/injuries"}, {"label": "표지 사진 원본 · Erik Drost · CC BY 2.0 (홈 화면은 일부만 잘라 사용)", "url": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_(51959765431).jpg"}]
 question: "돈치치가 돌아올 때까지 리브스가 계속 이 역할을 해 줄 수 있을까요?"
 ---
 
@@ -45,6 +46,16 @@ question: "돈치치가 돌아올 때까지 리브스가 계속 이 역할을 �
 :::
 
 자유투는 멤피스가 더 많이 넣었어요. 차이는 바깥에서 났죠. 레이커스가 3점슛을 네 개 더 넣었으니 여기서만 12점이에요. 마침 최종 점수 차와 똑같아요.
+
+::: photo
+src: /assets/editorial/nba-20261228-mem-hendricks.jpg
+alt: 멤피스 22번 유니폼을 입고 두 팔을 들어 슛을 막는 테일러 헨드릭스
+caption: 멤피스의 테일러 헨드릭스예요. 이날 9점을 넣었어요. 사진은 2026년 11월 16일(현지) 워싱턴 원정 때예요.
+credit: PHOTO · All-Pro Reels
+source: https://www.flickr.com/photos/joeglo/55683794610/
+license: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+:::
 
 ## 이 선수들이 눈에 띄었어요
 

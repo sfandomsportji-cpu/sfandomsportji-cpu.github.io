@@ -537,14 +537,15 @@ def thumb(a: Article, cls: str = '') -> str:
             f'loading="lazy" decoding="async"{fallback_attr}></div>')
 
 
-def home_thumb(a: Article) -> str:
+def home_thumb(a: Article, pc_only: bool = False) -> str:
     """Homepage magazine cards use a display-sized WebP when one is stored beside the original cover."""
     if not a.image:
         return thumb(a)
     card = re.sub(r'\.(jpe?g|png)$', '-card.webp', a.image, flags=re.I)
     if card == a.image or not (ROOT / card.lstrip('/')).is_file():
         return thumb(a)
-    return (f'<div class="thumb"><picture><source type="image/webp" srcset="{esc(card)}">'
+    media = ' media="(min-width:761px)"' if pc_only else ''  # 매거진 목록: 휴대폰은 카드가 커서 원본을 쓴다
+    return (f'<div class="thumb"><picture><source type="image/webp"{media} srcset="{esc(card)}">'
             f'<img src="{esc(a.image)}" alt="{esc(a.image_alt)}" loading="lazy" decoding="async" '
             f'width="232" height="236"></picture></div>')
 
@@ -1401,7 +1402,7 @@ def talk_icon(size: int = 15) -> str:
 def list_item(a: Article, h: str = 'h2', home: bool = False) -> str:
     # 사진이 없는 글은 사진칸(자리표시 타일)을 아예 두지 않고, 대진이 있으면 글자로 'A VS B'만 적는다.
     if a.image:
-        media, cls, vs = (home_thumb(a) if home else thumb(a)), 'li', ''
+        media, cls, vs = home_thumb(a, pc_only=not home), 'li', ''
     else:
         media, cls = '', 'li no-thumb'
         away, home = team_pair(a)
