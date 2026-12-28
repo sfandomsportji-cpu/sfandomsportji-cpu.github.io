@@ -55,8 +55,40 @@
     });
   };
   refreshRecordedScores();
+  /* 일정 날짜 자동 갱신: 빌드가 몇 시간 늦어도 지난 경기가 '예정'으로 남지 않게, 방문한 시각(한국시간)에 맞춰 다음 경기로 바꿉니다. */
+  const kstDate = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
+  const refreshSchedules = () => {
+    const now = Date.now(), grace = 20 * 60 * 1000;
+    const startOf = el => Date.parse(el.dataset.kst || '');
+    $$('[data-kst-rail]').forEach(box => {
+      const cards = $$('[data-kst]', box);
+      const ahead = cards.filter(c => startOf(c) + grace > now);
+      if (!ahead.length) return;  // 다음 일정이 없으면 빈칸 대신 그대로 둡니다
+      const size = Number(box.dataset.kstRail) || 5;
+      cards.forEach(c => { c.hidden = ahead.indexOf(c) < 0 || ahead.indexOf(c) >= size; });
+    });
+    $$('[data-kst-day]').forEach(box => {
+      const cards = $$('[data-kst]', box), title = $('h2', box);
+      const pick = day => cards.filter(c => kstDate(startOf(c)) === day);
+      let show = pick(kstDate(now + 864e5)), word = 'TOMORROW';
+      if (!show.length) { show = pick(kstDate(now)).filter(c => startOf(c) + grace > now); word = 'TODAY'; }
+      box.hidden = !show.length;
+      cards.forEach(c => { c.hidden = show.indexOf(c) < 0; });
+      if (title) title.textContent = word + "'S NBA GAMES";
+    });
+    $$('.gtw-card.hot[data-kst]').forEach(c => {
+      const tag = $('.gtw-tag', c);
+      if (tag && startOf(c) < now) tag.textContent = now - startOf(c) > 4 * 3600e3 ? '지난 경기' : '경기 시작';
+    });
+    $$('[data-kst-head]').forEach(h => {
+      const next = h.dataset.kstHead.split(' ').map(s => Date.parse(s)).filter(ms => ms > now - 3600e3).sort((a, b) => a - b)[0];
+      h.textContent = next ? kstDate(next).replace(/-/g, '.') + ' 경기 분석' : '최근 경기 분석';
+    });
+  };
+  refreshSchedules();
+  setInterval(refreshSchedules, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) refreshRecordedScores();
+    if (!document.hidden) { refreshRecordedScores(); refreshSchedules(); }
   });
 
   /* ── 경기 센터: 야구·농구·축구가 한 스크롤 안에 이어지고, 탭은 해당 구간으로 이동합니다(스크립트가 꺼져 있어도 전부 보입니다) ── */

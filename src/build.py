@@ -1382,7 +1382,7 @@ def today_analysis() -> str:
     return (f'<section class="wrap sec" id="today-analysis" aria-labelledby="taTitle">'
             f'<div class="sec-head"><h2 class="sec-title" id="taTitle">'
             f'SFANDOM <span class="outline">ANALYSIS</span> '
-            f'<span class="kr">{esc(header_sub)}</span>{rate}</h2>'
+            f'<span class="kr" data-kst-head="{" ".join(start_kst(a).isoformat() for a in upcoming)}">{esc(header_sub)}</span>{rate}</h2>'
             f'<a class="more" href="{all_href}">{all_label}</a></div>'
             f'<div class="an-my" data-my hidden><b>MY TEAM</b><span data-my-chips></span></div>'
             f'{board}'
@@ -1663,14 +1663,14 @@ def mint_sections(path: str) -> str:
             action = '<a href="#cricket">크리켓 스타 보기 ↓</a>'
         parts.append(f'<div class="mint-banner {color}"><small>{title}</small><strong>{line}</strong>{action}</div>')
     if path == '/nba/':
-        games = ''.join(nba_home_story(g) for g in nba_home_games()[:5])
+        games = ''.join(nba_home_story(g) for g in nba_home_games())
         league = game_snapshot().get('leagues', {}).get('NBA', {})
         done = sorted([g for g in league.get('games', []) if g.get('status') == 'final'],
                       key=lambda g: g.get('start_kst', ''), reverse=True)[:6]
         checked = league.get('checked_at', '')
         cards = ''.join(game_card(g, checked_at=checked) for g in done)
         parts.append('<div class="mint-links"><a href="#mint-games">경기</a><a href="/analysis/nba/">분석</a><a href="#magazine">매거진</a></div>')
-        parts.append(f'<div id="mint-games"><h2>경기 일정 · KST</h2><div class="mint-rail">{games}</div></div>')
+        parts.append(f'<div id="mint-games"><h2>경기 일정 · KST</h2><div class="mint-rail" data-kst-rail="5">{games}</div></div>')
         if cards:
             parts.append(f'<h2>최근 종료 경기</h2><div class="mint-results">{cards}</div>')
     if path == '/community/':
@@ -2069,22 +2069,23 @@ def game_threads_wide() -> str:
     stamp = lambda g: g['_t'].strftime('%m.%d') + f' ({"월화수목금토일"[g["_t"].weekday()]}) ' + g['_t'].strftime('%H:%M')
     href = lambda g: f'/community/?thread={quote(g["away"] + "@" + g["home"])}'
     hot_html = ''.join(
-        f'<a class="gtw-card hot" href="{href(g)}"><em class="gtw-tag">주요경기</em><small>NBA · {esc(stamp(g))}</small>'
+        f'<a class="gtw-card hot" href="{href(g)}" data-kst="{esc(g["start_kst"])}"><em class="gtw-tag">주요경기</em><small>NBA · {esc(stamp(g))}</small>'
         f'<b class="vsline">{logos(g)}</b><span class="gt-in"><span class="gt-dot"></span>입장</span></a>' for g in hot)
-    def row(g, final):
+    def row(g, final, spare=False):
+        live = '' if final else f' data-kst="{esc(g["start_kst"])}"' + (' hidden data-spare' if spare else '')
         right = (f'<span class="gtw-score">{g["home_score"]}<i>:</i>{g["away_score"]}</span>' if final
                  else '<span class="gt-in"><span class="gt-dot"></span>입장</span>')
-        return (f'<a class="gtw-row" href="{href(g)}"><small>{esc(stamp(g))}</small><b class="vsline">{logos(g)}</b>{right}</a>')
+        return (f'<a class="gtw-row" href="{href(g)}"{live}><small>{esc(stamp(g))}</small><b class="vsline">{logos(g)}</b>{right}</a>')
     up_all = [x for x in ahead if id(x) not in hot_ids]
     n = min(6, max(3, min(len(up_all), len(done))))  # 예정·이전을 같은 줄 수로 맞춰 반반
-    up = ''.join(row(g, False) for g in up_all[:n])
+    up = ''.join(row(g, False, i >= n) for i, g in enumerate(up_all[:n + 6]))
     prev = ''.join(row(g, True) for g in done[:n])
     empty = lambda t: f'<p class="gtw-empty">{t}</p>'
     return (f'<div class="gtw-wrap"><div class="box gtw"><div class="gtw-head"><span class="box-title">GAME THREADS · 경기 스레드</span>'
             f'</div>'
             f'<h3 class="gtw-hothead"><em>HOT {len(hot)}</em> 오늘의 핫 경기</h3>'
             f'<div class="gtw-hot">{hot_html}</div>'
-            f'<div class="gtw-cols"><div><h4>예정 경기</h4>{up or empty("예정된 경기가 아직 없어요.")}</div>'
+            f'<div class="gtw-cols"><div data-kst-rail="{n}"><h4>예정 경기</h4>{up or empty("예정된 경기가 아직 없어요.")}</div>'
             f'<div><h4>이전 경기</h4>{prev or empty("끝난 경기가 아직 없어요.")}</div></div></div></div>')
 
 
@@ -2177,7 +2178,7 @@ def build_home():
                    else ('LIVE SCHEDULE' if season_started else nba_dday()))
     home_cta = '프리시즌 일정' if home_preseason else ('정규시즌 일정·결과' if season_started else '개막 주간 일정')
     home_aria = 'NBA 프리시즌' if home_preseason else ('NBA 정규시즌' if season_started else 'NBA 개막 주간')
-    tip = ''.join(nba_home_story(g) for g in home_games[:5])
+    tip = ''.join(nba_home_story(g) for g in (home_games if any(g.get('spare') for g in home_games) else home_games[:5]))
     # 지난 경기 프리뷰는 홈 뉴스에서 내리고, 기사·분석 목록에는 보존한다.
     # 신규 뉴스가 발행되면 날짜순으로 우선 노출한다.
     home_pins = []
@@ -2235,7 +2236,7 @@ def build_home():
     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill white" href="{esc(hero_link or '/nba/')}" style="height:54px;padding:0 28px">{hero_cta if hero_link else home_cta}</a><a class="pill ghost" href="/community/#write" style="height:54px;padding:0 28px">팬 보드에서 수다 떨기</a></div>
   </article>
   {credit}{reel_tag}
-  <aside class="top-stories" aria-label="{home_aria}"><h2>{home_heading} <span class="nba-dday">{home_status}</span></h2><div class="tip-rail">{tip}</div><a class="more top-stories-more" href="/nba/">NBA 허브 →</a></aside>
+  <aside class="top-stories" aria-label="{home_aria}"><h2>{home_heading} <span class="nba-dday">{home_status}</span></h2><div class="tip-rail" data-kst-rail="5">{tip}</div><a class="more top-stories-more" href="/nba/">NBA 허브 →</a></aside>
 </section>
 
 <section class="wrap seo-home" aria-label="SFANDOM 소개">
@@ -2690,8 +2691,8 @@ def build_hubs():
                     else 'NBA 2026-27 프리시즌 결과와 다음 일정, 개막 주간 경기 정보를 한국시간으로 정리.')
     write('/nba/', layout(nba_seo_title, nba_body, path='/nba/', description=nba_seo_desc, active='/nba/',
           ld=[breadcrumb_ld([('NBA', '/nba/')])]),
-          search=({'u': '/nba/', 't': 'NBA 정규시즌 일정·결과', 's': '정규시즌 경기 결과 · 다음 일정 · 경기 분석', 'k': 'NBA', 'd': '2026.10.11', 'x': 'NBA 2026-27 정규시즌 최신 결과와 일정'} if opening_started
-                  else {'u': '/nba/', 't': 'NBA 프리시즌 최종 점수와 다음 일정', 's': '프리시즌 종료 경기 · 다음 일정 · 정규시즌 개막', 'k': 'NBA', 'd': '2026.10.11', 'x': 'NBA 프리시즌 최신 확인 점수와 향후 일정'}))
+          search=({'u': '/nba/', 't': 'NBA 정규시즌 일정·결과', 's': '정규시즌 경기 결과 · 다음 일정 · 경기 분석', 'k': 'NBA', 'd': TODAY.replace('-', '.'), 'x': 'NBA 2026-27 정규시즌 최신 결과와 일정'} if opening_started
+                  else {'u': '/nba/', 't': 'NBA 프리시즌 최종 점수와 다음 일정', 's': '프리시즌 종료 경기 · 다음 일정 · 정규시즌 개막', 'k': 'NBA', 'd': TODAY.replace('-', '.'), 'x': 'NBA 프리시즌 최신 확인 점수와 향후 일정'}))
     # 포스트시즌 특집
     wc = ''.join(wc_result(w) for w in PS['wildcard'])
     dsf = ''.join(ds_card(d, link=False, full=True) for d in PS['division'])
@@ -2920,17 +2921,17 @@ def news_tomorrow_nba() -> str:
     day = (now + dt.timedelta(days=1)).date()
     abbr = {"NY": "NYK", "GS": "GSW", "NO": "NOP", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
     games = sorted((x for x in game_snapshot().get("leagues", {}).get("NBA", {}).get("games", [])
-                    if game_clock(x.get("start_kst", "")) and game_clock(x["start_kst"]).astimezone(now.tzinfo).date() == day
+                    if game_clock(x.get("start_kst", "")) and day - dt.timedelta(days=1) <= game_clock(x["start_kst"]).astimezone(now.tzinfo).date() <= day + dt.timedelta(days=1)
                     and x.get("status") in ("scheduled", "live")), key=lambda x: x["start_kst"])
     cards = []
     for x in games:
         when = game_clock(x["start_kst"]).astimezone(now.tzinfo)
         cards.append(nba_home_story({"away": abbr.get(x["away"], x["away"]), "home": abbr.get(x["home"], x["home"]),
                                      "day": "REGULAR SEASON", "kst": when.strftime("%m.%d") + f' ({"월화수목금토일"[when.weekday()]}) ' + when.strftime("%H:%M"),
-                                     "result": "", "tag": "", "tv": "", "source_live_snapshot": True}))
-    if not cards:
+                                     "result": "", "tag": "", "tv": "", "start": x["start_kst"], "spare": when.date() != day, "source_live_snapshot": True}))
+    if not any(game_clock(x["start_kst"]).astimezone(now.tzinfo).date() == day for x in games):
         return ''
-    return f'<section class="news-tomorrow"><h2 class="mint-title">TOMORROW\'S NBA GAMES</h2><div class="mint-rail">{"".join(cards)}</div></section>'
+    return f'<section class="news-tomorrow" data-kst-day><h2 class="mint-title">TOMORROW\'S NBA GAMES</h2><div class="mint-rail">{"".join(cards)}</div></section>'
 
 
 def nba_home_story(g: dict) -> str:
@@ -2938,7 +2939,9 @@ def nba_home_story(g: dict) -> str:
     destination = ('/games/' if g.get("source_live_snapshot") else
                    (f'/nba/#preseason-{g["away"].lower()}-{g["home"].lower()}' if g in NBA.get('preseason_games', []) else '/games/'))
     label = esc(f'{g["home"]} - {g["away"]} ' + ('최종 결과 확인' if g.get('result') else '경기 일정 확인'))
-    return (f'<a class="ts tip" href="{destination}" aria-label="{label}"><span><span class="tag">{esc(g.get("day", "PRESEASON"))} · {esc(g["kst"])}</span>'
+    start = f' data-kst="{esc(g["start"])}"' if g.get('start') and not g.get('result') else ''  # 시작 시각이 지나면 site.js가 다음 경기로 바꾼다
+    spare = ' hidden data-spare' if g.get('spare') else ''
+    return (f'<a class="ts tip" href="{destination}" aria-label="{label}"{start}{spare}><span><span class="tag">{esc(g.get("day", "PRESEASON"))} · {esc(g["kst"])}</span>'
             f'<b class="vsline">{badge(g["home"], NBA["colors"].get(g["home"], "#444"), league="nba")}<i class="match-separator">VS</i>'
             f'{badge(g["away"], NBA["colors"].get(g["away"], "#444"), league="nba")}</b>{tag}</span></a>')
 
@@ -2967,11 +2970,11 @@ def nba_home_games() -> list:
                           key=lambda x: x["start_kst"])
         recent = sorted((x for x in valid if x.get("status") == "final"),
                         key=lambda x: x["start_kst"], reverse=True)
-        selected = (upcoming[:5] + recent[:max(0, 5 - len(upcoming[:5]))]) if upcoming else recent[:5]
+        selected = (upcoming[:12] + recent[:max(0, 5 - len(upcoming[:5]))]) if upcoming else recent[:5]  # 앞 5개만 보이고 나머지는 예비(빌드가 늦어도 날짜가 멈추지 않게)
         selected.sort(key=lambda x: x["start_kst"])
         abbr = {"NY": "NYK", "GS": "GSW", "NO": "NOP", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
         cards = []
-        for x in selected:
+        for i, x in enumerate(selected):
             when = game_clock(x["start_kst"])
             finished = x["status"] == "final"
             score = (f'{x["home_score"]}–{x["away_score"]}' if finished else "")
@@ -2979,7 +2982,7 @@ def nba_home_games() -> list:
                           "day": "FINAL" if finished else ("LIVE" if x["status"] == "live" else "REGULAR SEASON"),
                           "kst": when.strftime("%m.%d") + f' ({"월화수목금토일"[when.weekday()]}) ' + when.strftime("%H:%M"),
                           "result": score, "tag": score if finished else "", "tv": "",
-                          "source_live_snapshot": True})
+                          "start": x["start_kst"], "spare": i >= 5, "source_live_snapshot": True})
         return cards or NBA["games"]
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
     def when(game):
@@ -3269,9 +3272,14 @@ def build_weekly():
         write(f'/weekly/{sn["id"]}/', layout(f'주간 팬 보드 베스트 {label}', body, path=f'/weekly/{sn["id"]}/',
                                           description=f'{label} 팬 보드 인기 글', noindex=True), index=False, lastmod=sn['end'])
     latest = snaps[0]
+    # 새 글이 기준(MIN_POSTS)보다 적은 주는 호를 내지 않는다. 그때 옛 호가 '지난주'처럼 보이지 않게 오늘 기준 날짜를 함께 적는다.
+    _, _, w_start, w_end = weekly.last_week(dt.date.fromisoformat(TODAY))
+    fresh = latest['start'] == w_start.isoformat()
+    gap = (f'지난주({w_start:%m.%d} ~ {w_end - dt.timedelta(days=1):%m.%d})에는 순위를 매길 만큼 글이 모이지 않았어요. '
+           f'아래는 가장 최근에 나온 {latest["start"][5:].replace("-", ".")} ~ {latest["end"][5:].replace("-", ".")} 호예요.')
     archive = ''.join(f'<li><a href="/weekly/{sn["id"]}/">{esc(sn["start"])} ~ {esc(sn["end"])} · 글 {sn["posts"]}편</a></li>' for sn in snaps)
     body = page_head('WEEKLY<span class="accent">.</span> <span class="kr">주간 팬 보드 베스트</span>',
-                     '매주 월요일, 지난 한 주 팬 보드 인기 글을 모읍니다.', [('주간 베스트', '')]) + issue_body(latest) + \
+                     f'{"매주 월요일, 지난 한 주 팬 보드 인기 글을 모아요." if fresh else gap}', [('주간 베스트', '')]) + issue_body(latest) + \
         f'<div class="wrap prose" style="max-width:960px;margin-left:0"><h2>지난 호</h2><ul>{archive}</ul></div>'
     write('/weekly/', layout('주간 팬 보드 베스트', body, path='/weekly/', description='지난 한 주 SFANDOM 팬 보드 인기 글', noindex=True), index=False)
 

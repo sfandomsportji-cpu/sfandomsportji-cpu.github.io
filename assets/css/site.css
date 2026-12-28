@@ -2054,3 +2054,6 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
 .fb-icon{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:84px;padding:14px 16px 10px;border-radius:18px;background:var(--green,#066b4f);color:#fff;text-decoration:none;font-size:13px;line-height:1}
 .fb-icon svg{display:block}
 .fb-icon:active{transform:scale(.97)}
+
+/* 2026-12-29 일정 예비 카드: 앞 경기가 시작되면 site.js가 꺼내 쓴다 */
+[data-kst][hidden],[data-kst-day][hidden]{display:none!important}

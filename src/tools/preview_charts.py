@@ -104,7 +104,7 @@ def draw_form(path, away, home, am, hm, ca, ch):
     ax.set_xlim(-2.6, 10.3)
     ax.set_ylim(-0.2, 2.3)
     for y, (name, ms, c) in zip([1.55, 0.45], [(away, am, ca), (home, hm, ch)]):
-        label = name if len(name) <= 14 else "\n".join(name.rsplit(" ", 1))  # 긴 이름은 두 줄(동그라미와 겹침 방지)
+        label = name if len(name) <= 12 else "\n".join(name.rsplit(" ", 1))  # 긴 이름은 두 줄(동그라미와 겹침 방지)
         ax.text(-2.5, y, label, color=c, fontsize=15, fontweight="bold", va="center")
         for i, m in enumerate(ms):
             last = i == len(ms) - 1
