@@ -48,6 +48,7 @@ TEAM_COLORS = {
     "DB": "#3FBF7F", "정관장": "#F0545F", "KT": "#F0545F", "KCC": "#5AA2FF",
     "현대캐피탈": "#5AA2FF", "한국전력": "#F0743C", "한국도로공사": "#3FBF7F", "IBK기업은행": "#5AA2FF",
     "SK": "#F0545F", "모비스": "#3FBF7F", "삼성": "#5AA2FF", "가스공사": "#F2C94E", "KB스타즈": "#F2C14E", "신한은행": "#5AA2FF",
+    "하나은행": "#3FBF9F", "삼성생명": "#5AA2FF",
     # NBA (글 머리말의 영문 팀 이름)
     "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
     "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
@@ -103,7 +104,8 @@ def draw_form(path, away, home, am, hm, ca, ch):
     ax.set_xlim(-2.6, 10.3)
     ax.set_ylim(-0.2, 2.3)
     for y, (name, ms, c) in zip([1.55, 0.45], [(away, am, ca), (home, hm, ch)]):
-        ax.text(-2.5, y, name, color=c, fontsize=15, fontweight="bold", va="center")
+        label = name if len(name) <= 14 else "\n".join(name.rsplit(" ", 1))  # 긴 이름은 두 줄(동그라미와 겹침 방지)
+        ax.text(-2.5, y, label, color=c, fontsize=15, fontweight="bold", va="center")
         for i, m in enumerate(ms):
             last = i == len(ms) - 1
             ax.scatter(i + 0.5, y, s=1250 if last else 1100, color=RC[m[3]], zorder=3, linewidths=0)
