@@ -344,6 +344,7 @@ const ID = Object.fromEntries(TEAM.map(([id, , ko]) => [ko, id]));
 // 일정과 다른 이름으로 남기는 기록: 루카는 숫자 점검을 "최종 숫자 점검"으로 기록했다.
 const SAME = { luca: { '최종숫자점검': '점검결과' } };
 const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const nth = (s) => (/첫번째/.test(s) ? 1 : /두번째/.test(s) ? 2 : /세번째/.test(s) ? 3 : 0);
 const isRest = (text) => /대기$/.test(text);
 const brief = (text) => {
   const counts = [...text.matchAll(/(토픽|프리뷰)[^0-9,]{0,4}(\d+)건/g)].map((m) => `${m[1]} ${m[2]}건`);
@@ -366,7 +367,10 @@ function jobs(id, plan, row, now, seenTo) {
     let hit = [], need = 1, have = 0, part = '';
     if (/공개$/.test(text)) {
       // 원고를 끝낸 기록과 헷갈리지 않게 "프리뷰 공개"처럼 공개했다는 기록만 센다.
-      hit = take((s) => s.includes('공개')); have = dones(hit);
+      // 엑스 글처럼 하루에 여러 번 공개하는 일은 몇 번째인지 맞춰 본다. 번호가 없는 기록은 남긴 순서대로 채운다.
+      const n = nth(flatName(text)), x = /엑스/.test(text), pub = (s) => (x ? /공개|게시/.test(s) && !/준비/.test(s) && (/엑스|^x/i.test(s) || nth(s) > 0) : s.includes('공개'));
+      const free = n ? list.map((t) => t).sort((a, b) => a[2] - b[2]).map((t) => flatName(t[0])).filter((s) => pub(s) && !nth(s)) : [];
+      hit = take((s) => pub(s) && (!n || nth(s) === n || s === free[n - 1])); have = dones(hit);
     } else if (counts.length) {
       need = 0;
       counts.forEach(([, kind, k]) => { const t = take((s) => new RegExp(`^${kind}\\d`).test(s)); hit.push(...t); need += Number(k); have += Math.min(Number(k), dones(t)); });
