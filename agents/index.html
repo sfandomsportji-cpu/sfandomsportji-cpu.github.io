@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer}
 .tile[data-s=blocked] .bx[data-s=failed]{background:#fff;border-color:#fff}
 .bx[data-s=failed]::after{content:"!";position:absolute;inset:0;font:800 12px/12px var(--body);text-align:center;color:#fff}
 .tile[data-s=blocked] .bx[data-s=failed]::after{color:var(--red)}
-.bx[data-s=late]{border-color:#c2001a}.bx[data-s=hold]{border-style:dashed}
+.bx[data-s=late]{border-color:#c2001a}.tile[data-s=blocked] .bx[data-s=late]{border-color:#fff}.bx[data-s=hold]{border-style:dashed}
 .board{grid-row:3;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:7px;padding:7px}
 .tile{display:flex;flex-direction:column;border-radius:13px;padding:10px 11px 8px;background:#e9ebf1;overflow:hidden}
 .tile[data-s=working]{background:var(--navy);color:#fff}
