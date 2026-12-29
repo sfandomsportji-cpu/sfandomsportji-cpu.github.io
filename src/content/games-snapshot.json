@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-29T08:06+09:00",
+  "updated_at": "2026-12-29T10:17+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-29T08:06+09:00",
+      "checked_at": "2026-12-29T10:17+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-29T08:06+09:00",
+      "checked_at": "2026-12-29T10:17+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -190,10 +190,10 @@
           "away_name": "New Orleans Pelicans",
           "venue_name": "Scotiabank Arena",
           "home_name": "Toronto Raptors",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910207/pelicans-raptors"
+          "status": "live",
+          "away_score": 32,
+          "home_score": 29,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910207"
         },
         {
           "id": "NBA-401910208",
@@ -204,10 +204,10 @@
           "away_name": "Cleveland Cavaliers",
           "venue_name": "TD Garden",
           "home_name": "Boston Celtics",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910208/cavaliers-celtics"
+          "status": "live",
+          "away_score": 1,
+          "home_score": 6,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910208"
         },
         {
           "id": "NBA-401910209",
@@ -446,11 +446,25 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401910225/rockets-warriors"
+        },
+        {
+          "id": "NBA-401910226",
+          "league": "NBA",
+          "start_kst": "2027-01-01T03:00+09:00",
+          "away": "SA",
+          "home": "CHA",
+          "away_name": "San Antonio Spurs",
+          "venue_name": "Spectrum Center",
+          "home_name": "Charlotte Hornets",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910226/spurs-hornets"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-29T08:06+09:00",
+      "checked_at": "2026-12-29T10:17+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -589,15 +603,15 @@
           "away_name": "New York Giants",
           "venue_name": "Ford Field",
           "home_name": "Detroit Lions",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873155/giants-lions"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nfl/game?gameId=401873155"
         }
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-29T08:06+09:00",
+      "checked_at": "2026-12-29T10:17+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -722,10 +736,10 @@
           "away_name": "Detroit Red Wings",
           "venue_name": "KeyBank Center",
           "home_name": "Buffalo Sabres",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893013/red-wings-sabres"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893013"
         },
         {
           "id": "NHL-401893014",
@@ -736,10 +750,10 @@
           "away_name": "Nashville Predators",
           "venue_name": "Amerant Bank Arena",
           "home_name": "Florida Panthers",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893014/predators-panthers"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893014"
         },
         {
           "id": "NHL-401893015",
@@ -750,10 +764,10 @@
           "away_name": "Edmonton Oilers",
           "venue_name": "Capital One Arena",
           "home_name": "Washington Capitals",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893015/oilers-capitals"
+          "status": "live",
+          "away_score": 2,
+          "home_score": 2,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893015"
         },
         {
           "id": "NHL-401893016",
@@ -764,10 +778,10 @@
           "away_name": "Tampa Bay Lightning",
           "venue_name": "Lenovo Center",
           "home_name": "Carolina Hurricanes",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893016/lightning-hurricanes"
+          "status": "live",
+          "away_score": 0,
+          "home_score": 5,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893016"
         },
         {
           "id": "NHL-401893017",
@@ -778,10 +792,10 @@
           "away_name": "San Jose Sharks",
           "venue_name": "Canada Life Centre",
           "home_name": "Winnipeg Jets",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893017/sharks-jets"
+          "status": "live",
+          "away_score": 5,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893017"
         },
         {
           "id": "NHL-401893018",
@@ -1020,6 +1034,62 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401893034/maple-leafs-kings"
+        },
+        {
+          "id": "NHL-401893035",
+          "league": "NHL",
+          "start_kst": "2027-01-01T04:00+09:00",
+          "away": "PIT",
+          "home": "OTT",
+          "away_name": "Pittsburgh Penguins",
+          "venue_name": "Canadian Tire Centre",
+          "home_name": "Ottawa Senators",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893035/penguins-senators"
+        },
+        {
+          "id": "NHL-401893036",
+          "league": "NHL",
+          "start_kst": "2027-01-01T04:00+09:00",
+          "away": "CAR",
+          "home": "DET",
+          "away_name": "Carolina Hurricanes",
+          "venue_name": "Little Caesars Arena",
+          "home_name": "Detroit Red Wings",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893036/hurricanes-red-wings"
+        },
+        {
+          "id": "NHL-401893037",
+          "league": "NHL",
+          "start_kst": "2027-01-01T04:00+09:00",
+          "away": "MTL",
+          "home": "TB",
+          "away_name": "Montreal Canadiens",
+          "venue_name": "Benchmark International Arena",
+          "home_name": "Tampa Bay Lightning",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893037/canadiens-lightning"
+        },
+        {
+          "id": "NHL-401893038",
+          "league": "NHL",
+          "start_kst": "2027-01-01T04:00+09:00",
+          "away": "WSH",
+          "home": "CBJ",
+          "away_name": "Washington Capitals",
+          "venue_name": "Nationwide Arena",
+          "home_name": "Columbus Blue Jackets",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893038/capitals-blue-jackets"
         }
       ]
     }
