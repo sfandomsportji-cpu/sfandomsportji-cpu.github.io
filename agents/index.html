@@ -52,6 +52,13 @@ button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer}
 .bx[data-s=failed]::after{content:"!";position:absolute;inset:0;font:800 12px/12px var(--body);text-align:center;color:#fff}
 .tile[data-s=blocked] .bx[data-s=failed]::after{color:var(--red)}
 .bx[data-s=late]{border-color:#c2001a}.tile[data-s=blocked] .bx[data-s=late]{border-color:#fff}.bx[data-s=hold]{border-style:dashed}
+.bx[data-s=missing],.bx[data-s=old]{border-color:#70768a}.bx[data-s=missing]::after{content:"?";position:absolute;inset:0;font:800 11px/12px var(--body);text-align:center;color:#565c70}
+.bx[data-s=late]::after{content:"";position:absolute;inset:2px;background:#c2001a;border-radius:1px}
+.tile[data-s=blocked] .bx[data-s=missing],.tile[data-s=working] .bx[data-s=missing],.tile[data-s=blocked] .bx[data-s=old],.tile[data-s=working] .bx[data-s=old]{border-color:#fff}
+.tile[data-s=blocked] .bx[data-s=missing]::after,.tile[data-s=working] .bx[data-s=missing]::after{color:#fff}
+.tile[data-s=blocked] .bx[data-s=late]::after{background:#fff}
+.tile[data-s=working] .bx[data-s=late]{border-color:#ff5a6e}.tile[data-s=working] .bx[data-s=late]::after{background:#ff5a6e}
+.it[data-s=old]{opacity:.8}
 .board{grid-row:3;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:7px;padding:7px}
 .tile{display:flex;flex-direction:column;border-radius:13px;padding:10px 11px 8px;background:#e9ebf1;overflow:hidden}
 .tile[data-s=working]{background:var(--navy);color:#fff}
@@ -95,7 +102,7 @@ dialog::backdrop{background:rgba(1,3,21,.6)}
 .today{padding:0 24px 14px}.today h2{font-size:22px}.today header{margin-bottom:9px}.today header b{font-size:28px}
 #list{gap:5px 28px}#list li{grid-template-columns:20px 46px minmax(0,1fr) auto;gap:0 8px;font-size:16.5px;line-height:25px}#list .k{font-size:19px}
 #list .who{display:block;font:italic 700 18px/1 var(--disp);color:var(--mute)}
-#need li{font-size:17px;grid-template-columns:20px minmax(0,1fr)}.bx{width:20px;height:20px}.bx[data-s=failed]::after{font-size:15px;line-height:16px}
+#need li{font-size:17px;grid-template-columns:20px minmax(0,1fr)}.bx{width:20px;height:20px}.bx[data-s=missing]::after{font-size:13px;line-height:16px}#need:not([hidden]){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#need li+li{margin-top:0}.bx[data-s=failed]::after{font-size:15px;line-height:16px}
 .board{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
 .tile{padding:clamp(14px,2.4vh,26px) clamp(16px,1.6vw,28px) 12px;border-radius:16px}
 .nm{font-size:clamp(34px,6vh,60px)}.ct{font-size:clamp(28px,4.8vh,48px)}.st{font-size:clamp(15px,2.2vh,21px)}
@@ -352,8 +359,9 @@ const brief = (text) => {
   const names = [...text.matchAll(/["“]([^"”]+)["”]/g)].map((m) => m[1].replace(/_(클루|루카|앨런|제미|피쿠|랄리)$/, ''));
   return names.length ? names.join(', ') : text.replace(/_/g, ' ').split('. ')[0];
 };
-const TAG = { failed: '막힘', working: '진행 중', late: '기록 없음', hold: '보류', plan: '예정', wait: '예정', done: '완료' };
-const ORDER = ['failed', 'working', 'late', 'hold', 'plan', 'wait', 'done'];
+const TAG = { failed: '막힘', working: '진행 중', late: '시작함, 시간 지남', missing: '시간 지남, 기록 없음', old: '못 끝냄', hold: '보류', plan: '예정', wait: '예정', done: '완료' };
+const ORDER = ['failed', 'late', 'working', 'missing', 'hold', 'plan', 'wait', 'done', 'old'];
+const FRESH = 7200;
 
 // 한 사람이 오늘 맡은 일: 오늘할일 일정을 기록과 맞추고, 일정에 없던 기록과 어제부터 이어진 일을 더한다.
 function jobs(id, plan, row, now, seenTo) {
@@ -386,8 +394,10 @@ function jobs(id, plan, row, now, seenTo) {
       hit = take((s) => s.length > 2 && flatName(text).includes(s)); have = dones(hit);
     }
     const has = (s) => hit.some((t) => t[1] === s);
-    const state = have >= need ? 'done' : has('failed') ? 'failed' : has('started') ? 'working' : has('waiting') ? 'hold'
-      : due !== null && seenTo >= due + 10 ? 'late' : have ? 'working' : due === null ? 'wait' : 'plan';
+    // 시작하고 시간을 넘긴 일만 늦었다고 하고, 기록이 아예 없으면 했는지 모르므로 기록 없음으로 둔다.
+    const over = due !== null && seenTo >= due + 10;
+    const state = have >= need ? 'done' : has('failed') ? 'failed' : has('started') ? (over ? 'late' : 'working') : has('waiting') ? 'hold'
+      : over ? (have ? 'late' : 'missing') : have ? 'working' : due === null ? 'wait' : 'plan';
     const by = (hit.find((t) => t[1] === 'done' && t[3]) || [])[3];
     const recordText = id === 'luca' && hit.length === 1 ? hit[0][0] : '';
     out.push({ planned: true, state, recordText, text: short || brief(text), full: recordText && recordText !== text ? `${text} · 실제 기록: ${recordText}` : text, at: due === null ? '' : at, sort: due === null ? 5000 : due, part: state === 'done' ? '' : part, done: state === 'done' ? hm(hit.reduce((a, t) => Math.max(a, t[2]), 0)) : '', by });
@@ -398,10 +408,10 @@ function jobs(id, plan, row, now, seenTo) {
     const state = { done: 'done', failed: 'failed', started: 'working', waiting: 'hold' }[status] || 'wait';
     out.push({ state, text: brief(task), full: task, at: '', sort: min, part: '', done: state === 'done' ? hm(min) : '', by });
   });
-  // 어제 멈췄거나 아직 열려 있는 일은 새 기록이 올 때까지 남겨 둔다.
-  const midnight = Date.now() / 1000 - now * 60 - 60, old = (task, state) => out.push({ state, text: brief(task), full: task, at: '', sort: -1, part: '', done: '', by: '', when: '어제부터' });
-  if (row.last_status === 'failed' && row.last_epoch < midnight) old(row.last_work, 'failed');
-  if (row.open_work && row.open_epoch < midnight) old(row.open_work, 'working');
+  // 어제 멈췄거나 끝 기록이 없는 일은 맨 아래에 따로 두고, 오늘 상태와 개수에는 넣지 않는다. 자정을 넘겨 하고 있는 일은 오늘 일이다.
+  const midnight = Date.now() / 1000 - now * 60 - 60, old = (task, state) => out.push({ state, text: brief(task), full: task, at: '', sort: state === 'old' ? 9999 : -1, part: '', done: '', by: '', when: '어제' });
+  if (row.last_status === 'failed' && row.last_epoch < midnight) old(row.last_work, 'old');
+  if (row.open_work && row.open_epoch < midnight) old(row.open_work, row.open_epoch > Date.now() / 1000 - FRESH ? 'working' : 'old');
   return out.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state) || a.sort - b.sort);
 }
 
@@ -413,27 +423,27 @@ function board() {
   const { at } = dash.driveState(), read = at ? kstParts(at) : null, driveTo = read && read.day === d.toISOString().slice(0, 10) ? read.min : -1;
   return TEAM.map(([id, name]) => {
     const row = rec.data.find((r) => r.id === id) || { today_list: [] }, items = jobs(id, plan.data.items, row, now, id === 'clue' ? driveTo : now);
-    const rep = row.report, said = rep && rep.leads && rep.blocked ? rep.blocked : '';
-    const has = (s) => items.some((i) => i.state === s);
-    const state = row.last_status === 'failed' || said ? 'blocked' : has('working') ? 'working' : has('late') ? 'late'
-      : !items.length ? 'rest' : items.every((i) => i.state === 'done') ? 'done' : 'wait';
-    // 두 시간이 넘도록 끝 기록이 없으면 일하는 중이라고 단정하지 않는다.
-    const stale = state === 'working' && !(row.open_epoch > Date.now() / 1000 - 7200);
-    const label = stale ? '끝 기록 없음' : { blocked: '막힘', working: '일하는 중', late: '늦음', rest: '쉼', done: '끝', wait: '대기' }[state];
-    return { id, name, items, state: stale ? 'late' : state, label, done: items.filter((i) => i.state === 'done').length,
-      why: said || (row.last_status === 'failed' ? row.last_note || '' : ''), need: rep ? rep.need : '', when: rep ? rep.when : '' };
+    const rep = row.report, said = rep && rep.today && rep.blocked ? rep.blocked : '', mine = items.filter((i) => i.state !== 'old');
+    const has = (s) => mine.some((i) => i.state === s), midnight = Date.now() / 1000 - now * 60 - 60;
+    // 칸 전체가 빨간 것은 오늘 남긴 마지막 기록이 실패일 때뿐이다. 두 시간이 넘도록 끝 기록이 없으면 일하는 중이라고 하지 않는다.
+    const failed = row.last_status === 'failed' && row.last_epoch >= midnight, open = has('working') || has('late');
+    const state = failed ? 'blocked' : open && row.open_epoch > Date.now() / 1000 - FRESH ? 'working' : has('late') ? 'late' : open || has('missing') ? 'missing'
+      : !mine.length ? 'rest' : mine.every((i) => i.state === 'done') ? 'done' : 'wait';
+    const label = { blocked: '막힘', working: '일하는 중', late: '늦음', missing: open ? '끝 기록 없음' : '기록 없음', rest: '쉼', done: '끝', wait: '대기' }[state];
+    return { id, name, items, state, label, total: mine.length, done: mine.filter((i) => i.state === 'done').length,
+      why: said || (failed ? row.last_note || '' : ''), need: rep ? rep.need : '', when: rep ? rep.when : '' };
   });
 }
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-const SAY = { done: '끝냄', failed: '막힘', working: '하는 중', late: '늦음', hold: '보류' };
+const SAY = { done: '끝냄', failed: '막힘', working: '하는 중', late: '늦음', missing: '기록 없음', old: '어제 못 끝냄', hold: '보류' };
 // 체크 칸은 기록을 보고 저절로 바뀐다. 소리로 읽을 때는 상태를 말로 읽는다.
 const box = (state) => { const b = el('span', 'bx'); b.dataset.s = state; b.setAttribute('role', 'img'); b.setAttribute('aria-label', SAY[state] || '아직 안 함'); return b; };
 const line = (i) => {
   const e = el('span', 'it');
   e.dataset.s = i.state;
-  e.append(box(i.state), el('span', 'tx', (i.recordText || i.text) + (i.part ? ` ${i.part}` : '')), el('span', 'dn', i.done || i.at));
+  e.append(box(i.state), el('span', 'tx', (i.state === 'old' ? '어제 남은 일: ' : '') + (i.recordText || i.text) + (i.part ? ` ${i.part}` : '')), el('span', 'dn', i.done || i.at));
   return e;
 };
 // 칸이 좁으면 글을 한 줄로 줄이고, 그래도 넘치면 끝낸 일부터 한 줄로 묶는다. 전체는 칸을 누르면 보인다.
@@ -477,14 +487,14 @@ function today(all) {
   $('sum').textContent = `${done}/${total}`;
   const need = all.filter((t) => t.need);
   $('need').hidden = !need.length;
-  $('need').replaceChildren(...need.map((t) => { const li = el('li'); li.append(box('ji'), el('span', '', `Ji가 할 일: ${t.need} (${t.name}, ${t.when})`)); return li; }));
+  $('need').replaceChildren(...need.map((t) => { const li = el('li'); li.append(box('ji'), el('span', '', `Ji가 할 일: ${t.need} (${t.name})`)); return li; }));
 }
 
 let shown = '', openId = '';
 function detail(t) {
   const role = ((dash.data('agents').data || []).find((a) => a.id === t.id) || {}).role;
   $('d-name').textContent = t.name;
-  $('d-state').textContent = `${t.label}${t.items.length ? ` · ${t.done}/${t.items.length} 완료` : ''}`;
+  $('d-state').textContent = `${t.label}${t.total ? ` · ${t.done}/${t.total} 완료` : ''}`;
   $('d-role').textContent = role || '';
   $('d-list').replaceChildren(...t.items.map((i) => {
     const li = el('li');
@@ -493,7 +503,7 @@ function detail(t) {
     return li;
   }));
   if (!t.items.length) $('d-list').append(el('li', '', '오늘 맡은 일이 없어요'));
-  const facts = [['막힌 이유', t.why], ['Ji가 할 일', t.need]].filter((f) => f[1]);
+  const facts = [['막힌 이유', t.why], ['Ji가 할 일', t.need && `${t.need} (${t.when} 보고)`]].filter((f) => f[1]);
   $('d-facts').hidden = !facts.length;
   $('d-facts').replaceChildren(...facts.map(([k, v]) => { const x = el('div'); x.append(el('dt', '', k), el('dd', '', v)); return x; }));
 }
@@ -507,7 +517,7 @@ function render(force) {
     const tile = $(`t-${t.id}`);
     tile.dataset.s = t.state;
     tile.querySelector('.st').textContent = t.label;
-    tile.querySelector('.ct').textContent = t.items.length ? `${t.done}/${t.items.length}` : '';
+    tile.querySelector('.ct').textContent = t.total ? `${t.done}/${t.total}` : '';
   });
   all.forEach((t) => fit($(`t-${t.id}`).querySelector('.its'), t.items, t.id === 'luca'));
   if (openId) detail(all.find((t) => t.id === openId));
