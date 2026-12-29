@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SFANDOM 에이전트 대시보드. src/build.py가 만들지 않는 독립 페이지예요(이 파일이 원본). 기록과 열쇠는 들어 있지 않고, 받은 링크로 열어야 내용이 보여요. -->
+<!-- SFANDOM 에이전트 대시보드. src/build.py가 만들지 않는 독립 페이지예요(이 파일이 원본). 기록과 열쇠는 들어 있지 않고, 받은 링크로 열어야 내용이 보여요. 2026-12-30 Ji 지시로 루카는 뺐어요(단독 업무). 다시 넣지 않아요. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer}
 .it{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 7px;align-items:start;font-size:14px;line-height:1.28;flex:none}
 .k{font:600 16px/18px var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:600}
-.tile#t-luca .its{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#t-clue{grid-column:span 2}
 .its.tight .tx{-webkit-line-clamp:1;word-break:break-all}
 .it .k{text-align:center}
 .it[data-s=working] .tx,.it[data-s=failed] .tx{font-weight:800}
@@ -125,7 +125,6 @@ dialog::backdrop{background:rgba(1,3,21,.6)}
 <section class="today" aria-labelledby="today-h"><header><h2 id="today-h">오늘 해야 할 일</h2><b id="sum">–</b></header><ul id="need" hidden></ul><ul id="list"></ul></section>
 <div class="board">
 <button type="button" class="tile" id="t-clue" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Clue</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
-<button type="button" class="tile" id="t-luca" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Luca</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
 <button type="button" class="tile" id="t-alan" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Alan</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
 <button type="button" class="tile" id="t-jemi" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Gemi</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
 <button type="button" class="tile" id="t-piku" data-s="wait" aria-haspopup="dialog"><span class="hd"><span class="nm" lang="en">Piku</span><span class="st">읽는 중</span><span class="ct"></span></span><span class="its"></span></button>
@@ -164,7 +163,7 @@ async function openDrive(key) {
 }
 const kstParts = (epoch) => { const d = new Date((epoch + 32400) * 1000).toISOString(); return { day: d.slice(0, 10), min: Number(d.slice(11, 13)) * 60 + Number(d.slice(14, 16)), text: d.slice(0, 16).replace('T', ' ').replace(/-/g, '.') }; };
 // 하루 목표로 세는 업무 이름. 창구(live.sql)의 counts와 같게 둔다.
-const COUNTED = { alan: /네이버 블로그 글/, clue: /^프리뷰 *[0-9]/, luca: /./, jemi: /./, piku: /^(토픽|프리뷰) *[0-9]/, lali: /^토픽 *[0-9]/ };
+const COUNTED = { alan: /네이버 블로그 글/, clue: /^프리뷰 *[0-9]/, jemi: /./, piku: /^(토픽|프리뷰) *[0-9]/, lali: /^토픽 *[0-9]/ };
 const flatName = (s) => String(s).normalize('NFC').toLowerCase().replace(/[\s_]+/g, '');
 
 // 표의 기록에 드라이브 기록을 더한다. 같은 날 같은 업무는 한 건이고, 더 늦은 기록이 이긴다.
@@ -173,8 +172,7 @@ function withDrive(rows, drive) {
   const nowSec = Date.now() / 1000, today = kstParts(nowSec).day;
   return rows.map((row) => {
     const r = { ...row, today_list: (row.today_list || []).map((t) => [...t]) };
-    // 루카의 업무 기록은 Supabase가 원본이다. 드라이브의 현황 보고는 아래에서 별도로 합친다.
-    const mine = r.id === 'luca' ? [] : drive.recs.filter((x) => x[0] === r.id);
+    const mine = drive.recs.filter((x) => x[0] === r.id);
     const mins = r.today_mins ? r.today_mins.split(',') : [];
     mine.forEach(([, task, status, at, by]) => {
       const p = kstParts(at), same = r.today_list.find((t) => flatName(t[0]) === flatName(task));
@@ -209,7 +207,7 @@ function withDrive(rows, drive) {
       if (!r.open_epoch || x.at > r.open_epoch) { r.open_work = x.task; r.open_epoch = x.at; }
     });
     if (!r.open_epoch) r.open_count = 0;
-    if (r.id !== 'luca') r.state = r.open_epoch && r.open_epoch > nowSec - 7200 ? 'working' : r.last_status === 'failed' ? 'stopped' : r.open_epoch ? 'check' : r.records ? 'idle' : 'none';
+    r.state = r.open_epoch && r.open_epoch > nowSec - 7200 ? 'working' : r.last_status === 'failed' ? 'stopped' : r.open_epoch ? 'check' : r.records ? 'idle' : 'none';
     const rep = drive.reports[r.id];
     if (rep) {
       const p = kstParts(rep.at);
@@ -295,7 +293,7 @@ const dash = (() => {
         if (!Array.isArray(got.rows) || !got.rows.length || !Array.isArray(got.agents)) throw new Error('빈 답');
         const now = JSON.stringify(got.rows.map((r) => [r.id, r.records, r.last_epoch, r.state]));
         if (now !== seen) { seen = now; busy = Date.now(); }
-        rawRows = got.rows; rawPlan = got.plan || { from: 'base', items: [] };
+        rawRows = got.rows.filter((r) => COUNTED[r.id]); rawPlan = got.plan || { from: 'base', items: [] };
         records = { status: 'ok', data: null, refreshing: false };
         agents = { status: 'ok', data: got.agents };
         merge();
@@ -345,11 +343,9 @@ const dash = (() => {
   };
 })();
 
-// ── 여섯 칸 화면 ──
-const TEAM = [['clue', 'Clue', '클루'], ['luca', 'Luca', '루카'], ['alan', 'Alan', '앨런'], ['jemi', 'Gemi', '제미'], ['piku', 'Piku', '피쿠'], ['lali', 'Lali', '랄리']];
+// ── 다섯 칸 화면 ──
+const TEAM = [['clue', 'Clue', '클루'], ['alan', 'Alan', '앨런'], ['jemi', 'Gemi', '제미'], ['piku', 'Piku', '피쿠'], ['lali', 'Lali', '랄리']];
 const ID = Object.fromEntries(TEAM.map(([id, , ko]) => [ko, id]));
-// 일정과 다른 이름으로 남기는 기록: 루카는 숫자 점검을 "최종 숫자 점검"으로 기록했다.
-const SAME = { luca: { '최종숫자점검': '점검결과' } };
 const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const nth = (s) => (/첫번째/.test(s) ? 1 : /두번째/.test(s) ? 2 : /세번째/.test(s) ? 3 : 0);
 const isRest = (text) => /대기$/.test(text);
@@ -366,7 +362,6 @@ const FRESH = 7200;
 // 한 사람이 오늘 맡은 일: 오늘할일 일정을 기록과 맞추고, 일정에 없던 기록과 어제부터 이어진 일을 더한다.
 function jobs(id, plan, row, now, seenTo) {
   const list = row.today_list || [], used = new Set(), out = [];
-  const known = (s) => (SAME[id] || {})[s] || s;
   const dones = (hit) => hit.filter((t) => t[1] === 'done').length;
   plan.filter(([who, , text]) => ID[who] === id && !isRest(text)).forEach(([, at, text, short]) => {
     const take = (f) => list.filter(([task]) => f(flatName(task))).map((t) => { used.add(t[0]); return t; });
@@ -384,7 +379,7 @@ function jobs(id, plan, row, now, seenTo) {
       counts.forEach(([, kind, k]) => { const t = take((s) => new RegExp(`^${kind}\\d`).test(s)); hit.push(...t); need += Number(k); have += Math.min(Number(k), dones(t)); });
       part = have ? `${have}/${need}` : '';
     } else if (names.length) {
-      hit = take((s) => names.includes(s) || names.includes(flatName(known(s)))); need = names.length; have = dones(hit);
+      hit = take((s) => names.includes(s)); need = names.length; have = dones(hit);
     } else if (/썸네일/.test(text)) {
       hit = take((s) => s.includes('썸네일')); have = dones(hit);
     } else if (/^시작/.test(text)) {
@@ -399,8 +394,7 @@ function jobs(id, plan, row, now, seenTo) {
     const state = have >= need ? 'done' : has('failed') ? 'failed' : has('started') ? (over ? 'late' : 'working') : has('waiting') ? 'hold'
       : over ? (have ? 'late' : 'missing') : have ? 'working' : due === null ? 'wait' : 'plan';
     const by = (hit.find((t) => t[1] === 'done' && t[3]) || [])[3];
-    const recordText = id === 'luca' && hit.length === 1 ? hit[0][0] : '';
-    out.push({ planned: true, state, recordText, text: short || brief(text), full: recordText && recordText !== text ? `${text} · 실제 기록: ${recordText}` : text, at: due === null ? '' : at, sort: due === null ? 5000 : due, part: state === 'done' ? '' : part, done: state === 'done' ? hm(hit.reduce((a, t) => Math.max(a, t[2]), 0)) : '', by });
+    out.push({ planned: true, state, text: short || brief(text), full: text, at: due === null ? '' : at, sort: due === null ? 5000 : due, part: state === 'done' ? '' : part, done: state === 'done' ? hm(hit.reduce((a, t) => Math.max(a, t[2]), 0)) : '', by });
   });
   list.forEach(([task, status, min, by]) => {
     // 보고 문서와 연결 시험은 맡은 일로 세지 않는다.
@@ -443,16 +437,14 @@ const box = (state) => { const b = el('span', 'bx'); b.dataset.s = state; b.setA
 const line = (i) => {
   const e = el('span', 'it');
   e.dataset.s = i.state;
-  e.append(box(i.state), el('span', 'tx', (i.state === 'old' ? '어제 남은 일: ' : '') + (i.recordText || i.text) + (i.part ? ` ${i.part}` : '')), el('span', 'dn', i.done || i.at));
+  e.append(box(i.state), el('span', 'tx', (i.state === 'old' ? '어제 남은 일: ' : '') + i.text + (i.part ? ` ${i.part}` : '')), el('span', 'dn', i.done || i.at));
   return e;
 };
 // 칸이 좁으면 글을 한 줄로 줄이고, 그래도 넘치면 끝낸 일부터 한 줄로 묶는다. 전체는 칸을 누르면 보인다.
-function fit(area, items, keepAll = false) {
+function fit(area, items) {
   const over = () => area.scrollHeight > area.clientHeight + 1;
   area.classList.remove('tight');
   area.replaceChildren(...items.map(line));
-  // 루카는 계획 외 업무도 직접 기록하므로 접지 않고 스크롤로 모두 보여 준다.
-  if (keepAll) return;
   if (!over()) return;
   area.classList.add('tight');
   for (let n = items.length - 1; n > 0 && over(); n -= 1) {
@@ -519,7 +511,7 @@ function render(force) {
     tile.querySelector('.st').textContent = t.label;
     tile.querySelector('.ct').textContent = t.total ? `${t.done}/${t.total}` : '';
   });
-  all.forEach((t) => fit($(`t-${t.id}`).querySelector('.its'), t.items, t.id === 'luca'));
+  all.forEach((t) => fit($(`t-${t.id}`).querySelector('.its'), t.items));
   if (openId) detail(all.find((t) => t.id === openId));
 }
 TEAM.forEach(([id]) => $(`t-${id}`).addEventListener('click', () => {
