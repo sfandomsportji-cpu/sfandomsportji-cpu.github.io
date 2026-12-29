@@ -171,7 +171,9 @@ function withDrive(rows, drive) {
   if (!drive) return rows;
   const nowSec = Date.now() / 1000, today = kstParts(nowSec).day;
   return rows.map((row) => {
-    const r = { ...row, today_list: (row.today_list || []).map((t) => [...t]) };
+    // 전날 일을 자정 뒤에 적은 기록은 오늘 한 일로 세지 않는다(skip: 담당, 업무, 그 기록의 시각).
+    const late = (drive.skip || []).filter((x) => x[0] === row.id).map((x) => ({ name: flatName(x[1]), ...kstParts(x[2]) })).filter((x) => x.day === today);
+    const r = { ...row, today_list: (row.today_list || []).filter((t) => !late.some((x) => x.name === flatName(t[0]) && t[2] <= x.min + 5)).map((t) => [...t]) };
     const mine = drive.recs.filter((x) => x[0] === r.id);
     const mins = r.today_mins ? r.today_mins.split(',') : [];
     mine.forEach(([, task, status, at, by]) => {
