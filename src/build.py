@@ -1333,7 +1333,7 @@ def today_analysis() -> str:
         m = re.match(r'(\d{1,2})\.(\d{1,2})\s+(\d{1,2}):(\d{2})', getattr(a, 'kst', '') or '')
         if not m:
             return None
-        year = int(a.date[:4])
+        year = kst_year(a.date, m[1])
         return dt.datetime(year, int(m[1]), int(m[2]), int(m[3]), int(m[4]), tzinfo=dt.timezone(dt.timedelta(hours=9)))
     now_kst = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
     live_specials = []  # 오늘(또는 이후) 날짜로 묶인 특집 — 홈에 경기 전부를 보여 준다
@@ -1477,6 +1477,11 @@ def venue_line(event):
     address = place['address']
     detail = ' · '.join(address[k] for k in ('addressLocality', 'streetAddress'))
     return f'<p class="sub">경기장 · {esc(place["name"])} · {esc(detail)}</p>\n    '
+
+
+def kst_year(date: str, month) -> int:
+    """글 날짜와 경기 달로 경기 연도를 정한다. 12월 말에 올린 1월 경기는 다음 해로 본다."""
+    return int(date[:4]) + (1 if int(date[5:7]) >= 11 and int(month) <= 2 else 0)
 
 
 def game_event_ld(a) -> dict:
@@ -1923,7 +1928,7 @@ def fan_topics(limit: int = 3) -> str:
     now = dt.datetime.now(kst)
     def start(a):
         m = re.match(r'(\d{1,2})\.(\d{1,2})\s+(\d{1,2}):(\d{2})', getattr(a, 'kst', '') or '')
-        return dt.datetime(int(a.date[:4]), int(m[1]), int(m[2]), int(m[3]), int(m[4]), tzinfo=kst) if m else None
+        return dt.datetime(kst_year(a.date, m[1]), int(m[1]), int(m[2]), int(m[3]), int(m[4]), tzinfo=kst) if m else None
     pool = [a for a in ARTICLES if a.kind == 'analysis' and getattr(a, 'away', '') and getattr(a, 'home', '')
             and not getattr(a, 'hide_home', False)]
     up = sorted([a for a in pool if start(a) and start(a) >= now - dt.timedelta(hours=1)], key=start)
@@ -3497,7 +3502,7 @@ def art_start(a: Article):
     m = re.match(r'(\d{1,2})\.(\d{1,2})\s+(\d{1,2}):(\d{2})', getattr(a, 'kst', '') or '')
     if not m:
         return None
-    return dt.datetime(int(a.date[:4]), int(m[1]), int(m[2]), int(m[3]), int(m[4]), tzinfo=dt.timezone(dt.timedelta(hours=9)))
+    return dt.datetime(kst_year(a.date, m[1]), int(m[1]), int(m[2]), int(m[3]), int(m[4]), tzinfo=dt.timezone(dt.timedelta(hours=9)))
 
 
 def art_game_card(a: Article) -> str:
