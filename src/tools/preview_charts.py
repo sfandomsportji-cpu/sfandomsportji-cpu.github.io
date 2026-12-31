@@ -50,7 +50,7 @@ TEAM_COLORS = {
     "소노": "#5AA2FF", "우리카드": "#F2C94E", "현대건설": "#F2C94E",
     "SK": "#F0545F", "모비스": "#3FBF7F", "삼성": "#5AA2FF", "가스공사": "#F2C94E", "KB스타즈": "#F2C14E", "신한은행": "#5AA2FF",
     "하나은행": "#3FBF9F", "삼성생명": "#5AA2FF", "BNK": "#F0545F",
-    "LG": "#F2C14E", "KB손해보험": "#F2C14E", "대한항공": "#5AA2FF", "GS칼텍스": "#3FBF9F", "흥국생명": "#F0608F",
+    "우리은행": "#5AA2FF", "삼성화재": "#F0743C", "LG": "#F2C14E", "KB손해보험": "#F2C14E", "대한항공": "#5AA2FF", "GS칼텍스": "#3FBF9F", "흥국생명": "#F0608F",
     # NBA (글 머리말의 영문 팀 이름)
     "Philadelphia 76ers": "#3F9BEF", "Memphis Grizzlies": "#F2C14E", "New York Knicks": "#F58426",
     "Chicago Bulls": "#E8384F", "Phoenix Suns": "#B08CFF", "LA Clippers": "#5AA2FF",
