@@ -267,6 +267,38 @@ check('45 홈 분석 기록 배지와 복기 리포트 집계가 같은 숫자',
 _fc = re.search(r'<section class="fan-creed".*?</section>', H.get('community/index.html', ''), re.S)
 check('46 팬 보드 신조는 한글 한 줄이 먼저, 영어는 그 아래', [] if _fc and re.search(r'<h2[^>]*>[^<]*[가-힣][^<]*</h2><div class="fan-creed__en"', _fc.group(0)) else ['community/index.html'])
 
+_ld_bad, _event_bad = [], []
+for _p, _t in H.items():
+    for _m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', _t, re.S):
+        try:
+            _data = json.loads(_m.group(1))
+        except Exception as _e:
+            _ld_bad.append((_p, str(_e)[:80]))
+            continue
+        def _walk(_o):
+            if isinstance(_o, dict):
+                if _o.get('@type') == 'SportsEvent':
+                    _loc = _o.get('location')
+                    _addr = _loc.get('address') if isinstance(_loc, dict) else None
+                    _miss = []
+                    if not _o.get('name'):
+                        _miss.append('name')
+                    if not _o.get('startDate'):
+                        _miss.append('startDate')
+                    if not isinstance(_loc, dict) or _loc.get('@type') != 'Place' or not _loc.get('name'):
+                        _miss.append('location')
+                    elif not isinstance(_addr, dict) or not all(_addr.get(_k) for _k in ('streetAddress', 'addressLocality', 'addressCountry')):
+                        _miss.append('location.address')
+                    if _miss:
+                        _event_bad.append((_p, _o.get('name'), _miss))
+                for _v in _o.values():
+                    _walk(_v)
+            elif isinstance(_o, list):
+                for _v in _o:
+                    _walk(_v)
+        _walk(_data)
+check('47 JSON-LD가 파싱되고 SportsEvent에 필수 Event 필드가 있음', _ld_bad + _event_bad)
+
 fails = [r for r in res if not r[0]]
 for ok, name, note in res:
     print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else '\n      → ' + note))
