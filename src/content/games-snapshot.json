@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2026-12-31T13:50+09:00",
+  "updated_at": "2026-12-31T13:52+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2026-12-31T13:50+09:00",
+      "checked_at": "2026-12-31T13:52+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2026-12-31T13:50+09:00",
+      "checked_at": "2026-12-31T13:52+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -206,7 +206,7 @@
           "home_name": "Utah Jazz",
           "status": "live",
           "away_score": 113,
-          "home_score": 108,
+          "home_score": 110,
           "source_url": "https://www.espn.com/nba/game?gameId=401910224"
         },
         {
@@ -464,7 +464,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2026-12-31T13:50+09:00",
+      "checked_at": "2026-12-31T13:52+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -499,7 +499,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2026-12-31T13:50+09:00",
+      "checked_at": "2026-12-31T13:52+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
