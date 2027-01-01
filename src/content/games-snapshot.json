@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2027-01-01T11:42+09:00",
+  "updated_at": "2027-01-01T14:50+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2027-01-01T11:42+09:00",
+      "checked_at": "2027-01-01T14:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2027-01-01T11:42+09:00",
+      "checked_at": "2027-01-01T14:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -190,10 +190,10 @@
           "away_name": "Los Angeles Lakers",
           "venue_name": "Smoothie King Center",
           "home_name": "New Orleans Pelicans",
-          "status": "live",
-          "away_score": 86,
-          "home_score": 71,
-          "source_url": "https://www.espn.com/nba/game?gameId=401910232"
+          "status": "final",
+          "away_score": 116,
+          "home_score": 111,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910232/lakers-pelicans"
         },
         {
           "id": "NBA-401910233",
@@ -204,10 +204,10 @@
           "away_name": "Miami Heat",
           "venue_name": "Paycom Center",
           "home_name": "Oklahoma City Thunder",
-          "status": "live",
-          "away_score": 74,
-          "home_score": 78,
-          "source_url": "https://www.espn.com/nba/game?gameId=401910233"
+          "status": "final",
+          "away_score": 109,
+          "home_score": 114,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910233/heat-thunder"
         },
         {
           "id": "NBA-401910234",
@@ -218,10 +218,10 @@
           "away_name": "New York Knicks",
           "venue_name": "Mortgage Matchup Center",
           "home_name": "Phoenix Suns",
-          "status": "live",
-          "away_score": 30,
-          "home_score": 36,
-          "source_url": "https://www.espn.com/nba/game?gameId=401910234"
+          "status": "final",
+          "away_score": 102,
+          "home_score": 121,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910234/knicks-suns"
         },
         {
           "id": "NBA-401910235",
@@ -446,11 +446,53 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nba/game/_/gameId/401910250/celtics-trail-blazers"
+        },
+        {
+          "id": "NBA-401910251",
+          "league": "NBA",
+          "start_kst": "2027-01-04T07:00+09:00",
+          "away": "DET",
+          "home": "DEN",
+          "away_name": "Detroit Pistons",
+          "venue_name": "Ball Arena",
+          "home_name": "Denver Nuggets",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910251/pistons-nuggets"
+        },
+        {
+          "id": "NBA-401910252",
+          "league": "NBA",
+          "start_kst": "2027-01-04T07:30+09:00",
+          "away": "CHA",
+          "home": "MIL",
+          "away_name": "Charlotte Hornets",
+          "venue_name": "Fiserv Forum",
+          "home_name": "Milwaukee Bucks",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910252/hornets-bucks"
+        },
+        {
+          "id": "NBA-401910253",
+          "league": "NBA",
+          "start_kst": "2027-01-04T08:00+09:00",
+          "away": "MEM",
+          "home": "ORL",
+          "away_name": "Memphis Grizzlies",
+          "venue_name": "Kia Center",
+          "home_name": "Orlando Magic",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nba/game/_/gameId/401910253/grizzlies-magic"
         }
       ]
     },
     "NFL": {
-      "checked_at": "2027-01-01T11:42+09:00",
+      "checked_at": "2027-01-01T14:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -463,10 +505,10 @@
           "away_name": "Baltimore Ravens",
           "venue_name": "Paycor Stadium",
           "home_name": "Cincinnati Bengals",
-          "status": "live",
-          "away_score": 17,
-          "home_score": 17,
-          "source_url": "https://www.espn.com/nfl/game?gameId=401873156"
+          "status": "final",
+          "away_score": 30,
+          "home_score": 37,
+          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873156/ravens-bengals"
         },
         {
           "id": "NFL-401873160",
@@ -607,11 +649,53 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nfl/game/_/gameId/401873167/seahawks-panthers"
+        },
+        {
+          "id": "NFL-401873168",
+          "league": "NFL",
+          "start_kst": "2027-01-04T06:05+09:00",
+          "away": "LV",
+          "home": "ARI",
+          "away_name": "Las Vegas Raiders",
+          "venue_name": "State Farm Stadium",
+          "home_name": "Arizona Cardinals",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873168/raiders-cardinals"
+        },
+        {
+          "id": "NFL-401873169",
+          "league": "NFL",
+          "start_kst": "2027-01-04T06:25+09:00",
+          "away": "DET",
+          "home": "CHI",
+          "away_name": "Detroit Lions",
+          "venue_name": "Soldier Field",
+          "home_name": "Chicago Bears",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873169/lions-bears"
+        },
+        {
+          "id": "NFL-401873170",
+          "league": "NFL",
+          "start_kst": "2027-01-04T06:25+09:00",
+          "away": "PHI",
+          "home": "SF",
+          "away_name": "Philadelphia Eagles",
+          "venue_name": "Levi's Stadium",
+          "home_name": "San Francisco 49ers",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nfl/game/_/gameId/401873170/eagles-49ers"
         }
       ]
     },
     "NHL": {
-      "checked_at": "2027-01-01T11:42+09:00",
+      "checked_at": "2027-01-01T14:50+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -778,10 +862,10 @@
           "away_name": "Winnipeg Jets",
           "venue_name": "Scotiabank Saddledome",
           "home_name": "Calgary Flames",
-          "status": "live",
-          "away_score": 0,
-          "home_score": 3,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893040"
+          "status": "final",
+          "away_score": 2,
+          "home_score": 5,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893040/jets-flames"
         },
         {
           "id": "NHL-401893041",
@@ -792,10 +876,10 @@
           "away_name": "New York Rangers",
           "venue_name": "American Airlines Center",
           "home_name": "Dallas Stars",
-          "status": "live",
-          "away_score": 2,
-          "home_score": 1,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893041"
+          "status": "final",
+          "away_score": 5,
+          "home_score": 4,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893041/rangers-stars"
         },
         {
           "id": "NHL-401893042",
@@ -1076,6 +1160,20 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401893061/oilers-penguins"
+        },
+        {
+          "id": "NHL-401893062",
+          "league": "NHL",
+          "start_kst": "2027-01-04T08:00+09:00",
+          "away": "CBJ",
+          "home": "NYR",
+          "away_name": "Columbus Blue Jackets",
+          "venue_name": "Madison Square Garden",
+          "home_name": "New York Rangers",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893062/blue-jackets-rangers"
         }
       ]
     }
