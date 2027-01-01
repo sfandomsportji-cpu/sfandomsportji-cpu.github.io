@@ -1,6 +1,6 @@
 {
   "provider": "ESPN scoreboard and standings (secondary)",
-  "updated_at": "2027-01-02T02:22+09:00",
+  "updated_at": "2027-01-02T07:53+09:00",
   "nba": {
     "games": [
       {
@@ -148,10 +148,10 @@
         "home_name": "Washington Wizards",
         "away_short": "Spurs",
         "home_short": "Wizards",
-        "status": "scheduled",
-        "away_score": null,
-        "home_score": null,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910235/spurs-wizards"
+        "status": "live",
+        "away_score": 50,
+        "home_score": 39,
+        "source_url": "https://www.espn.com/nba/game?gameId=401910235"
       },
       {
         "id": "NBA-401910236",
@@ -725,7 +725,7 @@
       }
     ],
     "failed_dates": [],
-    "checked_at": "2027-01-02T02:22+09:00",
+    "checked_at": "2027-01-02T07:53+09:00",
     "coverage": "complete",
     "standings": {
       "east": [
@@ -1003,7 +1003,7 @@
         }
       ]
     },
-    "standings_checked_at": "2027-01-02T02:22+09:00"
+    "standings_checked_at": "2027-01-02T07:53+09:00"
   },
   "soccer": {
     "EPL": {
@@ -1018,9 +1018,9 @@
           "home_name": "Leeds United",
           "away_short": "Everton",
           "home_short": "Leeds",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 1,
+          "home_score": 3,
           "source_url": "https://www.espn.com/soccer/match/_/gameId/401879182/everton-leeds-united"
         },
         {
@@ -1235,7 +1235,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1279,6 +1279,19 @@
         },
         {
           "rank": 4,
+          "abbr": "LEE",
+          "name": "Leeds United",
+          "short": "Leeds",
+          "played": 19,
+          "wins": 9,
+          "draws": 6,
+          "losses": 4,
+          "points": 33,
+          "gf": "30",
+          "ga": "15"
+        },
+        {
+          "rank": 5,
           "abbr": "LIV",
           "name": "Liverpool",
           "short": "Liverpool",
@@ -1289,19 +1302,6 @@
           "points": 33,
           "gf": "29",
           "ga": "19"
-        },
-        {
-          "rank": 5,
-          "abbr": "LEE",
-          "name": "Leeds United",
-          "short": "Leeds",
-          "played": 18,
-          "wins": 8,
-          "draws": 6,
-          "losses": 4,
-          "points": 30,
-          "gf": "27",
-          "ga": "14"
         },
         {
           "rank": 6,
@@ -1412,13 +1412,13 @@
           "abbr": "EVE",
           "name": "Everton",
           "short": "Everton",
-          "played": 18,
+          "played": 19,
           "wins": 4,
           "draws": 7,
-          "losses": 7,
+          "losses": 8,
           "points": 19,
-          "gf": "18",
-          "ga": "25"
+          "gf": "19",
+          "ga": "28"
         },
         {
           "rank": 15,
@@ -1499,7 +1499,7 @@
           "ga": "39"
         }
       ],
-      "standings_checked_at": "2027-01-02T02:22+09:00"
+      "standings_checked_at": "2027-01-02T07:53+09:00"
     },
     "LALIGA": {
       "games": [
@@ -1655,7 +1655,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1919,12 +1919,12 @@
           "ga": "43"
         }
       ],
-      "standings_checked_at": "2027-01-02T02:22+09:00"
+      "standings_checked_at": "2027-01-02T07:53+09:00"
     },
     "BUNDESLIGA": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2162,7 +2162,7 @@
           "ga": "36"
         }
       ],
-      "standings_checked_at": "2027-01-02T02:22+09:00"
+      "standings_checked_at": "2027-01-02T07:53+09:00"
     },
     "SERIEA": {
       "games": [
@@ -2363,7 +2363,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2627,7 +2627,7 @@
           "ga": "30"
         }
       ],
-      "standings_checked_at": "2027-01-02T02:22+09:00"
+      "standings_checked_at": "2027-01-02T07:53+09:00"
     },
     "LIGUE1": {
       "games": [
@@ -2768,7 +2768,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -3006,12 +3006,12 @@
           "ga": "28"
         }
       ],
-      "standings_checked_at": "2027-01-02T02:22+09:00"
+      "standings_checked_at": "2027-01-02T07:53+09:00"
     },
     "UCL": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete"
     }
   }

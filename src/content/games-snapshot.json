@@ -1,15 +1,15 @@
 {
   "provider": "ESPN scoreboard (secondary)",
-  "updated_at": "2027-01-02T02:22+09:00",
+  "updated_at": "2027-01-02T07:53+09:00",
   "leagues": {
     "MLB": {
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": []
     },
     "NBA": {
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -148,10 +148,10 @@
           "away_name": "San Antonio Spurs",
           "venue_name": "Capital One Arena",
           "home_name": "Washington Wizards",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nba/game/_/gameId/401910235/spurs-wizards"
+          "status": "live",
+          "away_score": 50,
+          "home_score": 39,
+          "source_url": "https://www.espn.com/nba/game?gameId=401910235"
         },
         {
           "id": "NBA-401910236",
@@ -478,7 +478,7 @@
       ]
     },
     "NFL": {
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -695,7 +695,7 @@
       ]
     },
     "NHL": {
-      "checked_at": "2027-01-02T02:22+09:00",
+      "checked_at": "2027-01-02T07:53+09:00",
       "coverage": "complete",
       "failed_dates": [],
       "games": [
@@ -820,9 +820,9 @@
           "away_name": "Florida Panthers",
           "venue_name": "Bridgestone Arena",
           "home_name": "Nashville Predators",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 3,
+          "home_score": 4,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401893042/panthers-predators"
         },
         {
@@ -834,9 +834,9 @@
           "away_name": "Boston Bruins",
           "venue_name": "United Center",
           "home_name": "Chicago Blackhawks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
+          "status": "final",
+          "away_score": 2,
+          "home_score": 3,
           "source_url": "https://www.espn.com/nhl/game/_/gameId/401893043/bruins-blackhawks"
         },
         {
@@ -848,10 +848,10 @@
           "away_name": "New Jersey Devils",
           "venue_name": "Honda Center",
           "home_name": "Anaheim Ducks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893044/devils-ducks"
+          "status": "live",
+          "away_score": 1,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893044"
         },
         {
           "id": "NHL-401893045",
@@ -862,10 +862,10 @@
           "away_name": "Philadelphia Flyers",
           "venue_name": "SAP Center at San Jose",
           "home_name": "San Jose Sharks",
-          "status": "scheduled",
-          "away_score": null,
-          "home_score": null,
-          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893045/flyers-sharks"
+          "status": "live",
+          "away_score": 2,
+          "home_score": 0,
+          "source_url": "https://www.espn.com/nhl/game/_/gameId/401893045"
         },
         {
           "id": "NHL-401893046",
