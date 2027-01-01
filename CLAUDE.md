@@ -255,6 +255,11 @@
 - 사용자 승인. 휴대폰에서 검은 로고 화면이 로딩처럼 보여, `assets/main-background-m.mp4`에서 앞쪽 로고 3초를 빼고 960×540으로 다시 인코딩했다(6.2MB→3.1MB). 끝부분의 로고·슬로건은 그대로다. PC 영상(`main-background.mp4`)과 PC 대기 이미지는 바꾸지 않았다.
 - 휴대폰 대기 이미지는 영상 첫 장면인 `assets/main-background-m-poster.webp`다. 영상을 바꾸면 이 이미지도 새 첫 장면으로 함께 바꾸고, `?v=` 값을 build.py·site.js·site.css에서 같이 올린다.
 
+## 2027-01-01 추가: 검색용 리그 허브
+- 매일 찾는 검색을 받으려고 리그 허브를 둔다. 기존 `/nba/`는 주소를 유지한 채 오늘 일정·결과·동서부 순위를 앞에 둔다. 새 주소는 `/kbl/`, `/wkbl/`, `/epl/`, `/soccer/`, `/kovo-m/`, `/kovo-w/`.
+- NBA·해외축구 일정·점수·순위는 `src/tools/sync_league_hubs.py`가 ESPN 공개 기록으로 받아 `src/content/league-hubs.json`에 저장하고, `site-build.yml`이 30분마다 다시 빌드한다. KBL·WKBL·V리그는 공식 자동 수집 창구가 없어 사이트 분석 글과 `results.json`의 확인 점수만 보여 주고, 순위표는 비워 둔다.
+- 홈 히어로·NBA 사이드바 배치와 `/analysis/{리그}/` 주소는 그대로다. 허브 링크는 헤더 아래 리그 줄, 홈 소개 링크, 하단 메뉴에 둔다.
+
 ## 2026-12-29 추가: 일정 날짜는 방문 시각 기준으로 자동 갱신
 - 30분 간격으로 예약한 빌드가 실제로는 몇 시간씩 늦게 돌아 지난 경기가 '예정'으로 남았다. 이제 `site.js`의 `refreshSchedules()`가 방문한 시각(한국시간)에 맞춰 홈·`/nba/` 일정, 경기 스레드의 예정 경기, 뉴스의 TOMORROW'S/TODAY'S NBA GAMES, 홈 '경기 분석' 날짜를 바꾼다.
 - 빌드는 다음 경기까지 예비 카드로 함께 넣는다(`data-kst`, `data-spare`, `data-kst-rail`, `data-kst-day`, `data-kst-head`). 예비 카드의 `hidden`을 지우지 않는다. 화면에 보이는 개수와 승인된 배치는 그대로다. 점수와 새 경기 목록은 계속 빌드가 넣는다.

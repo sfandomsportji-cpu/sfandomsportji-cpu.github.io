@@ -37,7 +37,7 @@ def av(rel: str) -> str:
     return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else VER
 
 # 빌더가 만드는 최상위 경로 (다시 빌드할 때 지우고 새로 씀)
-GENERATED_DIRS = ['news', 'special', 'mlb', 'kbo', 'nba', 'nhl', 'nfl', 'soccer', 'analysis', 'community', 'magazine',
+GENERATED_DIRS = ['news', 'special', 'mlb', 'kbo', 'nba', 'nhl', 'nfl', 'soccer', 'epl', 'kbl', 'wkbl', 'kovo-m', 'kovo-w', 'analysis', 'community', 'magazine',
                   'about', 'contact', 'sitemap', 'feed', 'weekly', 'privacy', 'terms', 'rules', 'legal', 'ads-cookies', 'search', 'games', 'links', 'en']
 
 esc = lambda s: html.escape(str(s or ''), quote=True)
@@ -50,6 +50,7 @@ import weekly  # noqa: E402  (주간 인기 글 스냅샷)
 from build_article_cards import card_name, is_match_card  # noqa: E402  (글별 공유 카드 파일명)
 from editorial_paths import related as editorial_related, index as editorial_index
 import intl_hubs  # noqa: E402  (영어 6종목 허브 · 한국어 NHL/NFL 허브)
+import league_hubs  # noqa: E402  (검색용 리그 허브 · 일정·순위·분석 연결)
 
 
 # ───────────────────────── 콘텐츠 읽기 ─────────────────────────
@@ -1597,6 +1598,7 @@ def header(active: str, lang: str = 'ko') -> str:
     <button type="button" class="icon-btn" id="searchBtn" aria-label="{search_label}" aria-controls="searchBar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <a class="all-btn" href="/sitemap/"{CUR if active == "/sitemap/" else ""}>SITEMAP</a>
   </div>
+  {league_hubs.header_nav_html(active) if lang != 'en' else ''}
   <div class="search-bar" id="searchBar" data-panel hidden><div class="wrap"><form action="/search/" role="search"><label class="sr-only" for="q">{search_label}</label><input id="q" name="q" type="search" placeholder="{search_ph}" autocomplete="off"><button class="pill" type="submit">{search_label}</button></form></div></div>
 </header>'''
 
@@ -1629,7 +1631,7 @@ def footer(lang: str = 'ko') -> str:
         <p>SFANDOM은 스포츠 정보와 팬 토론을 위한 미디어입니다. 금전이 걸린 게임을 운영·중개하지 않습니다.</p></div>
       <div class="footer-right">
         <div class="socials">{socials}</div>
-        <nav class="footer-links" aria-label="하단 메뉴"><a href="/analysis/">스포츠 분석</a><a href="/community/">스포츠 커뮤니티</a><a href="/magazine/">스포츠 매거진</a><a href="/en/">English</a><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/ads-cookies/">광고·쿠키 고지</a><a href="/terms/">이용약관</a>{weekly_link}<a href="/feed/" class="footer-subscribe"><span aria-hidden="true">🔔</span> 내 팀 구독</a><a href="/rules/">커뮤니티 규칙</a><a href="/legal/">법률고지</a></nav>
+        <nav class="footer-links" aria-label="하단 메뉴"><a href="/nba/">NBA 일정·순위</a><a href="/kbl/">KBL 일정</a><a href="/epl/">프리미어리그 순위</a><a href="/soccer/">오늘 축구 경기</a><a href="/analysis/">스포츠 분석</a><a href="/community/">스포츠 커뮤니티</a><a href="/magazine/">스포츠 매거진</a><a href="/en/">English</a><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/ads-cookies/">광고·쿠키 고지</a><a href="/terms/">이용약관</a>{weekly_link}<a href="/feed/" class="footer-subscribe"><span aria-hidden="true">🔔</span> 내 팀 구독</a><a href="/rules/">커뮤니티 규칙</a><a href="/legal/">법률고지</a></nav>
       </div>
     </div>
     <div class="copy"><span>© 2026 SFANDOM. ALL RIGHTS RESERVED.</span><span>기록 출처 · 각 리그·구단 공식 자료</span></div>
@@ -2247,7 +2249,7 @@ def build_home():
 
 <section class="wrap seo-home" aria-label="SFANDOM 소개">
   <p class="seo-home-line">SFANDOM 스포츠 분석 · 스포츠 커뮤니티 · 스포츠 매거진</p>
-  <nav class="seo-home-links" aria-label="주요 메뉴"><a href="/analysis/">스포츠 분석</a><a href="/community/">스포츠 커뮤니티</a><a href="/magazine/">스포츠 매거진</a><a href="/en/">English</a></nav>
+  <nav class="seo-home-links" aria-label="주요 메뉴"><a href="/nba/">오늘 NBA 경기 일정</a><a href="/kbl/">KBL 일정</a><a href="/epl/">프리미어리그 순위</a><a href="/soccer/">오늘 축구 경기</a><a href="/wkbl/">WKBL</a><a href="/kovo-m/">V리그 남자</a><a href="/kovo-w/">V리그 여자</a><a href="/analysis/">스포츠 분석</a><a href="/community/">스포츠 커뮤니티</a><a href="/magazine/">스포츠 매거진</a><a href="/en/">English</a></nav>
 </section>
 
 {sc_html}
@@ -2668,37 +2670,10 @@ def build_hubs():
           + f'<div class="wrap">{intl_hubs.lang_switch_html("/mlb/", "ko")}</div>'
           + two_col(main, '<div class="aside-box" style="margin-top:24px"><h2>POSTSEASON</h2><a href="/special/postseason-2026/">2026 포스트시즌 대진표 · 일정 →</a><a href="/community/">경기 얘기는 팬 보드에서 →</a></div>'),
           path='/mlb/', description='MLB 뉴스와 경기 분석, 매거진을 한국시간 기준으로 모았어요. 메이저리그 이야기를 한곳에서 볼 수 있어요.', active='/mlb/'))
-    # NBA 허브
+    # NBA 특집 선수 페이지는 기존 주소를 유지한다. 허브 본문은 league_hubs가 매일 일정·순위로 다시 쓴다.
     featured_pages()
-    story = ''.join(f'<div class="nba-story"><b>{x["k"]}</b><h3>{esc(x["t"])}</h3><p>{esc(x["x"])}</p></div>' for x in NBA['storylines'])
-    featured_block = featured_section()
-    nba_arts = [a for a in ARTICLES if a.league == 'NBA']
-    nsec = lambda kind, title, kr, anchor: (f'<section id="{anchor}" class="sec"><div class="sec-head"><h2 class="sec-title">{title} <span class="kr">{kr}</span></h2></div>'
-                                            + '<div class="card-grid">' + ''.join(mag_card(a) for a in nba_arts if a.kind == kind) + '</div></section>') if any(a.kind == kind for a in nba_arts) else ''
-    _arts = [(k, t, nsec(k, t, kr, k)) for k, t, kr in (('news', 'NEWS', 'NBA 뉴스'), ('analysis', 'ANALYSIS', '경기 프리뷰'), ('magazine', 'MAGAZINE', '기획 · 스포트라이트'))]
-    _arts = [x for x in _arts if x[2]]
-    art_tabs = ('<div class="art-tabs" data-art-tabs><div class="art-tab-bar" role="tablist">'
-                + ''.join(f'<button type="button" role="tab" data-panel="{k}" aria-selected="{"true" if i == 0 else "false"}">{ {"news": "뉴스", "analysis": "분석", "magazine": "매거진"}[k] }</button>' for i, (k, t, h) in enumerate(_arts))
-                + '</div>' + ''.join(h for k, t, h in _arts) + '</div>') if _arts else ''
-    nba_tabs = tabs([('뉴스', '#news'), ('분석', '#analysis'), ('매거진', '#magazine'), ('크리스마스', '#christmas'), ('특집 선수', '#featured')], '')
-    opening_started = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))) >= dt.datetime.fromisoformat(NBA["opening_kst"])
-    nba_description = ('2026-27 정규시즌이 한창이에요. 최신 경기 일정과 결과, 개막 주간 기록, 시즌 분석을 한국시간으로 볼 수 있어요.'
-                       if opening_started else '새 시즌 개막까지 ' + nba_dday() + '. 개막 주간 일정과 프리뷰를 한국시간으로 미리 볼 수 있어요.')
-    nba_body = (page_head('NBA <span class="accent">2026-27</span>', nba_description, [('NBA', '')], nba_tabs)
-                + f'<div class="wrap">{intl_hubs.lang_switch_html("/nba/", "ko")}</div>'
-                + f'''<div class="wrap">
-{art_tabs}
-<section class="sec" id="christmas"><div class="sec-head"><h2 class="sec-title">CHRISTMAS <span class="outline">DAY</span></h2><span class="muted">현지 12.25 · 한국시간 12.26</span></div><div class="nba-stage solo"><div class="nba-rail five">{nba_cards(NBA["christmas"])}</div></div></section>
-{featured_block}
-<section class="discuss"><div><h2>NBA 얘기는 팬 보드에서</h2><p>오늘 경기, 우승 후보, 기대되는 팀까지 편하게 얘기해 봐요.</p></div><a class="fb-icon" href="/community/" aria-label="팬 보드 들어가기">{talk_icon(30)}<span>팬 보드</span></a></section>
-</div>''')
-    nba_seo_title = ('NBA 2026-27 정규시즌 일정·결과·경기 분석 (한국시간)' if opening_started else 'NBA 프리시즌 최종 결과·다음 경기 일정 (한국시간)')
-    nba_seo_desc = ('NBA 2026-27 정규시즌 최신 경기 결과와 다음 일정, 경기 프리뷰와 분석을 한국시간으로 정리했어요.' if opening_started
-                    else 'NBA 2026-27 프리시즌 결과와 다음 일정, 개막 주간 경기 정보를 한국시간으로 정리.')
-    write('/nba/', layout(nba_seo_title, nba_body, path='/nba/', description=nba_seo_desc, active='/nba/',
-          ld=[breadcrumb_ld([('NBA', '/nba/')])]),
-          search=({'u': '/nba/', 't': 'NBA 정규시즌 일정·결과', 's': '정규시즌 경기 결과 · 다음 일정 · 경기 분석', 'k': 'NBA', 'd': TODAY.replace('-', '.'), 'x': 'NBA 2026-27 정규시즌 최신 결과와 일정'} if opening_started
-                  else {'u': '/nba/', 't': 'NBA 프리시즌 최종 점수와 다음 일정', 's': '프리시즌 종료 경기 · 다음 일정 · 정규시즌 개막', 'k': 'NBA', 'd': TODAY.replace('-', '.'), 'x': 'NBA 프리시즌 최신 확인 점수와 향후 일정'}))
+    featured_section()
+    nba_cards(NBA.get('christmas') or [])
     # 포스트시즌 특집
     wc = ''.join(wc_result(w) for w in PS['wildcard'])
     dsf = ''.join(ds_card(d, link=False, full=True) for d in PS['division'])
@@ -3016,8 +2991,10 @@ def build_sitemap():
     cols = [
         ('NEWS', '/news/', '매일 올라오는 소식. 전부 토론 글이 된다',
          [k('뉴스 목록', '/news/'), k('모닝 에디션', '/news/morning/')] + eds),
-        ('NBA', '/nba/', '새 시즌 허브. 개막 주간 · 주요 일정',
-         [k('NBA 경기 일정', '/games/'), k('NBA 뉴스', '/nba/#news'), k('NBA 분석', '/analysis/nba/'), k('NBA 매거진', '/nba/#magazine'), k('크리스마스 경기', '/nba/#christmas'), k('주요 날짜', '/nba/#dates')]),
+        ('LEAGUE HUBS', '/nba/', '매일 갱신하는 리그 일정 · 순위 · 분석',
+         [k('오늘 NBA 경기 일정', '/nba/'), k('NBA 순위', '/nba/#standings'), k('KBL 일정', '/kbl/'), k('WKBL 일정', '/wkbl/'),
+          k('프리미어리그 순위', '/epl/'), k('오늘 축구 경기', '/soccer/'), k('V리그 남자', '/kovo-m/'), k('V리그 여자', '/kovo-w/'),
+          k('NBA 분석', '/analysis/nba/'), k('NBA 뉴스', '/nba/#news'), k('크리스마스 경기', '/nba/#christmas')]),
         ('MLB', '/mlb/', '포스트시즌 · 뉴스 · 분석 · 매거진',
          [k('포스트시즌 대진표', '/special/postseason-2026/'), k('디비전시리즈', '/special/postseason-2026/#division'), k('와일드카드 결과', '/special/postseason-2026/#wildcard'),
           *[k(lbl, '/mlb/#' + kd) for lbl, kd in (('MLB 뉴스', 'news'), ('MLB 분석', 'analysis'), ('MLB 매거진', 'magazine')) if any(a.league == 'MLB' and a.kind == kd for a in ARTICLES)]]),
@@ -3791,6 +3768,7 @@ def main():
         build_article(a)
     build_lists()
     build_hubs()
+    league_hubs.build(sys.modules[__name__])
     intl_hubs.build_korean_pro_hubs(sys.modules[__name__])
     build_specials()
     build_games()

@@ -15,6 +15,7 @@ body .header-in .icon-btn{width:32px}
 body .search-bar{color:var(--text);background:white}
 #main{min-width:0;color:#053c31}
 #main>.mint-intro{display:block!important;margin:14px 3.5vw;line-height:1.35}
+#main[data-mint="/nba/"]>.mint-intro{display:none!important}
 .mint-title{font:bold 24px Arial;letter-spacing:-.65px;margin:0 0 12px}
 .mint-banner{background:#cdf6e7 url(/assets/mascot/mint-banner.webp) center .32%/100% 508% no-repeat;border-radius:20px;aspect-ratio:2.54;display:flex;flex-direction:column;align-items:start;justify-content:center;padding:4%}
 .mint-banner.yellow{background-position:center 25.16%}
