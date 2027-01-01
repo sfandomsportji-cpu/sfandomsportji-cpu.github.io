@@ -109,9 +109,11 @@
     const names={'/nba/':'NBA','/mlb/':'MLB','/analysis/':'ANALYSIS','/community/':'FAN BOARD','/magazine/':'MAGAZINE','/sitemap/':'SITEMAP'};
     if(names[path]){
       const h=mobile('div','mint-title',names[path]+'.');
-      if(intro)intro.prepend(h);
-      else{h.style.margin='16px 3.5vw';root.prepend(h)}
-      if(path!=='/mlb/')hide(head);
+      if(path!=='/nba/'){
+        if(intro)intro.prepend(h);
+        else{h.style.margin='16px 3.5vw';root.prepend(h)}
+      }
+      if(path!=='/mlb/' && path!=='/nba/')hide(head);
     }
     if(path==='/'){
       q('.m-home .m-an')?.after(feature());

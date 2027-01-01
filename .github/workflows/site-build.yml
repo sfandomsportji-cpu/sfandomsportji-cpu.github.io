@@ -46,6 +46,8 @@ jobs:
         run: python3 src/tools/build_article_cards.py
       - name: Sync league scores and schedules (ESPN, verified states only)
         run: python3 src/tools/sync_games.py
+      - name: Sync league hub schedules and standings (ESPN, verified numbers only)
+        run: python3 src/tools/sync_league_hubs.py
       - name: Sync NPB scores (npb.jp, robots.txt 허용 · 실패 시 이전 값 유지)
         run: |
           rc=0
@@ -89,6 +91,7 @@ jobs:
             # 다른 배포와 겹쳐 리셋했을 때도 점수 스냅샷을 반드시 다시 수집한다.
             # HTML만 재생성하면 새로 확인한 NPB 날짜가 사라질 수 있다.
             python3 src/tools/sync_games.py
+            python3 src/tools/sync_league_hubs.py
             python3 src/tools/sync_npb.py
             python3 src/tools/sync_postseason.py
             python3 src/build.py

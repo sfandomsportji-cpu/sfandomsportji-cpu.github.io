@@ -23,10 +23,11 @@ jobs:
       - name: Install image dependency (same as site-build.yml)
         run: python3 -m pip install Pillow==11.3.0
       - name: Compile Python sources
-        run: python3 -m py_compile src/build.py src/tools/sync_games.py src/tools/editorial_paths.py
+        run: python3 -m py_compile src/build.py src/tools/sync_games.py src/tools/sync_league_hubs.py src/tools/league_hubs.py src/tools/editorial_paths.py
       - name: Verify provider access and refresh snapshot in CI
         run: |
           python3 src/tools/sync_games.py
+          python3 src/tools/sync_league_hubs.py
           python3 - <<'PY'
           import datetime as dt
           import json
@@ -80,6 +81,11 @@ jobs:
           assert "스포츠에서 얻은 가치를 다시 사람에게" in about, "about mission lost"
           assert 'id="scorePreviewTitle"' in home, "homepage multi-league preview missing"
           assert 'sf-scores__league' in games, "game center missing"
+          for hub in ("nba", "kbl", "wkbl", "epl", "soccer", "kovo-m", "kovo-w"):
+              page = (root / hub / "index.html").read_text(encoding="utf-8")
+              assert f'rel="canonical" href="https://sfandom.com/{hub}/"' in page, f"{hub} canonical missing"
+              assert 'id="today"' in page and 'id="standings"' in page, f"{hub} hub sections missing"
+              assert "놀이터" not in page and "베팅" not in page and "배당" not in page
           for lg in ("MLB", "NBA", "NFL", "NHL"):
               assert f'aria-label="{lg} 경기 결과와 일정"' in games, f"{lg} game center section missing"
           assert games.count('class="sf-scores__league"') >= 4, "game center leagues missing"

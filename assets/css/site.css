@@ -2063,3 +2063,55 @@ section[aria-labelledby="newsTitle"] .news-list .nl .nl-logos i{font-size:13px}
   .mc-stage.in-article{background:#e3f7ee}
   .mc-stage.in-article .mc-team,.mc-stage.in-article .mc-team *{color:#06382b}
 }
+
+/* 검색용 리그 허브: 일정 · 결과 · 순위. 홈 히어로·사이드바 배치는 그대로 둔다. */
+html{scroll-padding-top:132px}
+.league-nav{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;padding:8px var(--gut) 10px;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+.league-nav a{color:var(--text-3,#9aa3b5);text-decoration:none;white-space:nowrap}
+.league-nav a[aria-current="page"],.league-nav a:hover{color:var(--text,#fff)}
+.lg-switch{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.lg-switch a{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid var(--line,#2a2f3d);border-radius:999px;color:var(--text);text-decoration:none;font-size:13px}
+.lg-switch a[aria-current="page"]{border-color:var(--red,#e10600);background:var(--red,#e10600);color:#fff}
+.lg-note,.lg-moreline{margin:0 0 18px;color:var(--text-3,#9aa3b5);font-size:14px;line-height:1.6}
+.lg-moreline a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.lg-sec{padding-top:28px;scroll-margin-top:140px}
+.lg-sub{margin:18px 0 8px;font-size:18px}
+.lg-games{display:flex;flex-direction:column;gap:8px}
+.lg-game{display:grid;grid-template-columns:92px minmax(0,1fr) 78px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line,#2a2f3d);border-radius:14px;background:rgba(255,255,255,.03);color:inherit;text-decoration:none}
+.lg-when{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.lg-when small{color:var(--text-3,#9aa3b5);font-size:12px}
+.lg-side{display:flex;align-items:center;gap:8px;min-width:0}
+.lg-side b{font-size:15px;line-height:1.3}
+.lg-side .tlogo-wrap,.lg-side .tlogo-wrap.lg{width:36px;height:36px;flex:0 0 36px}
+.lg-away{justify-content:flex-end;text-align:right}
+.lg-away b{order:-1}
+.lg-score{font-family:var(--display);font-size:22px;letter-spacing:.04em;text-align:center;white-space:nowrap}
+.lg-score span{margin:0 4px;color:var(--text-3,#9aa3b5)}
+.lg-score-vs{font-size:14px;color:var(--text-3,#9aa3b5)}
+.lg-more{font-size:12px;color:var(--text-3,#9aa3b5);white-space:nowrap}
+.lg-standings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lg-table-block h3{margin:0 0 8px;font-size:18px}
+.lg-table-block .tlogo-wrap,.pb-table .tlogo-wrap{width:28px;height:28px;display:inline-flex;vertical-align:middle;margin-right:6px}
+.lg-table table{min-width:0}
+.lg-legacy{padding-top:12px}
+@media(max-width:760px){
+  html{scroll-padding-top:118px}
+  .league-nav{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding:6px 3.5vw 8px;color:#fff}
+  .league-nav a:last-child{padding-right:12px}
+  .league-nav a{color:#e8fff6}
+  .league-nav a[aria-current="page"],.league-nav a:hover{color:#98ffce}
+  .lg-switch a[aria-current="page"]{background:#00694e;border-color:#00694e;color:#fff}
+  .lg-game{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);grid-template-areas:"when when when" "home score away" "more more more";row-gap:8px}
+  .lg-when{grid-area:when;flex-direction:row;justify-content:space-between;align-items:baseline}
+  .lg-side:not(.lg-away){grid-area:home;flex-direction:column;align-items:flex-start}
+  .lg-score{grid-area:score}
+  .lg-away{grid-area:away;flex-direction:column;align-items:flex-end}
+  .lg-away b{order:0}
+  .lg-more{grid-area:more}
+  .lg-standings{grid-template-columns:1fr}
+  .lg-side b{font-size:13px;white-space:normal}
+  .lg-table-soccer th:nth-child(n+4):nth-child(-n+8),.lg-table-soccer td:nth-child(n+4):nth-child(-n+8){display:none}
+  .lg-sec{scroll-margin-top:118px}
+}
+body:has(main>.m-home) .league-nav{border-top-color:#d7eee5}
+body:has(main>.m-home) .league-nav a{color:#e8fff6}
