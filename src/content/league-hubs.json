@@ -1,6 +1,6 @@
 {
   "provider": "ESPN scoreboard and standings (secondary)",
-  "updated_at": "2027-01-01T14:50+09:00",
+  "updated_at": "2027-01-01T17:55+09:00",
   "nba": {
     "games": [
       {
@@ -680,7 +680,7 @@
       }
     ],
     "failed_dates": [],
-    "checked_at": "2027-01-01T14:50+09:00",
+    "checked_at": "2027-01-01T17:55+09:00",
     "coverage": "complete",
     "standings": {
       "east": [
@@ -958,7 +958,7 @@
         }
       ]
     },
-    "standings_checked_at": "2027-01-01T14:50+09:00"
+    "standings_checked_at": "2027-01-01T17:55+09:00"
   },
   "soccer": {
     "EPL": {
@@ -1220,7 +1220,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T14:50+09:00",
+      "checked_at": "2027-01-01T17:55+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1484,7 +1484,7 @@
           "ga": "39"
         }
       ],
-      "standings_checked_at": "2027-01-01T14:50+09:00"
+      "standings_checked_at": "2027-01-01T17:55+09:00"
     },
     "LALIGA": {
       "games": [
@@ -1640,7 +1640,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T14:50+09:00",
+      "checked_at": "2027-01-01T17:55+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1904,12 +1904,12 @@
           "ga": "43"
         }
       ],
-      "standings_checked_at": "2027-01-01T14:50+09:00"
+      "standings_checked_at": "2027-01-01T17:55+09:00"
     },
     "BUNDESLIGA": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-01T14:50+09:00",
+      "checked_at": "2027-01-01T17:55+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2147,7 +2147,7 @@
           "ga": "36"
         }
       ],
-      "standings_checked_at": "2027-01-01T14:50+09:00"
+      "standings_checked_at": "2027-01-01T17:55+09:00"
     },
     "SERIEA": {
       "games": [
@@ -2303,7 +2303,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T14:50+09:00",
+      "checked_at": "2027-01-01T17:55+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2567,7 +2567,7 @@
           "ga": "30"
         }
       ],
-      "standings_checked_at": "2027-01-01T14:50+09:00"
+      "standings_checked_at": "2027-01-01T17:55+09:00"
     },
     "LIGUE1": {
       "games": [
@@ -2708,7 +2708,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T14:50+09:00",
+      "checked_at": "2027-01-01T17:55+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2946,12 +2946,12 @@
           "ga": "28"
         }
       ],
-      "standings_checked_at": "2027-01-01T14:50+09:00"
+      "standings_checked_at": "2027-01-01T17:55+09:00"
     },
     "UCL": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-01T14:50+09:00",
+      "checked_at": "2027-01-01T17:55+09:00",
       "coverage": "complete"
     }
   }
