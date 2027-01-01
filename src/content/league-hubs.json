@@ -1,98 +1,8 @@
 {
   "provider": "ESPN scoreboard and standings (secondary)",
-  "updated_at": "2027-01-01T17:55+09:00",
+  "updated_at": "2027-01-02T02:22+09:00",
   "nba": {
     "games": [
-      {
-        "id": "NBA-401910220",
-        "league": "NBA",
-        "start_kst": "2026-12-31T09:00+09:00",
-        "away": "NOP",
-        "home": "DET",
-        "away_name": "New Orleans Pelicans",
-        "home_name": "Detroit Pistons",
-        "away_short": "Pelicans",
-        "home_short": "Pistons",
-        "status": "final",
-        "away_score": 97,
-        "home_score": 115,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910220/pelicans-pistons"
-      },
-      {
-        "id": "NBA-401910221",
-        "league": "NBA",
-        "start_kst": "2026-12-31T09:30+09:00",
-        "away": "WAS",
-        "home": "TOR",
-        "away_name": "Washington Wizards",
-        "home_name": "Toronto Raptors",
-        "away_short": "Wizards",
-        "home_short": "Raptors",
-        "status": "final",
-        "away_score": 100,
-        "home_score": 113,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910221/wizards-raptors"
-      },
-      {
-        "id": "NBA-401910222",
-        "league": "NBA",
-        "start_kst": "2026-12-31T10:00+09:00",
-        "away": "BOS",
-        "home": "CHI",
-        "away_name": "Boston Celtics",
-        "home_name": "Chicago Bulls",
-        "away_short": "Celtics",
-        "home_short": "Bulls",
-        "status": "final",
-        "away_score": 115,
-        "home_score": 100,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910222/celtics-bulls"
-      },
-      {
-        "id": "NBA-401910223",
-        "league": "NBA",
-        "start_kst": "2026-12-31T11:00+09:00",
-        "away": "PHI",
-        "home": "PHX",
-        "away_name": "Philadelphia 76ers",
-        "home_name": "Phoenix Suns",
-        "away_short": "76ers",
-        "home_short": "Suns",
-        "status": "final",
-        "away_score": 117,
-        "home_score": 123,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910223/76ers-suns"
-      },
-      {
-        "id": "NBA-401910224",
-        "league": "NBA",
-        "start_kst": "2026-12-31T11:00+09:00",
-        "away": "NYK",
-        "home": "UTA",
-        "away_name": "New York Knicks",
-        "home_name": "Utah Jazz",
-        "away_short": "Knicks",
-        "home_short": "Jazz",
-        "status": "final",
-        "away_score": 115,
-        "home_score": 111,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910224/knicks-jazz"
-      },
-      {
-        "id": "NBA-401910225",
-        "league": "NBA",
-        "start_kst": "2026-12-31T12:00+09:00",
-        "away": "HOU",
-        "home": "GSW",
-        "away_name": "Houston Rockets",
-        "home_name": "Golden State Warriors",
-        "away_short": "Rockets",
-        "home_short": "Warriors",
-        "status": "final",
-        "away_score": 105,
-        "home_score": 106,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910225/rockets-warriors"
-      },
       {
         "id": "NBA-401910226",
         "league": "NBA",
@@ -677,10 +587,145 @@
         "away_score": null,
         "home_score": null,
         "source_url": "https://www.espn.com/nba/game/_/gameId/401910264/knicks-trail-blazers"
+      },
+      {
+        "id": "NBA-401910265",
+        "league": "NBA",
+        "start_kst": "2027-01-06T09:00+09:00",
+        "away": "ATL",
+        "home": "CHA",
+        "away_name": "Atlanta Hawks",
+        "home_name": "Charlotte Hornets",
+        "away_short": "Hawks",
+        "home_short": "Hornets",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910265/hawks-hornets"
+      },
+      {
+        "id": "NBA-401910266",
+        "league": "NBA",
+        "start_kst": "2027-01-06T09:00+09:00",
+        "away": "TOR",
+        "home": "CLE",
+        "away_name": "Toronto Raptors",
+        "home_name": "Cleveland Cavaliers",
+        "away_short": "Raptors",
+        "home_short": "Cavaliers",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910266/raptors-cavaliers"
+      },
+      {
+        "id": "NBA-401910267",
+        "league": "NBA",
+        "start_kst": "2027-01-06T09:00+09:00",
+        "away": "LAC",
+        "home": "ORL",
+        "away_name": "LA Clippers",
+        "home_name": "Orlando Magic",
+        "away_short": "Clippers",
+        "home_short": "Magic",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910267/clippers-magic"
+      },
+      {
+        "id": "NBA-401910268",
+        "league": "NBA",
+        "start_kst": "2027-01-06T09:00+09:00",
+        "away": "LAL",
+        "home": "WAS",
+        "away_name": "Los Angeles Lakers",
+        "home_name": "Washington Wizards",
+        "away_short": "Lakers",
+        "home_short": "Wizards",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910268/lakers-wizards"
+      },
+      {
+        "id": "NBA-401910269",
+        "league": "NBA",
+        "start_kst": "2027-01-06T09:30+09:00",
+        "away": "MEM",
+        "home": "MIA",
+        "away_name": "Memphis Grizzlies",
+        "home_name": "Miami Heat",
+        "away_short": "Grizzlies",
+        "home_short": "Heat",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910269/grizzlies-heat"
+      },
+      {
+        "id": "NBA-401910270",
+        "league": "NBA",
+        "start_kst": "2027-01-06T10:00+09:00",
+        "away": "MIL",
+        "home": "CHI",
+        "away_name": "Milwaukee Bucks",
+        "home_name": "Chicago Bulls",
+        "away_short": "Bucks",
+        "home_short": "Bulls",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910270/bucks-bulls"
+      },
+      {
+        "id": "NBA-401910271",
+        "league": "NBA",
+        "start_kst": "2027-01-06T10:00+09:00",
+        "away": "MIN",
+        "home": "HOU",
+        "away_name": "Minnesota Timberwolves",
+        "home_name": "Houston Rockets",
+        "away_short": "Timberwolves",
+        "home_short": "Rockets",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910271/timberwolves-rockets"
+      },
+      {
+        "id": "NBA-401910272",
+        "league": "NBA",
+        "start_kst": "2027-01-06T12:00+09:00",
+        "away": "PHX",
+        "home": "DEN",
+        "away_name": "Phoenix Suns",
+        "home_name": "Denver Nuggets",
+        "away_short": "Suns",
+        "home_short": "Nuggets",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910272/suns-nuggets"
+      },
+      {
+        "id": "NBA-401910273",
+        "league": "NBA",
+        "start_kst": "2027-01-06T12:00+09:00",
+        "away": "DET",
+        "home": "SAC",
+        "away_name": "Detroit Pistons",
+        "home_name": "Sacramento Kings",
+        "away_short": "Pistons",
+        "home_short": "Kings",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910273/pistons-kings"
       }
     ],
     "failed_dates": [],
-    "checked_at": "2027-01-01T17:55+09:00",
+    "checked_at": "2027-01-02T02:22+09:00",
     "coverage": "complete",
     "standings": {
       "east": [
@@ -958,116 +1003,11 @@
         }
       ]
     },
-    "standings_checked_at": "2027-01-01T17:55+09:00"
+    "standings_checked_at": "2027-01-02T02:22+09:00"
   },
   "soccer": {
     "EPL": {
       "games": [
-        {
-          "id": "EPL-401878730",
-          "league": "EPL",
-          "start_kst": "2026-12-31T04:30+09:00",
-          "away": "BRE",
-          "home": "COV",
-          "away_name": "Brentford",
-          "home_name": "Coventry City",
-          "away_short": "Brentford",
-          "home_short": "Coventry",
-          "status": "final",
-          "away_score": 3,
-          "home_score": 1,
-          "source_url": "https://www.espn.com/soccer/match/_/gameId/401878730/brentford-coventry-city"
-        },
-        {
-          "id": "EPL-401879187",
-          "league": "EPL",
-          "start_kst": "2026-12-31T04:30+09:00",
-          "away": "NFO",
-          "home": "NEW",
-          "away_name": "Nottingham Forest",
-          "home_name": "Newcastle United",
-          "away_short": "Nottm Forest",
-          "home_short": "Newcastle",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879187/nottingham-forest-newcastle-united"
-        },
-        {
-          "id": "EPL-401879188",
-          "league": "EPL",
-          "start_kst": "2026-12-31T04:30+09:00",
-          "away": "SUN",
-          "home": "MAN",
-          "away_name": "Sunderland",
-          "home_name": "Manchester United",
-          "away_short": "Sunderland",
-          "home_short": "Man Utd",
-          "status": "final",
-          "away_score": 0,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879188/sunderland-manchester-united"
-        },
-        {
-          "id": "EPL-401879191",
-          "league": "EPL",
-          "start_kst": "2026-12-31T04:30+09:00",
-          "away": "ARS",
-          "home": "FUL",
-          "away_name": "Arsenal",
-          "home_name": "Fulham",
-          "away_short": "Arsenal",
-          "home_short": "Fulham",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 1,
-          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879191/arsenal-fulham"
-        },
-        {
-          "id": "EPL-401879193",
-          "league": "EPL",
-          "start_kst": "2026-12-31T04:30+09:00",
-          "away": "BOU",
-          "home": "CRY",
-          "away_name": "AFC Bournemouth",
-          "home_name": "Crystal Palace",
-          "away_short": "Bournemouth",
-          "home_short": "C Palace",
-          "status": "final",
-          "away_score": 2,
-          "home_score": 0,
-          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879193/afc-bournemouth-crystal-palace"
-        },
-        {
-          "id": "EPL-401879189",
-          "league": "EPL",
-          "start_kst": "2026-12-31T05:15+09:00",
-          "away": "CHE",
-          "home": "IPS",
-          "away_name": "Chelsea",
-          "home_name": "Ipswich Town",
-          "away_short": "Chelsea",
-          "home_short": "Ipswich",
-          "status": "final",
-          "away_score": 4,
-          "home_score": 0,
-          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879189/chelsea-ipswich-town"
-        },
-        {
-          "id": "EPL-401879194",
-          "league": "EPL",
-          "start_kst": "2026-12-31T05:15+09:00",
-          "away": "LIV",
-          "home": "AVL",
-          "away_name": "Liverpool",
-          "home_name": "Aston Villa",
-          "away_short": "Liverpool",
-          "home_short": "Aston Villa",
-          "status": "final",
-          "away_score": 5,
-          "home_score": 2,
-          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879194/liverpool-aston-villa"
-        },
         {
           "id": "EPL-401879182",
           "league": "EPL",
@@ -1217,10 +1157,85 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/soccer/match/_/gameId/401879180/tottenham-hotspur-manchester-city"
+        },
+        {
+          "id": "EPL-401879169",
+          "league": "EPL",
+          "start_kst": "2027-01-06T04:30+09:00",
+          "away": "HUL",
+          "home": "NFO",
+          "away_name": "Hull City",
+          "home_name": "Nottingham Forest",
+          "away_short": "Hull",
+          "home_short": "Nottm Forest",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879169/hull-city-nottingham-forest"
+        },
+        {
+          "id": "EPL-401879174",
+          "league": "EPL",
+          "start_kst": "2027-01-06T04:30+09:00",
+          "away": "AVL",
+          "home": "EVE",
+          "away_name": "Aston Villa",
+          "home_name": "Everton",
+          "away_short": "Aston Villa",
+          "home_short": "Everton",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879174/aston-villa-everton"
+        },
+        {
+          "id": "EPL-401879176",
+          "league": "EPL",
+          "start_kst": "2027-01-06T04:30+09:00",
+          "away": "BOU",
+          "home": "BHA",
+          "away_name": "AFC Bournemouth",
+          "home_name": "Brighton & Hove Albion",
+          "away_short": "Bournemouth",
+          "home_short": "Brighton",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879176/afc-bournemouth-brighton-hove-albion"
+        },
+        {
+          "id": "EPL-401879177",
+          "league": "EPL",
+          "start_kst": "2027-01-06T04:30+09:00",
+          "away": "BRE",
+          "home": "ARS",
+          "away_name": "Brentford",
+          "home_name": "Arsenal",
+          "away_short": "Brentford",
+          "home_short": "Arsenal",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401879177/brentford-arsenal"
+        },
+        {
+          "id": "EPL-401878727",
+          "league": "EPL",
+          "start_kst": "2027-01-06T05:15+09:00",
+          "away": "LIV",
+          "home": "SUN",
+          "away_name": "Liverpool",
+          "home_name": "Sunderland",
+          "away_short": "Liverpool",
+          "home_short": "Sunderland",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401878727/liverpool-sunderland"
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T17:55+09:00",
+      "checked_at": "2027-01-02T02:22+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1484,7 +1499,7 @@
           "ga": "39"
         }
       ],
-      "standings_checked_at": "2027-01-01T17:55+09:00"
+      "standings_checked_at": "2027-01-02T02:22+09:00"
     },
     "LALIGA": {
       "games": [
@@ -1640,7 +1655,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T17:55+09:00",
+      "checked_at": "2027-01-02T02:22+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1904,12 +1919,12 @@
           "ga": "43"
         }
       ],
-      "standings_checked_at": "2027-01-01T17:55+09:00"
+      "standings_checked_at": "2027-01-02T02:22+09:00"
     },
     "BUNDESLIGA": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-01T17:55+09:00",
+      "checked_at": "2027-01-02T02:22+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2147,7 +2162,7 @@
           "ga": "36"
         }
       ],
-      "standings_checked_at": "2027-01-01T17:55+09:00"
+      "standings_checked_at": "2027-01-02T02:22+09:00"
     },
     "SERIEA": {
       "games": [
@@ -2300,10 +2315,55 @@
           "away_score": null,
           "home_score": null,
           "source_url": "https://www.espn.com/soccer/match/_/gameId/401875000/juventus-bologna"
+        },
+        {
+          "id": "SERIEA-401875099",
+          "league": "SERIEA",
+          "start_kst": "2027-01-06T02:30+09:00",
+          "away": "ROMA",
+          "home": "VEN",
+          "away_name": "AS Roma",
+          "home_name": "Venezia",
+          "away_short": "AS Roma",
+          "home_short": "Venezia",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875099/as-roma-venezia"
+        },
+        {
+          "id": "SERIEA-401875126",
+          "league": "SERIEA",
+          "start_kst": "2027-01-06T02:30+09:00",
+          "away": "MON",
+          "home": "GEN",
+          "away_name": "Monza",
+          "home_name": "Genoa",
+          "away_short": "Monza",
+          "home_short": "Genoa",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875126/monza-genoa"
+        },
+        {
+          "id": "SERIEA-401875034",
+          "league": "SERIEA",
+          "start_kst": "2027-01-06T04:45+09:00",
+          "away": "FIO",
+          "home": "MIL",
+          "away_name": "Fiorentina",
+          "home_name": "AC Milan",
+          "away_short": "Fiorentina",
+          "home_short": "Milan",
+          "status": "scheduled",
+          "away_score": null,
+          "home_score": null,
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875034/fiorentina-ac-milan"
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T17:55+09:00",
+      "checked_at": "2027-01-02T02:22+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2567,7 +2627,7 @@
           "ga": "30"
         }
       ],
-      "standings_checked_at": "2027-01-01T17:55+09:00"
+      "standings_checked_at": "2027-01-02T02:22+09:00"
     },
     "LIGUE1": {
       "games": [
@@ -2708,7 +2768,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-01T17:55+09:00",
+      "checked_at": "2027-01-02T02:22+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2946,12 +3006,12 @@
           "ga": "28"
         }
       ],
-      "standings_checked_at": "2027-01-01T17:55+09:00"
+      "standings_checked_at": "2027-01-02T02:22+09:00"
     },
     "UCL": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-01T17:55+09:00",
+      "checked_at": "2027-01-02T02:22+09:00",
       "coverage": "complete"
     }
   }
