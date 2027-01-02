@@ -1,6 +1,6 @@
 {
   "provider": "ESPN scoreboard and standings (secondary)",
-  "updated_at": "2027-01-02T11:42+09:00",
+  "updated_at": "2027-01-02T12:28+09:00",
   "nba": {
     "games": [
       {
@@ -163,10 +163,10 @@
         "home_name": "Detroit Pistons",
         "away_short": "Magic",
         "home_short": "Pistons",
-        "status": "live",
-        "away_score": 93,
-        "home_score": 106,
-        "source_url": "https://www.espn.com/nba/game?gameId=401910236"
+        "status": "final",
+        "away_score": 104,
+        "home_score": 119,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910236/magic-pistons"
       },
       {
         "id": "NBA-401910237",
@@ -178,10 +178,10 @@
         "home_name": "Toronto Raptors",
         "away_short": "Clippers",
         "home_short": "Raptors",
-        "status": "live",
-        "away_score": 84,
-        "home_score": 103,
-        "source_url": "https://www.espn.com/nba/game?gameId=401910237"
+        "status": "final",
+        "away_score": 95,
+        "home_score": 130,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910237/clippers-raptors"
       },
       {
         "id": "NBA-401910238",
@@ -193,10 +193,10 @@
         "home_name": "Milwaukee Bucks",
         "away_short": "76ers",
         "home_short": "Bucks",
-        "status": "live",
-        "away_score": 76,
-        "home_score": 72,
-        "source_url": "https://www.espn.com/nba/game?gameId=401910238"
+        "status": "final",
+        "away_score": 113,
+        "home_score": 101,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910238/76ers-bucks"
       },
       {
         "id": "NBA-401910239",
@@ -209,8 +209,8 @@
         "away_short": "Mavericks",
         "home_short": "Rockets",
         "status": "live",
-        "away_score": 64,
-        "home_score": 47,
+        "away_score": 94,
+        "home_score": 78,
         "source_url": "https://www.espn.com/nba/game?gameId=401910239"
       },
       {
@@ -224,8 +224,8 @@
         "away_short": "Celtics",
         "home_short": "Jazz",
         "status": "live",
-        "away_score": 5,
-        "home_score": 3,
+        "away_score": 52,
+        "home_score": 52,
         "source_url": "https://www.espn.com/nba/game?gameId=401910240"
       },
       {
@@ -725,7 +725,7 @@
       }
     ],
     "failed_dates": [],
-    "checked_at": "2027-01-02T11:42+09:00",
+    "checked_at": "2027-01-02T12:28+09:00",
     "coverage": "complete",
     "standings": {
       "east": [
@@ -742,24 +742,24 @@
           "rank": 2,
           "abbr": "PHI",
           "name": "Philadelphia 76ers",
-          "wins": 22,
+          "wins": 23,
           "losses": 12,
-          "pct": ".647",
-          "gb": "3.5"
+          "pct": ".657",
+          "gb": "3"
         },
         {
           "rank": 3,
-          "abbr": "ATL",
-          "name": "Atlanta Hawks",
-          "wins": 20,
+          "abbr": "DET",
+          "name": "Detroit Pistons",
+          "wins": 21,
           "losses": 13,
-          "pct": ".606",
-          "gb": "5"
+          "pct": ".618",
+          "gb": "4.5"
         },
         {
           "rank": 4,
-          "abbr": "DET",
-          "name": "Detroit Pistons",
+          "abbr": "ATL",
+          "name": "Atlanta Hawks",
           "wins": 20,
           "losses": 13,
           "pct": ".606",
@@ -779,9 +779,9 @@
           "abbr": "ORL",
           "name": "Orlando Magic",
           "wins": 18,
-          "losses": 15,
-          "pct": ".545",
-          "gb": "7"
+          "losses": 16,
+          "pct": ".529",
+          "gb": "7.5"
         },
         {
           "rank": 7,
@@ -803,6 +803,15 @@
         },
         {
           "rank": 9,
+          "abbr": "TOR",
+          "name": "Toronto Raptors",
+          "wins": 15,
+          "losses": 19,
+          "pct": ".441",
+          "gb": "10.5"
+        },
+        {
+          "rank": 10,
           "abbr": "IND",
           "name": "Indiana Pacers",
           "wins": 15,
@@ -811,18 +820,9 @@
           "gb": "10.5"
         },
         {
-          "rank": 10,
+          "rank": 11,
           "abbr": "CHA",
           "name": "Charlotte Hornets",
-          "wins": 14,
-          "losses": 19,
-          "pct": ".424",
-          "gb": "11"
-        },
-        {
-          "rank": 11,
-          "abbr": "TOR",
-          "name": "Toronto Raptors",
           "wins": 14,
           "losses": 19,
           "pct": ".424",
@@ -860,9 +860,9 @@
           "abbr": "MIL",
           "name": "Milwaukee Bucks",
           "wins": 5,
-          "losses": 30,
-          "pct": ".143",
-          "gb": "21"
+          "losses": 31,
+          "pct": ".139",
+          "gb": "21.5"
         }
       ],
       "west": [
@@ -988,9 +988,9 @@
           "abbr": "LAC",
           "name": "LA Clippers",
           "wins": 6,
-          "losses": 27,
-          "pct": ".182",
-          "gb": "23"
+          "losses": 28,
+          "pct": ".176",
+          "gb": "23.5"
         },
         {
           "rank": 15,
@@ -1003,7 +1003,7 @@
         }
       ]
     },
-    "standings_checked_at": "2027-01-02T11:42+09:00"
+    "standings_checked_at": "2027-01-02T12:28+09:00"
   },
   "soccer": {
     "EPL": {
@@ -1235,7 +1235,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T11:42+09:00",
+      "checked_at": "2027-01-02T12:28+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1499,7 +1499,7 @@
           "ga": "39"
         }
       ],
-      "standings_checked_at": "2027-01-02T11:42+09:00"
+      "standings_checked_at": "2027-01-02T12:28+09:00"
     },
     "LALIGA": {
       "games": [
@@ -1655,7 +1655,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T11:42+09:00",
+      "checked_at": "2027-01-02T12:28+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1919,12 +1919,12 @@
           "ga": "43"
         }
       ],
-      "standings_checked_at": "2027-01-02T11:42+09:00"
+      "standings_checked_at": "2027-01-02T12:28+09:00"
     },
     "BUNDESLIGA": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-02T11:42+09:00",
+      "checked_at": "2027-01-02T12:28+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2162,7 +2162,7 @@
           "ga": "36"
         }
       ],
-      "standings_checked_at": "2027-01-02T11:42+09:00"
+      "standings_checked_at": "2027-01-02T12:28+09:00"
     },
     "SERIEA": {
       "games": [
@@ -2363,7 +2363,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T11:42+09:00",
+      "checked_at": "2027-01-02T12:28+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2627,7 +2627,7 @@
           "ga": "30"
         }
       ],
-      "standings_checked_at": "2027-01-02T11:42+09:00"
+      "standings_checked_at": "2027-01-02T12:28+09:00"
     },
     "LIGUE1": {
       "games": [
@@ -2768,7 +2768,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T11:42+09:00",
+      "checked_at": "2027-01-02T12:28+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -3006,12 +3006,12 @@
           "ga": "28"
         }
       ],
-      "standings_checked_at": "2027-01-02T11:42+09:00"
+      "standings_checked_at": "2027-01-02T12:28+09:00"
     },
     "UCL": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-02T11:42+09:00",
+      "checked_at": "2027-01-02T12:28+09:00",
       "coverage": "complete"
     }
   }
