@@ -1,6 +1,6 @@
 {
   "provider": "ESPN scoreboard and standings (secondary)",
-  "updated_at": "2027-01-02T07:53+09:00",
+  "updated_at": "2027-01-02T11:42+09:00",
   "nba": {
     "games": [
       {
@@ -148,10 +148,10 @@
         "home_name": "Washington Wizards",
         "away_short": "Spurs",
         "home_short": "Wizards",
-        "status": "live",
-        "away_score": 50,
-        "home_score": 39,
-        "source_url": "https://www.espn.com/nba/game?gameId=401910235"
+        "status": "final",
+        "away_score": 120,
+        "home_score": 101,
+        "source_url": "https://www.espn.com/nba/game/_/gameId/401910235/spurs-wizards"
       },
       {
         "id": "NBA-401910236",
@@ -163,10 +163,10 @@
         "home_name": "Detroit Pistons",
         "away_short": "Magic",
         "home_short": "Pistons",
-        "status": "scheduled",
-        "away_score": null,
-        "home_score": null,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910236/magic-pistons"
+        "status": "live",
+        "away_score": 93,
+        "home_score": 106,
+        "source_url": "https://www.espn.com/nba/game?gameId=401910236"
       },
       {
         "id": "NBA-401910237",
@@ -178,10 +178,10 @@
         "home_name": "Toronto Raptors",
         "away_short": "Clippers",
         "home_short": "Raptors",
-        "status": "scheduled",
-        "away_score": null,
-        "home_score": null,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910237/clippers-raptors"
+        "status": "live",
+        "away_score": 84,
+        "home_score": 103,
+        "source_url": "https://www.espn.com/nba/game?gameId=401910237"
       },
       {
         "id": "NBA-401910238",
@@ -193,10 +193,10 @@
         "home_name": "Milwaukee Bucks",
         "away_short": "76ers",
         "home_short": "Bucks",
-        "status": "scheduled",
-        "away_score": null,
-        "home_score": null,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910238/76ers-bucks"
+        "status": "live",
+        "away_score": 76,
+        "home_score": 72,
+        "source_url": "https://www.espn.com/nba/game?gameId=401910238"
       },
       {
         "id": "NBA-401910239",
@@ -208,10 +208,10 @@
         "home_name": "Houston Rockets",
         "away_short": "Mavericks",
         "home_short": "Rockets",
-        "status": "scheduled",
-        "away_score": null,
-        "home_score": null,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910239/mavericks-rockets"
+        "status": "live",
+        "away_score": 64,
+        "home_score": 47,
+        "source_url": "https://www.espn.com/nba/game?gameId=401910239"
       },
       {
         "id": "NBA-401910240",
@@ -223,10 +223,10 @@
         "home_name": "Utah Jazz",
         "away_short": "Celtics",
         "home_short": "Jazz",
-        "status": "scheduled",
-        "away_score": null,
-        "home_score": null,
-        "source_url": "https://www.espn.com/nba/game/_/gameId/401910240/celtics-jazz"
+        "status": "live",
+        "away_score": 5,
+        "home_score": 3,
+        "source_url": "https://www.espn.com/nba/game?gameId=401910240"
       },
       {
         "id": "NBA-401910241",
@@ -725,7 +725,7 @@
       }
     ],
     "failed_dates": [],
-    "checked_at": "2027-01-02T07:53+09:00",
+    "checked_at": "2027-01-02T11:42+09:00",
     "coverage": "complete",
     "standings": {
       "east": [
@@ -851,9 +851,9 @@
           "abbr": "WAS",
           "name": "Washington Wizards",
           "wins": 12,
-          "losses": 22,
-          "pct": ".353",
-          "gb": "13.5"
+          "losses": 23,
+          "pct": ".343",
+          "gb": "14"
         },
         {
           "rank": 15,
@@ -870,9 +870,9 @@
           "rank": 1,
           "abbr": "SAS",
           "name": "San Antonio Spurs",
-          "wins": 30,
+          "wins": 31,
           "losses": 6,
-          "pct": ".833",
+          "pct": ".838",
           "gb": "-"
         },
         {
@@ -882,7 +882,7 @@
           "wins": 26,
           "losses": 8,
           "pct": ".765",
-          "gb": "3"
+          "gb": "3.5"
         },
         {
           "rank": 3,
@@ -891,7 +891,7 @@
           "wins": 22,
           "losses": 11,
           "pct": ".667",
-          "gb": "6.5"
+          "gb": "7"
         },
         {
           "rank": 4,
@@ -900,7 +900,7 @@
           "wins": 20,
           "losses": 11,
           "pct": ".645",
-          "gb": "7.5"
+          "gb": "8"
         },
         {
           "rank": 5,
@@ -909,7 +909,7 @@
           "wins": 22,
           "losses": 13,
           "pct": ".629",
-          "gb": "7.5"
+          "gb": "8"
         },
         {
           "rank": 6,
@@ -918,7 +918,7 @@
           "wins": 22,
           "losses": 13,
           "pct": ".629",
-          "gb": "7.5"
+          "gb": "8"
         },
         {
           "rank": 7,
@@ -927,7 +927,7 @@
           "wins": 19,
           "losses": 13,
           "pct": ".594",
-          "gb": "9"
+          "gb": "9.5"
         },
         {
           "rank": 8,
@@ -936,7 +936,7 @@
           "wins": 20,
           "losses": 14,
           "pct": ".588",
-          "gb": "9"
+          "gb": "9.5"
         },
         {
           "rank": 9,
@@ -945,7 +945,7 @@
           "wins": 18,
           "losses": 15,
           "pct": ".545",
-          "gb": "10.5"
+          "gb": "11"
         },
         {
           "rank": 10,
@@ -954,7 +954,7 @@
           "wins": 18,
           "losses": 16,
           "pct": ".529",
-          "gb": "11"
+          "gb": "11.5"
         },
         {
           "rank": 11,
@@ -963,7 +963,7 @@
           "wins": 17,
           "losses": 17,
           "pct": ".500",
-          "gb": "12"
+          "gb": "12.5"
         },
         {
           "rank": 12,
@@ -972,7 +972,7 @@
           "wins": 9,
           "losses": 25,
           "pct": ".265",
-          "gb": "20"
+          "gb": "20.5"
         },
         {
           "rank": 13,
@@ -981,7 +981,7 @@
           "wins": 8,
           "losses": 28,
           "pct": ".222",
-          "gb": "22"
+          "gb": "22.5"
         },
         {
           "rank": 14,
@@ -990,7 +990,7 @@
           "wins": 6,
           "losses": 27,
           "pct": ".182",
-          "gb": "22.5"
+          "gb": "23"
         },
         {
           "rank": 15,
@@ -999,11 +999,11 @@
           "wins": 4,
           "losses": 28,
           "pct": ".125",
-          "gb": "24"
+          "gb": "24.5"
         }
       ]
     },
-    "standings_checked_at": "2027-01-02T07:53+09:00"
+    "standings_checked_at": "2027-01-02T11:42+09:00"
   },
   "soccer": {
     "EPL": {
@@ -1235,7 +1235,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T07:53+09:00",
+      "checked_at": "2027-01-02T11:42+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1499,7 +1499,7 @@
           "ga": "39"
         }
       ],
-      "standings_checked_at": "2027-01-02T07:53+09:00"
+      "standings_checked_at": "2027-01-02T11:42+09:00"
     },
     "LALIGA": {
       "games": [
@@ -1655,7 +1655,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T07:53+09:00",
+      "checked_at": "2027-01-02T11:42+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -1919,12 +1919,12 @@
           "ga": "43"
         }
       ],
-      "standings_checked_at": "2027-01-02T07:53+09:00"
+      "standings_checked_at": "2027-01-02T11:42+09:00"
     },
     "BUNDESLIGA": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-02T07:53+09:00",
+      "checked_at": "2027-01-02T11:42+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2162,7 +2162,7 @@
           "ga": "36"
         }
       ],
-      "standings_checked_at": "2027-01-02T07:53+09:00"
+      "standings_checked_at": "2027-01-02T11:42+09:00"
     },
     "SERIEA": {
       "games": [
@@ -2363,7 +2363,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T07:53+09:00",
+      "checked_at": "2027-01-02T11:42+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -2627,7 +2627,7 @@
           "ga": "30"
         }
       ],
-      "standings_checked_at": "2027-01-02T07:53+09:00"
+      "standings_checked_at": "2027-01-02T11:42+09:00"
     },
     "LIGUE1": {
       "games": [
@@ -2768,7 +2768,7 @@
         }
       ],
       "failed_dates": [],
-      "checked_at": "2027-01-02T07:53+09:00",
+      "checked_at": "2027-01-02T11:42+09:00",
       "coverage": "complete",
       "standings": [
         {
@@ -3006,12 +3006,12 @@
           "ga": "28"
         }
       ],
-      "standings_checked_at": "2027-01-02T07:53+09:00"
+      "standings_checked_at": "2027-01-02T11:42+09:00"
     },
     "UCL": {
       "games": [],
       "failed_dates": [],
-      "checked_at": "2027-01-02T07:53+09:00",
+      "checked_at": "2027-01-02T11:42+09:00",
       "coverage": "complete"
     }
   }
